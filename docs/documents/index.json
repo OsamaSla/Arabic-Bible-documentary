@@ -1449,10 +1449,10 @@
         }
       ],
       "page_count": null,
-      "mtime": 1703902243,
-      "mtime_ns": 1703902243000000000,
-      "size": 151478,
-      "file_hash": "80bd1603",
+      "mtime": 1795674076,
+      "mtime_ns": 1795674076000000000,
+      "size": 151569,
+      "file_hash": "8da1ba3d",
       "refs": []
     },
     {
@@ -4123,10 +4123,10 @@
         }
       ],
       "page_count": null,
-      "mtime": 1792877065,
-      "mtime_ns": 1792877065128723600,
-      "size": 52997,
-      "file_hash": "91f7ab1e",
+      "mtime": 1793876126,
+      "mtime_ns": 1793876126000000000,
+      "size": 55477,
+      "file_hash": "94cf5a07",
       "refs": []
     },
     {
@@ -4823,12 +4823,28 @@
       "rel_path": "",
       "html_path": "documents/frederick-george-patterson/doc_0155.html",
       "download_path": "downloads/frederick-george-patterson/doc_0155.docx",
-      "chapters": [],
+      "chapters": [
+        {
+          "n": 1,
+          "title": "إناء مختار – 1",
+          "anchor": "ch-1"
+        },
+        {
+          "n": 2,
+          "title": "نهاية سيرة الإنسان",
+          "anchor": "ch-2"
+        },
+        {
+          "n": 3,
+          "title": "الإناء المدعو: الإنسان الجديد",
+          "anchor": "ch-3"
+        }
+      ],
       "page_count": null,
-      "mtime": 1668268478,
-      "mtime_ns": 1668268478000000000,
-      "size": 17078,
-      "file_hash": "3bf45be8",
+      "mtime": 1793824430,
+      "mtime_ns": 1793824430398454600,
+      "size": 30088,
+      "file_hash": "4c1271d4",
       "refs": []
     },
     {
@@ -6761,10 +6777,10 @@
         }
       ],
       "page_count": null,
-      "mtime": 1673708456,
-      "mtime_ns": 1673708456000000000,
-      "size": 22720,
-      "file_hash": "3368e9f1",
+      "mtime": 1795614695,
+      "mtime_ns": 1795614695000000000,
+      "size": 34260,
+      "file_hash": "b754e615",
       "refs": []
     },
     {
@@ -11266,13 +11282,18 @@
           "n": 8,
           "title": "إصحاح 7",
           "anchor": "ch-8"
+        },
+        {
+          "n": 9,
+          "title": "إصحاح 8",
+          "anchor": "ch-9"
         }
       ],
       "page_count": null,
-      "mtime": 1789138030,
-      "mtime_ns": 1789138030420375900,
-      "size": 78708,
-      "file_hash": "a9aebd50",
+      "mtime": 1794563204,
+      "mtime_ns": 1794563204000000000,
+      "size": 85438,
+      "file_hash": "fc4fe7e6",
       "refs": []
     },
     {
@@ -24688,9 +24709,52 @@
       "size": 16882,
       "file_hash": "d39b51dc",
       "refs": []
+    },
+    {
+      "id": "doc_0777",
+      "title": "إيليا التشبي",
+      "description": "من بعد سنوات طويلة من نشر كتاب \"أليشع النبي\" كنت أُسأل أحيانًا لماذا تركت إيليا جانبًا.",
+      "author": "William Wooldridge Fereday",
+      "author_slug": "william-wooldridge-fereday",
+      "completed": false,
+      "hidden": false,
+      "categories": [],
+      "category": "uncategorized",
+      "filename": "إيليا التشبي.docx",
+      "rel_path": "",
+      "html_path": "documents/william-wooldridge-fereday/doc_0777.html",
+      "download_path": "downloads/william-wooldridge-fereday/doc_0777.docx",
+      "chapters": [
+        {
+          "n": 1,
+          "title": "إيليا التشبي",
+          "anchor": "ch-1"
+        },
+        {
+          "n": 2,
+          "title": "إيليا النبي",
+          "anchor": "ch-2"
+        },
+        {
+          "n": 3,
+          "title": "ماضي شعب إسرائيل الفظيع",
+          "anchor": "ch-3"
+        },
+        {
+          "n": 4,
+          "title": "القادة المنافسون",
+          "anchor": "ch-4"
+        }
+      ],
+      "page_count": null,
+      "mtime": 1795771776,
+      "mtime_ns": 1795771776000000000,
+      "size": 33666,
+      "file_hash": "a2cf0a74",
+      "refs": []
     }
   ],
-  "total_count": 764,
+  "total_count": 765,
   "completed_count": 341,
   "authors": {
     "Achim Zöfelt": {
@@ -25075,7 +25139,7 @@
     },
     "William Wooldridge Fereday": {
       "slug": "william-wooldridge-fereday",
-      "total": 9,
+      "total": 10,
       "completed": 3
     },
     "Zukunft_Versammlung": {

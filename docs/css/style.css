@@ -382,10 +382,14 @@ a:hover {
 
 .tabs-container {
     display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
     gap: var(--spacing-sm);
     overflow-x: auto;
     padding-bottom: var(--spacing-sm);
     -webkit-overflow-scrolling: touch;
+    align-content: center;
+    justify-content: space-between;
 }
 
 .tab-btn {
@@ -1744,6 +1748,7 @@ a:hover {
     grid-template-columns: 2fr repeat(3, 1fr);
     gap: 60px;
     padding-bottom: 40px;
+    justify-items: center;
 }
 
 .footer-brand p {
@@ -1827,6 +1832,7 @@ a:hover {
     .footer-grid {
         grid-template-columns: 2fr 1fr 1fr;
         gap: 30px;
+        justify-items: center;
     }
     
     .footer-brand {
@@ -1856,6 +1862,7 @@ a:hover {
     
     .footer-grid {
         grid-template-columns: 1fr 1fr;
+        justify-items: center;
     }
     
     .footer-grid > div:last-child {
@@ -2668,6 +2675,7 @@ button.nav-dropdown-toggle {
         grid-template-columns: 1fr 1fr;
         gap: 24px;
         padding: 30px 0;
+        justify-items: center;
     }
 
     .footer-brand {
@@ -2776,7 +2784,12 @@ button.nav-dropdown-toggle {
 /* Small mobile */
 @media (max-width: 400px) {
     .logo .logo-text {
-        display: none;
+        display: inline;
+        max-width: 140px;
+        font-size: 0.72rem;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
     }
 
     .logo .cross {
@@ -2794,6 +2807,7 @@ button.nav-dropdown-toggle {
 
     .footer-grid {
         grid-template-columns: 1fr;
+        justify-items: center;
     }
 
     /* (unified .book-grid is flex-wrap; grid fallback removed) */
@@ -4583,7 +4597,7 @@ body.page-redesign .rx-brand:hover .rx-brand-title {
     }
 
     .rx-select {
-        flex: 1 1 140px;
+        flex: 1 1 44px;
     }
 
     .rx-grid {
@@ -4840,7 +4854,7 @@ body.page-redesign .rx-brand:hover .rx-brand-title {
 .nav-backdrop {
     position: fixed;
     inset: 0;
-    z-index: 10000;
+    z-index: 49;
     background: rgba(8, 15, 25, 0.55);
     opacity: 0;
     visibility: hidden;
@@ -4863,6 +4877,11 @@ body.page-redesign .rx-brand:hover .rx-brand-title {
     html.nav-open,
     html.nav-open body {
         overflow: hidden;
+    }
+
+    /* Hide study ruler while drawer is open so it doesn't sit above backdrop. */
+    html.nav-open #study-ruler {
+        display: none !important;
     }
 
     /* ---- Drawer panel ---- */
@@ -5186,6 +5205,113 @@ body.page-redesign .rx-brand:hover .rx-brand-title {
     .rx-lookup-fields .rx-btn {
         width: 100%;
         min-height: 44px;
+    }
+
+    /* Lookup dropdown must not grow to 140px; keep compact. */
+    .rx-select,
+    .rx-lookup-fields .rx-select {
+        height: auto !important;
+        min-height: 44px;
+        max-height: 200px;
+    }
+
+    .rx-lookup-fields {
+        align-items: flex-start;
+    }
+
+    /* Author cards: constrain to viewport; fix left-overflow from grid. */
+    .authors-grid {
+        gap: 16px;
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow: hidden !important;
+    }
+
+    .author-card {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+        margin: 0 !important;
+        padding: 16px !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis;
+        min-width: 0 !important;
+        word-break: break-word;
+        overflow-wrap: break-word;
+    }
+
+    /* Panel head: keep compact (was ~196px). */
+    .rx-panel-head {
+        min-height: 0 !important;
+        gap: 8px;
+        padding-bottom: 10px;
+        margin-bottom: 12px;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        justify-content: flex-start !important;
+    }
+
+    .rx-panel-head > div,
+    .rx-panel-head > div:first-child,
+    .rx-panel-head > div:last-child {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    .rx-panel-head h2,
+    .rx-latest-head h2 {
+        font-size: clamp(0.8rem, 3.2vw, 1rem);
+        line-height: 1.25;
+        word-break: break-word;
+        overflow-wrap: anywhere;
+        white-space: normal;
+    }
+
+    .rx-panel {
+        padding: 12px !important;
+    }
+
+    .rx-panel-head {
+        width: 100%;
+    }
+
+    .rx-panel-desc,
+    .rx-panel-head > p,
+    .rx-panel-head p {
+        font-size: 0.9rem;
+        line-height: 1.45;
+        margin-top: 4px;
+    }
+
+    /* Index lookup label/title spacing */
+    .rx-lookup {
+        padding: 8px 12px 12px;
+    }
+
+    .rx-lookup-inner {
+        gap: 6px;
+    }
+
+    /* Legacy header at very small screens: don't hide logo text entirely */
+    .logo .logo-text {
+        display: inline !important;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 160px;
+        font-size: 0.78rem;
+    }
+
+    /* Main nav in legacy/article header: keep scrollable but compact */
+    .main-nav {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+    }
+
+    .main-nav::-webkit-scrollbar {
+        display: none;
     }
 
     .rx-search-input {
