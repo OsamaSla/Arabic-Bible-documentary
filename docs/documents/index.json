@@ -3409,10 +3409,10 @@
         }
       ],
       "page_count": null,
-      "mtime": 1782849585,
-      "mtime_ns": 1782849585000000000,
-      "size": 17481,
-      "file_hash": "07c53ef2",
+      "mtime": 1796287466,
+      "mtime_ns": 1796287466000000000,
+      "size": 17137,
+      "file_hash": "9980793e",
       "refs": [
         {
           "b": "yuanna",
@@ -11287,13 +11287,23 @@
           "n": 9,
           "title": "إصحاح 8",
           "anchor": "ch-9"
+        },
+        {
+          "n": 10,
+          "title": "إصحاح 11",
+          "anchor": "ch-10"
+        },
+        {
+          "n": 11,
+          "title": "إصحاح 12",
+          "anchor": "ch-11"
         }
       ],
       "page_count": null,
-      "mtime": 1794563204,
-      "mtime_ns": 1794563204000000000,
-      "size": 85438,
-      "file_hash": "fc4fe7e6",
+      "mtime": 1795998159,
+      "mtime_ns": 1795998159707105400,
+      "size": 86307,
+      "file_hash": "8c1485c9",
       "refs": []
     },
     {
@@ -17238,10 +17248,10 @@
         }
       ],
       "page_count": null,
-      "mtime": 1756209860,
-      "mtime_ns": 1756209860000000000,
-      "size": 29861,
-      "file_hash": "b2e26940",
+      "mtime": 1796059022,
+      "mtime_ns": 1796059022384362700,
+      "size": 30236,
+      "file_hash": "06820bf2",
       "refs": []
     },
     {
@@ -18435,10 +18445,10 @@
         }
       ],
       "page_count": null,
-      "mtime": 1788519201,
-      "mtime_ns": 1788519201231517700,
-      "size": 64730,
-      "file_hash": "30f3f0f0",
+      "mtime": 1795903914,
+      "mtime_ns": 1795903914652220800,
+      "size": 65293,
+      "file_hash": "ae019de1",
       "refs": []
     },
     {
@@ -24744,22 +24754,75 @@
           "n": 4,
           "title": "القادة المنافسون",
           "anchor": "ch-4"
+        },
+        {
+          "n": 5,
+          "title": "أرملة صرفة",
+          "anchor": "ch-5"
+        },
+        {
+          "n": 6,
+          "title": "الدقيق والزيت",
+          "anchor": "ch-6"
+        },
+        {
+          "n": 7,
+          "title": "\"إِلَى الْيَوْمِ الَّذِي فِيهِ\"",
+          "anchor": "ch-7"
+        },
+        {
+          "n": 8,
+          "title": "إله القيامة",
+          "anchor": "ch-8"
         }
       ],
       "page_count": null,
-      "mtime": 1795771776,
-      "mtime_ns": 1795771776000000000,
-      "size": 33666,
-      "file_hash": "a2cf0a74",
+      "mtime": 1796448707,
+      "mtime_ns": 1796448707033457700,
+      "size": 56768,
+      "file_hash": "d847d913",
+      "refs": []
+    },
+    {
+      "id": "doc_0778",
+      "title": "روح القوة والمحبة والنصح",
+      "description": "جُمّعت الأفكار التالية من ملاحظات وتسجيلات لمختلف دراسات في كلمة الله الجماعية حول رسالة كورنثوس الأولى.",
+      "author": "Achim Zöfelt",
+      "author_slug": "achim-zöfelt",
+      "completed": false,
+      "hidden": false,
+      "categories": [],
+      "category": "uncategorized",
+      "filename": "روح القوة والمحبة والنصح.docx",
+      "rel_path": "",
+      "html_path": "documents/achim-zöfelt/doc_0778.html",
+      "download_path": "downloads/achim-zöfelt/doc_0778.docx",
+      "chapters": [
+        {
+          "n": 1,
+          "title": "روح القوة والمحبة والنصح",
+          "anchor": "ch-1"
+        },
+        {
+          "n": 2,
+          "title": "نظرة عامة في رسالة كورنثوس الأولى",
+          "anchor": "ch-2"
+        }
+      ],
+      "page_count": null,
+      "mtime": 1796212219,
+      "mtime_ns": 1796212219000000000,
+      "size": 17107,
+      "file_hash": "362e7674",
       "refs": []
     }
   ],
-  "total_count": 765,
+  "total_count": 766,
   "completed_count": 341,
   "authors": {
     "Achim Zöfelt": {
       "slug": "achim-zöfelt",
-      "total": 3,
+      "total": 4,
       "completed": 1
     },
     "Adolf Küpfer": {
