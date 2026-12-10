@@ -35,6 +35,30 @@ python scripts/build.py            # incremental (default)
 python scripts/build.py --full     # full rebuild
 ```
 
+## Add a hand-designed HTML study (keeps its own CSS/design)
+1. Put the file (and its assets) in `static-pages/`:
+   `static-pages/my-study.html`, `static-pages/assets/{fonts,img,audio}/…`
+   Use relative URLs like `assets/img/pic.jpg`.
+2. Add an entry to `static-pages/static_pages.json`:
+   ```json
+   {
+     "id": "study_my_page",
+     "title": "عنوان الدراسة",
+     "description": "وصف قصير",
+     "author": "Roland Garburg",
+     "categories": ["mazamir"],
+     "completed": true,
+     "source": "my-study.html",
+     "html_path": "studies/my-study.html"
+   }
+   ```
+3. `python scripts/build.py` → the page is published to `docs/studies/` and
+   listed under the author, the Bible book/chapter index, the homepage and search.
+4. Deploy with the commands above.
+> The build skips `docs/studies/` when injecting the site ruler/nav, so the
+> page keeps its own design. Category slugs come from `categories.json`
+> (e.g. `mazamir` = المزامير).
+
 ## Firebase (hosting)
 ```
 firebase login                                   # one-time auth

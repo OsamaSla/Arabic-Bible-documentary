@@ -18,7 +18,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 
 from convert import main as convert_documents
-from convert import escape_html, csp_meta, umami_tag, fonts_tag, cut_at_sentence
+from convert import (escape_html, csp_meta, umami_tag, fonts_tag,
+                     cut_at_sentence, slugify)
 from scripture_index import (
     attach_refs,
     book_membership,
@@ -103,6 +104,91 @@ def copy_static_files(base_dir, docs_dir):
     if cat_src.exists():
         shutil.copy2(cat_src, docs_dir / 'categories.json')
         print(f'  [OK] categories.json copied')
+
+
+def load_static_pages(base_dir, docs_dir):
+    """Publish hand-authored HTML pages kept in static-pages/.
+
+    The .docx pipeline owns generated articles; these pages are written by
+    hand (design-heavy studies) and must still show up in the author pages,
+    Bible indexes and full-text search. Each entry in static-pages/
+    static_pages.json is copied to docs/<html_path> and turned into a normal
+    index entry. Returns the list of entries (empty when no manifest).
+    """
+    src_dir = base_dir / 'static-pages'
+    manifest = src_dir / 'static_pages.json'
+    if not manifest.exists():
+        return []
+    try:
+        data = json.loads(manifest.read_text(encoding='utf-8'))
+    except (OSError, ValueError) as exc:
+        print(f'  [WARNING] static_pages.json unreadable: {exc}')
+        return []
+
+    pages = data.get('pages') or []
+    if not pages:
+        return []
+
+    now = int(time.time())
+    entries = []
+    for page in pages:
+        source = src_dir / (page.get('source') or '')
+        if not source.is_file():
+            print(f'  [WARNING] static page source missing: {source.name}')
+            continue
+        rel = page.get('html_path') or f'studies/{source.name}'
+        target = docs_dir / rel
+        target.parent.mkdir(parents=True, exist_ok=True)
+        payload = source.read_bytes()
+        try:
+            current = target.read_bytes()
+        except OSError:
+            current = b''
+        if current != payload:
+            target.write_bytes(payload)
+
+        cats = [c for c in (page.get('categories') or []) if c]
+        entries.append({
+            'id': page.get('id') or f'static_{source.stem}',
+            'title': page.get('title') or source.stem,
+            'description': page.get('description') or '',
+            'author': page.get('author') or 'غير معروف',
+            'author_slug': slugify(page.get('author') or ''),
+            'completed': bool(page.get('completed', True)),
+            'hidden': False,
+            'categories': cats,
+            'category': cats[0] if cats else 'uncategorized',
+            'filename': source.name,
+            'rel_path': '',
+            'html_path': rel,
+            'download_path': '',
+            'chapters': [],
+            'page_count': None,
+            'mtime': now,
+            'mtime_ns': now * 10 ** 9,
+            'size': len(payload),
+            'file_hash': '',
+            'static_page': True,
+        })
+
+    assets_src = src_dir / 'assets'
+    if assets_src.is_dir():
+        assets_dst = docs_dir / 'studies' / 'assets'
+        for path in assets_src.rglob('*'):
+            if not path.is_file():
+                continue
+            dest = assets_dst / path.relative_to(assets_src)
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            try:
+                if dest.exists() and dest.stat().st_size == path.stat().st_size:
+                    continue
+            except OSError:
+                pass
+            shutil.copy2(path, dest)
+
+    if entries:
+        print(f'  [OK] {len(entries)} static page(s) registered under docs/studies/')
+    return entries
 
 
 def generate_random_articles(index_data):
@@ -1186,6 +1272,7 @@ def _article_terms(page):
         def __init__(self):
             super().__init__()
             self.in_article = False
+            self.skip_depth = 0
             self.parts = []
 
         def handle_starttag(self, tag, attrs):
@@ -1193,13 +1280,17 @@ def _article_terms(page):
                 for k, v in attrs:
                     if k == 'class' and 'document-content' in v:
                         self.in_article = True
+            elif tag in ('script', 'style', 'template'):
+                self.skip_depth += 1
 
         def handle_endtag(self, tag):
             if tag == 'article' and self.in_article:
                 self.in_article = False
+            elif tag in ('script', 'style', 'template') and self.skip_depth:
+                self.skip_depth -= 1
 
         def handle_data(self, data):
-            if self.in_article:
+            if self.in_article and not self.skip_depth:
                 self.parts.append(data)
 
     try:
@@ -1668,7 +1759,9 @@ def generate_author_pages(docs_dir, index_data, catalog=None, categories=None):
         title = escape_html(doc.get('title', 'بدون عنوان'))
         desc = escape_html(cut_at_sentence(doc.get('ai_summary') or doc.get('description') or '', 150))
         html_path = escape_html(doc.get('html_path', '#'))
-        download_path = escape_html(doc.get('download_path', '#'))
+        download_path = escape_html(doc.get('download_path') or '')
+        download_link = (f'<a href="../../{download_path}" class="doc-download" '
+                         'download>تحميل</a>' if download_path else '')
         if doc.get('completed'):
             badge = '<span class="badge completed">✓ مكتمل</span>'
         else:
@@ -1688,7 +1781,7 @@ def generate_author_pages(docs_dir, index_data, catalog=None, categories=None):
             f'<a href="../../{html_path}" class="doc-title">{title} {badge}</a>'
             f'<p class="doc-desc">{desc}</p>'
             f'{chips}'
-            f'<a href="../../{download_path}" class="doc-download" download>تحميل</a>'
+            f'{download_link}'
             '</div>\n'
         )
 
@@ -2226,12 +2319,19 @@ def inject_ruler_assets(docs_dir, page_paths=None):
     candidates = page_paths if page_paths is not None else docs_dir.rglob('*.html')
     for path in candidates:
         try:
+            rel_parts = path.relative_to(docs_dir).parts
+        except ValueError:
+            continue
+        # Hand-authored studies keep their own design: no site ruler.
+        if rel_parts and rel_parts[0] == 'studies':
+            continue
+        try:
             text = path.read_text(encoding='utf-8')
         except (OSError, UnicodeDecodeError):
             continue
         if 'ruler.js' in text:
             continue
-        depth = max(len(path.relative_to(docs_dir).parts) - 1, 0)
+        depth = max(len(rel_parts) - 1, 0)
         prefix = '../' * depth
         if '</head>' in text:
             text = text.replace(
@@ -2336,6 +2436,12 @@ def main(force=False):
             index_data = json.load(f)
     else:
         index_data = {'documents': [], 'categories': {}, 'total_count': 0}
+
+    # Hand-authored pages (static-pages/) join the index so authors, Bible
+    # indexes and search list them like generated documents.
+    static_docs = load_static_pages(base_dir, docs_dir)
+    if static_docs:
+        index_data.setdefault('documents', []).extend(static_docs)
     
     # Create visible-only version for main site pages (excludes hidden docs)
     all_documents = index_data.get('documents', [])

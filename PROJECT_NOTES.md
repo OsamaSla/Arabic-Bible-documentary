@@ -1,5 +1,5 @@
 # PROJECT NOTES — Arabic Bible documentary
-Last verified: 2026-10-31, working tree (Firebase hosting + mobile app pass; docs stamp `?v=0d91a7bb`)
+Last verified: 2026-12-11, working tree (hand-authored static pages: Psalm 23)
 
 ## 1. What this is
 Static site (docs/) of Arabic Christian translations + Bible indexes.
@@ -117,3 +117,35 @@ Next: /compact required before continuing stage 3.
   `.rx-lookup-fields` column, no horizontal overflow.
 - Screenshots are unavailable in this environment ("needs a visible tab");
   real-device check is still owed by the user.
+
+## 12. Hand-authored static pages (2026-12-11)
+- `static-pages/` holds design-heavy HTML that must NOT go through the .docx
+  pipeline. `static_pages.json` entries: id, title, description, author,
+  categories, source, html_path.
+- `build.py: load_static_pages()` copies each source to `docs/<html_path>`
+  (+ `static-pages/assets/` → `docs/studies/assets/`) and appends a normal
+  index entry. Author pages, `authors.html`, `bible/<book>/` chapter lists,
+  the home page and `search-index.json` all pick it up automatically.
+- Static entries have `download_path: ''`, and `generate_author_pages` now
+  omits the "تحميل" button when that is empty (only two places build a
+  download link; both check it).
+- `inject_ruler_assets` skips anything under `docs/studies/`: these pages keep
+  their own design and must not receive site chrome. Mega-nav injection is a
+  no-op (no `MEGA_*` markers).
+- `_article_terms` skips `<script>/<style>/<template>` inside
+  `<article class="document-content">`. Static pages are wrapped in that article
+  tag at import time so full-text search can read them (verified: مزمور,
+  الراعي, الخروف all post to both studies).
+- Psalm 23 import: `psalm-23-article.html` + `psalm-23-presentation.html`,
+  author **Roland Garburg** (slug `roland-garburg`), category `mazamir`.
+- The originals were 34 KB (article) and 11.3 MB (deck) of inline base64.
+  Import externalized 5 TTFs (1.1 MB), 2 JPEGs (0.55 MB) and a 6.6 MB MP3:
+  deck HTML 11.3 MB → 41 KB. The article's `__AMIRI__`-style font placeholders
+  had never been filled in; it now references the same TTF files.
+- Both exports had **no viewport meta** (rendered at 980 px on phones) and a
+  Cloudflare beacon script. Import adds `<meta name="viewport">`, the site's
+  data-URI favicon, and strips the beacon.
+- Verified with local `http.server` + Playwright 390×844: `scrollWidth ==
+  clientWidth == 390`, all five fonts `document.fonts.check() == true`,
+  images 1080×1350, audio `readyState 4` and `#goNo`/`#next` slide nav works.
+- Files: sources in `static-pages/`, published at `docs/studies/`.

@@ -1,0 +1,25 @@
+{
+  "_comment": "Hand-authored pages kept outside the .docx pipeline. build.py copies each source into docs/<html_path> and registers it in the documents index (authors, Bible indexes, search). Assets live in static-pages/assets and are copied to docs/studies/assets.",
+  "pages": [
+    {
+      "id": "study_psalm23_article",
+      "title": "الراعي الذي هو معك — سرّ مزمور 23",
+      "description": "ترجمة عربية كاملة لتأمل في مزمور 23: كيف كان الرعاة يعملون قبل ثلاثة آلاف سنة، وما تعنيه رعاية الرب لشعبه، وملحق بالكلمات الخمس والخمسين.",
+      "author": "Roland Garburg",
+      "categories": ["mazamir"],
+      "completed": true,
+      "source": "psalm-23-article.html",
+      "html_path": "studies/psalm-23-article.html"
+    },
+    {
+      "id": "study_psalm23_deck",
+      "title": "مزمور 23 — عرض تلقائي في خمس دقائق",
+      "description": "عرض مصوّر يمرّ بمزمور 23 كلمةً كلمة: المزمور كله في 55 كلمة، سبع عشرة لمسة راعٍ، وخمس خطوات للتطبيق.",
+      "author": "Roland Garburg",
+      "categories": ["mazamir"],
+      "completed": true,
+      "source": "psalm-23-presentation.html",
+      "html_path": "studies/psalm-23-presentation.html"
+    }
+  ]
+}

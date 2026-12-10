@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✝</text></svg>">
+<title>مزمور 23 — عرض تلقائي</title>
+<style>
+
+@font-face{font-family:'AmiriB';src:url(assets/fonts/amiri-bold.ttf) format('truetype');font-weight:700;}
+@font-face{font-family:'AmiriR';src:url(assets/fonts/amiri-regular.ttf) format('truetype');font-weight:400;}
+@font-face{font-family:'TajB';src:url(assets/fonts/tajawal-bold.ttf) format('truetype');font-weight:700;}
+@font-face{font-family:'TajR';src:url(assets/fonts/tajawal-regular.ttf) format('truetype');font-weight:400;}
+@font-face{font-family:'He';src:url(assets/fonts/hebrew.ttf) format('truetype');font-weight:400 900;}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--ink:#061219;--gold:#d3a254;--gold2:#f2d69f;--cream:#f7efe0;--mute:#9db4b8;--line:rgba(211,162,84,.34);}
+body{background:#000;}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--ink);
+  font-family:'TajR';color:var(--cream);isolation:isolate;}
+.slide:after{content:"";position:absolute;inset:34px;border:1px solid var(--line);pointer-events:none;z-index:9;}
+.pad{position:absolute;inset:0;padding:92px 88px 88px;display:flex;flex-direction:column;}
+
+.eyebrow{font-family:'TajB';font-size:25px;letter-spacing:.16em;color:var(--gold);
+  display:flex;align-items:center;gap:18px;margin-bottom:30px;flex:0 0 auto;}
+.eyebrow .bar{display:block;width:60px;height:1px;background:linear-gradient(90deg,transparent,var(--gold));}
+h2{font-family:'AmiriB';font-weight:700;font-size:66px;line-height:1.34;color:var(--cream);
+  padding:0 30px;overflow-wrap:break-word;}
+h2 em{font-style:normal;color:var(--gold2);}
+p{font-size:32px;line-height:1.85;color:#dfe9e7;}
+p.mute{color:var(--mute);}
+.orn{display:flex;align-items:center;justify-content:center;gap:16px;}
+.orn .l{width:110px;height:1px;background:linear-gradient(90deg,transparent,rgba(211,162,84,.75));}
+.orn .l.r{background:linear-gradient(90deg,rgba(211,162,84,.75),transparent);}
+.orn .d{width:9px;height:9px;border:1px solid var(--gold);transform:rotate(45deg);}
+.num{font-family:'TajB';color:var(--gold2);}
+.card{background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.014));
+  border:1px solid rgba(211,162,84,.22);border-radius:22px;padding:34px 38px;}
+.glow{position:absolute;border-radius:50%;filter:blur(100px);z-index:0;}
+
+/* 1 cover */
+.s1 .bg{position:absolute;inset:0;z-index:0;}
+.s1 .bg img{width:100%;height:100%;object-fit:cover;}
+.s1 .veil{position:absolute;inset:0;z-index:1;background:
+  linear-gradient(180deg,rgba(3,11,15,.93) 0%,rgba(3,11,15,.30) 24%,rgba(3,11,15,.12) 42%,rgba(3,11,15,.80) 58%,rgba(4,14,19,.975) 70%,rgba(4,14,19,.995) 100%);}
+.s1 .plate{position:absolute;left:0;right:0;bottom:0;height:520px;z-index:2;
+  background:radial-gradient(60% 100% at 50% 100%,rgba(4,14,19,.92) 0%,rgba(4,14,19,.55) 55%,rgba(4,14,19,0) 100%);}
+.s1 .pad{z-index:3;padding:90px 88px 76px;justify-content:space-between;}
+.s1 .top{text-align:center;}
+.s1 .kicker{font-family:'TajB';font-size:23px;letter-spacing:.36em;color:var(--gold);}
+.s1 .sub{font-family:'AmiriR';font-size:31px;color:#d5e3e0;margin-top:14px;}
+.s1 .bottom{text-align:center;}
+.s1 .ps{font-family:'AmiriB';font-size:112px;line-height:1.06;color:#fdf6e8;
+  text-shadow:0 12px 50px rgba(0,0,0,.9);}
+.s1 .ps span{color:var(--gold2);}
+.s1 .v{font-family:'AmiriR';font-size:43px;color:#f3e8d3;margin-top:10px;text-shadow:0 6px 30px rgba(0,0,0,.95);}
+.s1 .orn{margin:26px 0 22px;}
+.s1 .pill{display:inline-flex;align-items:center;gap:14px;padding:15px 36px;border-radius:999px;
+  border:1px solid rgba(211,162,84,.6);background:rgba(6,18,25,.62);
+  font-family:'TajB';font-size:30px;color:var(--gold2);}
+.s1 .hint{font-family:'TajB';font-size:21px;color:#93a8a9;margin-top:26px;letter-spacing:.16em;}
+
+/* 2 55 */
+.s2 .glow.a{width:780px;height:780px;background:rgba(211,162,84,.13);top:-260px;left:-220px;}
+.s2 .glow.b{width:660px;height:660px;background:rgba(38,120,130,.20);bottom:-280px;right:-220px;}
+.s2 .pad{z-index:2;justify-content:space-between;}
+.s2 .head{flex:0 0 auto;}
+.s2 .hero{text-align:center;margin:-18px 0 0;}
+.big55{font-family:'TajB';font-weight:700;font-size:238px;line-height:.9;color:var(--gold2);
+  letter-spacing:-.01em;text-shadow:0 0 90px rgba(211,162,84,.30);}
+.bigcap{font-family:'AmiriB';font-size:40px;color:#eadfc8;margin-top:-26px;}
+.eqcard{text-align:center;}
+.eq{font-family:'TajB';font-size:33px;color:var(--gold2);letter-spacing:.05em;}
+.eqs{margin-top:12px;font-family:'TajR';font-size:26px;color:var(--mute);}
+.s2 .body p{font-size:29px;line-height:1.85;}
+.s2 .body .lbl{font-family:'TajB';font-size:23px;letter-spacing:.12em;color:var(--gold);margin-bottom:14px;display:flex;align-items:center;gap:14px;}
+.s2 .body .lbl i{display:block;width:44px;height:1px;background:rgba(211,162,84,.7);}
+
+/* 3 three words */
+.s3 .glow.a{width:940px;height:940px;background:rgba(211,162,84,.13);top:-300px;left:50%;transform:translateX(-50%);}
+.s3 .pad{z-index:2;justify-content:space-between;}
+.s3 .head{text-align:center;}
+.s3 .head h2{padding:0 30px;}
+.he{font-family:'He';font-weight:700;font-size:100px;line-height:1.55;color:var(--gold2);
+  direction:rtl;text-shadow:0 0 60px rgba(211,162,84,.34);text-align:center;}
+.tr{font-family:'TajR';font-size:25px;color:var(--mute);letter-spacing:.06em;text-align:center;direction:ltr;margin-top:2px;}
+.verse{font-family:'AmiriB';font-size:54px;line-height:1.45;color:#fdf6e8;text-align:center;margin-top:16px;}
+.verse .ref{display:block;font-family:'TajB';font-size:23px;color:var(--gold);letter-spacing:.14em;margin-top:14px;}
+.badge{display:flex;justify-content:center;margin-top:22px;}
+.badge span{font-family:'TajB';font-size:25px;color:var(--gold2);padding:12px 28px;border-radius:999px;
+  border:1px solid rgba(211,162,84,.45);background:rgba(211,162,84,.07);}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.two .card{padding:28px 30px;}
+.two .h{font-family:'TajB';font-size:24px;color:var(--gold);letter-spacing:.05em;margin-bottom:10px;}
+.two p{font-size:27px;line-height:1.7;}
+.two p b{font-family:'AmiriB';color:var(--gold2);}
+.note{text-align:center;font-family:'AmiriR';font-size:33px;color:#e6dcc6;line-height:1.6;}
+.note b{font-family:'AmiriB';color:var(--gold2);font-weight:700;}
+
+/* 4 gematria */
+.s4 .glow.a{width:840px;height:840px;background:rgba(38,120,130,.20);top:-320px;right:-240px;}
+.s4 .pad{z-index:2;justify-content:space-between;}
+.s4 .eqline{font-family:'TajB';font-size:86px;color:var(--cream);text-align:center;letter-spacing:.02em;}
+.s4 .eqline b{color:var(--gold2);font-weight:700;}
+.s4 .sub{text-align:center;font-family:'AmiriR';font-size:34px;color:#cfdedb;margin-top:8px;}
+.bar{display:flex;height:96px;border-radius:14px;overflow:hidden;border:1px solid rgba(211,162,84,.25);direction:rtl;}
+.seg{display:flex;align-items:center;justify-content:center;font-family:'TajB';font-size:36px;color:#cfe0dd;
+  background:rgba(255,255,255,.045);}
+.seg.a,.seg.b{flex:26;}
+.seg.mid{flex:0 0 112px;background:linear-gradient(180deg,#e9c98f,#bd8a3c);color:#231503;font-size:31px;
+  box-shadow:0 0 46px rgba(211,162,84,.7);z-index:2;}
+.barlab{display:flex;justify-content:space-between;margin-top:12px;font-family:'TajB';font-size:23px;color:var(--mute);}
+.gemcard{padding:26px 32px 22px;}
+.gem{display:flex;justify-content:center;align-items:flex-end;gap:22px;direction:rtl;}
+.gem .cell{text-align:center;min-width:88px;}
+.gem .ltr{font-family:'He';font-weight:700;font-size:66px;line-height:1.1;color:var(--gold2);}
+.gem .val{font-family:'TajB';font-size:23px;color:var(--mute);margin-top:4px;}
+.gem .plus{font-family:'TajB';font-size:30px;color:rgba(211,162,84,.55);padding-bottom:26px;}
+.gemline{margin-top:16px;padding-top:14px;border-top:1px solid rgba(211,162,84,.18);
+  text-align:center;font-family:'TajB';font-size:30px;color:var(--cream);letter-spacing:.06em;}
+.gemline b{color:var(--gold2);}
+.gemnote{text-align:center;font-family:'TajR';font-size:26px;color:var(--mute);margin-top:12px;line-height:1.6;}
+.halves{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.halves .card{padding:24px 28px;text-align:center;}
+.halves .n{font-family:'TajB';font-size:50px;color:var(--gold2);line-height:1;}
+.halves .t{font-family:'TajB';font-size:23px;color:var(--mute);margin-top:6px;}
+.halves .x{font-family:'AmiriB';font-size:31px;color:var(--cream);margin-top:10px;}
+.foot{text-align:center;font-family:'AmiriR';font-size:27px;color:#b9cbc9;line-height:1.65;}
+.foot b{font-family:'AmiriB';color:var(--gold2);}
+
+/* 5 valley */
+.s5 .bg{position:absolute;inset:0;z-index:0;}
+.s5 .bg img{width:100%;height:100%;object-fit:cover;}
+.s5 .veil{position:absolute;inset:0;z-index:1;background:
+  linear-gradient(180deg,rgba(3,10,14,.88) 0%,rgba(3,10,14,.42) 28%,rgba(3,10,14,.30) 46%,rgba(3,10,14,.86) 66%,rgba(3,10,14,.97) 100%);}
+.s5 .pad{z-index:3;justify-content:space-between;padding:92px 88px 80px;}
+.s5 .q{font-family:'AmiriB';font-size:58px;line-height:1.5;color:#fdf6e8;text-align:center;
+  text-shadow:0 10px 44px rgba(0,0,0,.95);}
+.s5 .q span{color:var(--gold2);}
+.s5 .ref2{display:block;font-family:'TajB';font-size:24px;color:var(--gold);letter-spacing:.16em;margin-top:20px;}
+.s5 .mid{font-size:28px;line-height:1.9;text-align:center;max-width:900px;margin:0 auto;color:#dbe7e5;
+  text-shadow:0 6px 30px rgba(0,0,0,.95);}
+.s5 .mid b{color:var(--gold2);font-family:'AmiriB';font-size:31px;}
+.s5 .hint{text-align:center;font-family:'TajB';font-size:21px;color:#93a8a9;letter-spacing:.18em;}
+
+/* 6 summary */
+.pg{position:absolute;bottom:44px;left:0;right:0;text-align:center;z-index:8;
+  font-family:'TajB';font-size:20px;color:#8ea5a6;letter-spacing:.2em;}
+/* 6 shepherd life */
+.s6b .glow.a{width:860px;height:860px;background:rgba(211,162,84,.13);top:-340px;left:-200px;}
+.s6b .pad{z-index:2;justify-content:space-between;}
+.s6b .intro{font-family:'AmiriR';font-size:30px;line-height:1.8;color:#dbe7e5;}
+.s6b .intro b{font-family:'AmiriB';color:var(--gold2);}
+.days{display:flex;flex-direction:column;}
+.day{display:flex;gap:24px;align-items:flex-start;padding:24px 2px;border-top:1px solid rgba(211,162,84,.18);}
+.day .k{flex:0 0 116px;font-family:'AmiriB';font-size:34px;color:var(--gold2);line-height:1.3;}
+.day .tx{font-size:26px;line-height:1.7;color:#dfe9e7;}
+.day .tx b{font-family:'AmiriB';color:var(--gold2);font-weight:700;}
+.s6b .close{font-family:'AmiriB';font-size:30px;color:#e6dcc6;text-align:center;line-height:1.6;}
+.s6b .close b{color:var(--gold2);}
+/* 7 tools */
+.s7b .glow.a{width:820px;height:820px;background:rgba(38,120,130,.20);top:-320px;right:-220px;}
+.s7b .pad{z-index:2;justify-content:space-between;}
+.tools{display:flex;flex-direction:column;gap:18px;}
+.tool{display:flex;gap:26px;align-items:center;padding:28px 30px;border-radius:20px;
+  border:1px solid rgba(211,162,84,.22);background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.014));}
+.tool .ic{flex:0 0 78px;height:78px;border-radius:50%;border:1px solid rgba(211,162,84,.5);
+  display:flex;align-items:center;justify-content:center;font-size:36px;color:var(--gold2);}
+.tool .tx .n{font-family:'AmiriB';font-size:38px;color:var(--cream);}
+.tool .tx .d{font-size:25px;line-height:1.65;color:var(--mute);margin-top:4px;}
+.s7b .q7{text-align:center;font-family:'AmiriB';font-size:44px;color:var(--gold2);line-height:1.5;}
+.s7b .q7 small{display:block;font-family:'TajB';font-size:21px;color:var(--gold);letter-spacing:.14em;margin-top:10px;}
+/* 8 seventeen */
+.s8b .glow.a{width:900px;height:900px;background:rgba(211,162,84,.12);bottom:-420px;right:-240px;}
+.s8b .pad{z-index:2;justify-content:space-between;}
+.grid17{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;}
+.chip{padding:13px 10px;border:1px solid rgba(211,162,84,.20);border-radius:14px;text-align:center;
+  background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.012));}
+.chip .t{font-family:'AmiriB';font-size:25px;color:var(--gold2);line-height:1.3;}
+.chip .s{font-size:18px;color:#9db4b8;line-height:1.45;margin-top:5px;}
+.chip.sum{border-color:rgba(211,162,84,.55);background:linear-gradient(160deg,rgba(211,162,84,.18),rgba(211,162,84,.05));}
+.chip.sum .t{color:#fff6e4;}
+.s8b .close{text-align:center;font-family:'AmiriB';font-size:31px;color:#e6dcc6;line-height:1.55;}
+.s8b .close b{color:var(--gold2);}
+.s9 .glow.a{width:900px;height:900px;background:rgba(211,162,84,.13);bottom:-400px;left:-260px;}
+.s6 .pad{z-index:2;justify-content:space-between;}
+.rows{display:flex;flex-direction:column;margin-top:14px;}
+.row{display:flex;gap:24px;align-items:center;padding:22px 4px;border-bottom:1px solid rgba(211,162,84,.18);}
+.row:last-child{border-bottom:0;}
+.row .idx{flex:0 0 62px;height:62px;border-radius:50%;border:1px solid rgba(211,162,84,.5);
+  display:flex;align-items:center;justify-content:center;font-family:'TajB';font-size:27px;color:var(--gold2);}
+.row .tx .t{font-family:'AmiriB';font-size:38px;color:var(--cream);line-height:1.3;}
+.row .tx .d{font-family:'TajR';font-size:24px;color:var(--mute);margin-top:4px;line-height:1.55;}
+.sum{text-align:center;}
+.sum .f{font-family:'AmiriB';font-size:44px;color:var(--gold2);line-height:1.45;}
+.src{padding-top:20px;margin-top:18px;border-top:1px solid rgba(211,162,84,.2);
+  font-family:'TajR';font-size:21px;color:#8ea5a6;text-align:center;line-height:1.7;}
+
+
+/* ===== show player ===== */
+html,body{background:#040e13;overflow:hidden;height:100%;}
+#stageWrap{position:fixed;inset:0;}
+#stage{width:1080px;height:1350px;position:absolute;left:50%;top:calc(50% - 26px);
+  transform:translate(-50%,-50%) scale(1);transform-origin:center center;
+  box-shadow:0 40px 120px rgba(0,0,0,.75);background:#061219;}
+#stage .slide{position:absolute;inset:0;margin:0;opacity:0;visibility:hidden;
+  transition:opacity 1.15s ease, visibility 1.15s;z-index:1;}
+#stage .slide.on{opacity:1;visibility:visible;z-index:2;}
+#stage .pg{display:none;}   /* رقم الشريحة داخل التصميم — نستعمل عدّاد العرض */
+/* new content slides */
+.snew .glow.gA{width:900px;height:900px;background:rgba(211,162,84,.13);top:-340px;left:-220px;}
+.snew .glow.gB{width:860px;height:860px;background:rgba(38,120,130,.20);bottom:-360px;right:-240px;}
+.snew .glow.gC{width:900px;height:900px;background:rgba(211,162,84,.10);bottom:-420px;left:-300px;}
+.snew .pad{justify-content:space-between;z-index:2;}
+.snew h2{font-size:74px;}
+.h2sub{display:block;font-family:'AmiriR';font-size:30px;color:#c9d8d5;margin-top:10px;padding:0 2px;}
+.spsalm .pad{justify-content:flex-start;}
+.spsalm .h2sub{display:none;}
+.psalmbox{margin-top:30px;padding:34px 38px;border-radius:22px;border:1px solid rgba(211,162,84,.22);
+  background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.012));}
+.psalmbox p{font-family:'AmiriR';font-size:34px;line-height:1.95;color:#eef3f0;text-align:right;margin-bottom:12px;}
+.psalmbox p:last-child{margin-bottom:0;}
+.psalmbox b{font-family:'TajB';font-size:21px;color:var(--gold);margin-left:12px;vertical-align:3px;}
+.snew .note{line-height:1.75;font-size:32px;}
+.spsalm .note{margin-top:auto;}
+.cmp{display:flex;flex-direction:column;gap:20px;}
+.cmpitem{display:flex;align-items:center;gap:26px;padding:34px 34px;border-radius:22px;
+  border:1px solid rgba(211,162,84,.22);
+  background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.012));}
+.cmpitem .kt{flex:0 0 176px;text-align:center;font-family:'AmiriB';font-size:44px;color:#cfdcd9;
+  border-left:1px solid rgba(211,162,84,.28);padding-left:16px;}
+.cmpitem .kx{flex:1;font-size:29px;line-height:1.8;color:#dfe9e7;}
+.cmpitem .kx b{font-family:'AmiriB';color:var(--gold2);}
+.cmpitem.you{border-color:rgba(211,162,84,.5);
+  background:linear-gradient(160deg,rgba(211,162,84,.16),rgba(211,162,84,.04));}
+.cmpitem.you .kt{color:var(--gold2);}
+.qlist{list-style:none;margin:10px 0 0;padding:0;}
+.qlist li{position:relative;padding:19px 46px 19px 0;border-bottom:1px solid rgba(211,162,84,.16);
+  font-family:'AmiriR';font-size:34px;line-height:1.65;color:#e6ece9;}
+.qlist li:before{content:"";position:absolute;right:12px;top:36px;width:10px;height:10px;
+  border:1px solid var(--gold);transform:rotate(45deg);}
+.rows.sp .row{padding:26px 4px;}
+.rows.sp .row .tx .t{font-size:40px;}
+.rows.sp .row .tx .d{font-size:26px;}
+/* ===== controls ===== */
+#ui{position:fixed;left:0;right:0;bottom:0;z-index:40;transition:opacity .45s ease;}
+body.idle #ui{opacity:.18;}
+#prog{height:3px;background:rgba(255,255,255,.10);}
+#prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8a5f22,#f2d69f);}
+#bar{display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 14px 16px;
+  background:linear-gradient(180deg,rgba(4,14,19,0),rgba(4,14,19,.72));}
+.btn{appearance:none;border:1px solid rgba(211,162,84,.35);background:rgba(10,26,34,.65);
+  color:#f2d69f;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:.2s;backdrop-filter:blur(6px);}
+.btn:hover{background:rgba(211,162,84,.20);border-color:rgba(211,162,84,.7);}
+.btn.big{width:56px;height:56px;}
+.btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+#count{font-family:'TajB';font-size:14px;color:#9db4b8;min-width:64px;text-align:center;letter-spacing:.12em;direction:ltr;}
+/* ===== gate ===== */
+#gate{position:fixed;inset:0;z-index:90;background:radial-gradient(60% 60% at 50% 40%,#0d2430,#040d12 80%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;
+  transition:opacity .8s ease, visibility .8s;}
+#gate.hide{opacity:0;visibility:hidden;}
+#gate .k{font-family:'TajB';font-size:14px;letter-spacing:.42em;color:#d3a254;}
+#gate h1{font-family:'AmiriB';font-size:64px;color:#fdf6e8;line-height:1.3;}
+#gate .s{font-family:'AmiriR';font-size:22px;color:#a8bfc4;margin-top:-6px;}
+#gate .ext{display:none;font-family:'TajR';font-size:14px;color:#d3a254;margin-top:14px;
+  border:1px solid rgba(211,162,84,.35);border-radius:20px;padding:5px 16px;}
+#gate .go{margin-top:14px;appearance:none;border:1px solid rgba(211,162,84,.65);
+  background:linear-gradient(180deg,rgba(211,162,84,.22),rgba(211,162,84,.08));color:#f7efe0;
+  font-family:'TajB';font-size:22px;padding:16px 42px;border-radius:999px;cursor:pointer;transition:.25s;}
+#gate .go:hover{background:rgba(211,162,84,.32);transform:translateY(-1px);}
+#gate .alt{appearance:none;background:none;border:0;color:#7f979b;font-family:'TajR';font-size:15px;
+  cursor:pointer;text-decoration:underline;text-underline-offset:4px;}
+#gate .hint{position:absolute;bottom:26px;font-family:'TajR';font-size:13px;color:#5c7478;line-height:1.9;}
+
+</style>
+</head>
+<body>
+<article class="document-content">
+<div id="stageWrap"><div id="stage">
+<section data-dur="8000" class="slide s1">
+  <div class="bg"><img src="assets/img/psalm-23-1.jpg"></div>
+  <div class="veil"></div>
+  <div class="plate"></div>
+  <div class="pad">
+    <div class="top">
+      <div class="kicker">تأمّل في المزامير</div>
+      <div class="sub">مزمور الراعي … في نصّه العبري</div>
+    </div>
+    <div class="bottom">
+      <div class="ps">مزمور <span>23</span></div>
+      <div class="v">«الرَّبُّ رَاعِيَّ فَلَا يُعْوِزُنِي شَيْءٌ»</div>
+      <div class="orn"><i class="l"></i><i class="d"></i><i class="l r"></i></div>
+      <div class="pill">سرّ مخفيّ في 55 كلمة</div>
+    </div>
+  </div>
+  <div class="pg"><span dir="ltr">1 / 9</span></div>
+</section>
+<section data-dur="11000" class="slide s2">
+  <div class="glow a"></div><div class="glow b"></div>
+  <div class="pad">
+    <div class="head">
+      <div class="eyebrow"><span class="bar"></span>البنية العددية</div>
+      <h2>المزمور كلّه في <em>55 كلمة</em></h2>
+    </div>
+    <div class="hero">
+      <div class="big55">55</div>
+      <div class="bigcap">كلمة في النصّ العبري المازوريتي</div>
+    </div>
+    <div class="card eqcard">
+      <div class="eq" dir="ltr">1 + 2 + 3 + 4 + 5 + 6 + 7 + 8 + 9 + 10 = 55</div>
+      <div class="eqs">مجموع الأعداد من 1 إلى 10</div>
+    </div>
+    <div class="body"><div class="card">
+      <div class="lbl">لماذا 55؟<i></i></div>
+      <p>والعدد <span class="num">10</span> يرمز في الكتاب المقدّس إلى الكمال والامتلاء: عشر ضربات، عشر وصايا، عشر عذارى.
+      فداود يقول لك بهذا: <b style="font-family:'AmiriB';color:var(--gold2)">في هذا المزمور تجد كلّ ما تحتاجه</b>؛
+      كلّ فيض رعاية الله مجموعٌ هنا، ولا كلمة واحدة زائدة.</p>
+    </div></div>
+  </div>
+  <div class="pg"><span dir="ltr">2 / 9</span></div>
+</section>
+<section data-dur="12000" class="slide s3">
+  <div class="glow a"></div>
+  <div class="pad">
+    <div class="head">
+      <div class="eyebrow" style="justify-content:center"><span class="bar" style="transform:scaleX(-1)"></span>قلب المزمور<span class="bar"></span></div>
+      <h2>في المنتصف تمامًا:<br>الكلمات <em>27</em> و<em>28</em> و<em>29</em></h2>
+    </div>
+    <div>
+      <div class="he">כִּי־אַתָּה עִמָּדִי</div>
+      <div class="tr">ki attāh ʿimmādī</div>
+      <div class="verse">«لِأَنَّكَ <span style="color:var(--gold2)">أَنْتَ مَعِي</span>»
+        <span class="ref">مزمور <span dir="ltr">23:4</span></span></div>
+      <div class="badge"><span>الكلمة 28 في المركز هي «أنت»</span></div>
+    </div>
+    <div class="two">
+      <div class="card">
+        <div class="h">قبل المركز</div>
+        <p>يتكلّم داود <b>عن</b> الله: «يُربضني… يُورِدُني».</p>
+      </div>
+      <div class="card">
+        <div class="h">بعد المركز</div>
+        <p>ويتكلّم <b>إلى</b> الله: «أنتَ معي… تُرَتِّبُ».</p>
+      </div>
+    </div>
+    <div class="note">ثلاث كلماتٍ فقط تفصل بين السماء والأرض:<br><b>«أنت معي»</b> — وهي محور المزمور كلّه.</div>
+  </div>
+  <div class="pg"><span dir="ltr">3 / 9</span></div>
+</section>
+<section data-dur="13000" class="slide s4">
+  <div class="glow a"></div>
+  <div class="pad">
+    <div>
+      <div class="eyebrow"><span class="bar"></span>العدد المخفيّ</div>
+      <div class="eqline" dir="ltr">26 + 3 + 26 = <b>55</b></div>
+      <div class="sub">نصفان متساويان، وبينهما القلب</div>
+    </div>
+    <div>
+      <div class="bar">
+        <div class="seg a">26</div>
+        <div class="seg mid">3</div>
+        <div class="seg b">26</div>
+      </div>
+      <div class="barlab"><span>كلمة قبل المركز</span><span>«أنت معي»</span><span>كلمة بعد المركز</span></div>
+    </div>
+    <div class="card gemcard">
+      <div class="gem">
+        <div class="cell"><div class="ltr">י</div><div class="val">10</div></div>
+        <div class="plus">+</div>
+        <div class="cell"><div class="ltr">ה</div><div class="val">5</div></div>
+        <div class="plus">+</div>
+        <div class="cell"><div class="ltr">ו</div><div class="val">6</div></div>
+        <div class="plus">+</div>
+        <div class="cell"><div class="ltr">ה</div><div class="val">5</div></div>
+      </div>
+      <div class="gemline" dir="ltr">10 + 5 + 6 + 5 = <b>26</b></div>
+      <div class="gemnote">القيمة العددية لاسم الله <b style="font-family:'AmiriB';color:var(--gold2)">يهوه</b> (YHWH) بحساب الجيماتريا</div>
+    </div>
+    <div class="halves">
+      <div class="card"><div class="n">26</div><div class="t">قبل المركز</div><div class="x">يهوه يتقدّمك</div></div>
+      <div class="card"><div class="n">26</div><div class="t">بعد المركز</div><div class="x">يهوه يسند خلفك</div></div>
+    </div>
+    <div class="foot">يبدأ المزمور «الرَّبُّ رَاعِيَّ» وينتهي «فِي بَيْتِ الرَّبِّ» — والاسم في العبرية <b>يهوه</b> في الطرفين<br>
+      <span style="font-family:'AmiriB';font-size:34px;color:var(--gold2)">فالله يحيط بك من كلّ جهة.</span></div>
+  </div>
+  <div class="pg"><span dir="ltr">4 / 9</span></div>
+</section>
+<section data-dur="11000" class="slide s5">
+  <div class="bg"><img src="assets/img/psalm-23-2.jpg"></div>
+  <div class="veil"></div>
+  <div class="plate"></div>
+  <div class="pad">
+    <div class="eyebrow"><span class="bar"></span>مزمور <span dir="ltr">23:4</span></div>
+    <div class="q">«أيضًا إذا سرتُ في وادي ظِلِّ الموت<br>لا أخافُ شَرًّا،<br>لِأَنَّكَ <span>أَنْتَ مَعِي</span>»
+      <span class="ref2">الكلمات 27 و28 و29</span></div>
+    <div class="mid">ترد الكلمات الثلاث بالضبط <b>داخل هذا الوادي</b>: لم يضعها داود في المراعي الخضراء،
+      بل في أحلكِ مكان. هناك — حيث لا ترى شيئًا — يصبح الله «معك».</div>
+  </div>
+  <div class="pg"><span dir="ltr">5 / 9</span></div>
+</section>
+<section data-dur="14000" class="slide s6b">
+  <div class="glow a"></div>
+  <div class="pad">
+    <div>
+      <div class="eyebrow"><span class="bar"></span>من قلب الحياة الرعوية</div>
+      <h2>الراعي… قبل ثلاثة آلاف سنة</h2>
+    </div>
+    <div class="intro">داود، أصغر أبناء يسّا الثمانية، كان هو مَن يحرس غنم أبيه، بينما أخذ إخوته الأكبر مهامَّ «أهمّ».
+      هناك، في وحدة المراعي، تشكّل قلبه… ومن هناك وُلد هذا المزمور.</div>
+    <div class="days">
+      <div class="day"><div class="k">صباحًا</div><div class="tx">يُخرج القطيع من الحظيرة إلى المرعى، ويختار <b>مراعيَ خضرًا ومياهًا هادئة</b>؛ فالغنم لا تحبّ المياه السريعة خوفًا من الزَّلق.</div></div>
+      <div class="day"><div class="k">نهارًا</div><div class="tx">يسير <b>أمام القطيع</b> وصوته معروف، يفحص الطريق، ويضمد الجروح الصغيرة <b>بالزيت</b> المُطيّب المُهدِّئ.</div></div>
+      <div class="day"><div class="k">ليلًا</div><div class="tx">يسهر في «وادي ظلّ الموت» — وهي أودية حقيقية ضيّقة: منحدرات، سيول مفاجئة، وذئاب ودببة وأسود. داود نفسه قتل أسدًا ودبًّا لينقذ غنمه (1 صموئيل <span dir="ltr">17:34-36</span>).</div></div>
+      <div class="day"><div class="k">دائمًا</div><div class="tx">يعرف الراعي كلّ خروفٍ <b>باسمه</b>: مَن هو خائف، مَن يتقدّم، ومَن يكثر جرحه. علاقة شخصية، لا وظيفة.</div></div>
+    </div>
+    <div class="close">لم يكن المزمور خيالًا شعريًّا… بل ذاكرة راعٍ يعرف مِن أين يأتي الأمان.</div>
+  </div>
+  <div class="pg"><span dir="ltr">6 / 9</span></div>
+</section>
+<section data-dur="12000" class="slide s7b">
+  <div class="glow a"></div>
+  <div class="pad">
+    <div>
+      <div class="eyebrow"><span class="bar"></span>عدّة الراعي</div>
+      <h2>أدوات في يده…<br><em>ورحمة في قلبه</em></h2>
+    </div>
+    <div class="tools">
+      <div class="tool"><div class="ic"><svg width="40" height="40" viewBox="0 0 42 42" fill="none" stroke="#f2d69f" stroke-width="2.6" stroke-linecap="round"><path d="M15 37V17a7.5 7.5 0 0 1 15 0v3.5"/></svg></div><div class="tx">
+        <div class="n">العكاز</div>
+        <div class="d">عودٌ طويل منحنٍ من أعلاه، يُرجع به الخروف إذا شرد نحو الخطر.</div></div></div>
+      <div class="tool"><div class="ic"><svg width="40" height="40" viewBox="0 0 42 42" fill="none" stroke="#f2d69f" stroke-width="2.4" stroke-linecap="round"><path d="M12 32.5 25.5 19" stroke-width="4.6"/><circle cx="28.5" cy="16" r="5.4" fill="#f2d69f" stroke="none"/></svg></div><div class="tx">
+        <div class="n">العصا</div>
+        <div class="d">عودٌ غليظ يُدفَع به عن القطيع أمام الوحوش المفترسة.</div></div></div>
+      <div class="tool"><div class="ic"><svg width="40" height="40" viewBox="0 0 42 42" fill="none" stroke="#f2d69f" stroke-width="2.4" stroke-linejoin="round"><path d="M16.5 10h9v5l3.2 4.2v12.3a3 3 0 0 1-3 3h-9.4a3 3 0 0 1-3-3V19.2L16.5 15z"/><path d="M21 25.5c1.8 1.9 2.6 2.9 2.6 4a2.6 2.6 0 0 1-5.2 0c0-1.1.8-2.1 2.6-4z" fill="#f2d69f" stroke="none"/></svg></div><div class="tx">
+        <div class="n">الزيت</div>
+        <div class="d">يُدهن به الجرح الصغير، فيداوي ويُهدّئ. ومنه صارت المسحة صورةً للفرح والكرامة.</div></div></div>
+    </div>
+    <div class="q7">«عَصَاكَ وَعُكَّازُكَ هُمَا يُعَزِّيَانِنِي»<small>مزمور <span dir="ltr">23:4</span></small></div>
+  </div>
+  <div class="pg"><span dir="ltr">7 / 9</span></div>
+</section>
+<section data-dur="15000" class="slide s8b">
+  <div class="glow a"></div>
+  <div class="pad">
+    <div>
+      <div class="eyebrow"><span class="bar"></span>أبعاد الرعاية</div>
+      <h2>17 لمسةً من الراعي<br><em>في 55 كلمة</em></h2>
+    </div>
+    <div class="grid17">
+      <div class="chip"><div class="t">العلاقة</div><div class="s">«الرَّبُّ رَاعِيَّ»</div></div>
+      <div class="chip"><div class="t">الرعاية</div><div class="s">«فَلَا يُعْوِزُنِي شَيْءٌ»</div></div>
+      <div class="chip"><div class="t">الراحة</div><div class="s">«فِي مَرَاعٍ خُضْرٍ يُرْبِضُنِي»</div></div>
+      <div class="chip"><div class="t">الانتعاش</div><div class="s">«إِلَى مِيَاهِ الرَّاحَةِ يُورِدُنِي»</div></div>
+      <div class="chip"><div class="t">الشفاء</div><div class="s">«يَرُدُّ نَفْسِي»</div></div>
+      <div class="chip"><div class="t">القيادة</div><div class="s">«يَهْدِينِي إِلَى سُبُلِ الْبِرِّ»</div></div>
+      <div class="chip"><div class="t">الدافع</div><div class="s">«مِنْ أَجْلِ اسْمِهِ»</div></div>
+      <div class="chip"><div class="t">الاختبار</div><div class="s">«إِذَا سِرْتُ فِي وَادِي ظِلِّ الْمَوْتِ»</div></div>
+      <div class="chip"><div class="t">الحماية</div><div class="s">«لَا أَخَافُ شَرًّا»</div></div>
+      <div class="chip"><div class="t">الوفاء</div><div class="s">«لِأَنَّكَ أَنْتَ مَعِي»</div></div>
+      <div class="chip"><div class="t">التأديب</div><div class="s">«عَصَاكَ وَعُكَّازُكَ»</div></div>
+      <div class="chip"><div class="t">الشركة</div><div class="s">«تُرَتِّبُ قُدَّامِي مَائِدَةً»</div></div>
+      <div class="chip"><div class="t">المسحة</div><div class="s">«مَسَحْتَ بِالدُّهْنِ رَأْسِي»</div></div>
+      <div class="chip"><div class="t">الفيض</div><div class="s">«كَأْسِي رَيَّا»</div></div>
+      <div class="chip"><div class="t">البركة</div><div class="s">«إِنَّمَا خَيْرٌ وَرَحْمَةٌ يَتْبَعَانِنِي»</div></div>
+      <div class="chip"><div class="t">الرجاء</div><div class="s">«أَسْكُنُ فِي بَيْتِ الرَّبِّ»</div></div>
+      <div class="chip"><div class="t">الأبدية</div><div class="s">«إِلَى مَدَى الْأَيَّامِ»</div></div>
+      <div class="chip sum"><div class="t">والكمال</div><div class="s">55 = مجموع 1 إلى 10</div></div>
+    </div>
+    <div class="close">سبعة عشر بُعدًا للرعاية… في مزمورٍ واحد.<br><b>لأنّ الذي يرعى هو يهوه نفسه.</b></div>
+  </div>
+  <div class="pg"><span dir="ltr">8 / 9</span></div>
+</section>
+
+<section data-dur="17000" class="slide snew spsalm">
+  <div class="glow gA"></div>
+  <div class="pad">
+    <div class="eyebrow"><span class="bar"></span>النصّ كاملًا — ترجمة فان دايك</div>
+    <h2>مزمور <em>23</em><span class="h2sub">اَلرَّبُّ رَاعِيَّ فَلَا يُعْوِزُنِي شَيْءٌ</span></h2>
+    <div class="psalmbox">
+      <p><b>1</b> اَلرَّبُّ رَاعِيَّ فَلَا يُعْوِزُنِي شَيْءٌ.</p>
+      <p><b>2</b> فِي مَرَاعٍ خُضْرٍ يُرْبِضُنِي. إِلَى مِيَاهِ الرَّاحَةِ يُورِدُنِي.</p>
+      <p><b>3</b> يَرُدُّ نَفْسِي. يَهْدِينِي إِلَى سُبُلِ الْبِرِّ مِنْ أَجْلِ اسْمِهِ.</p>
+      <p><b>4</b> أَيْضًا إِذَا سِرْتُ فِي وَادِي ظِلِّ الْمَوْتِ لَا أَخَافُ شَرًّا، لِأَنَّكَ أَنْتَ مَعِي. عَصَاكَ وَعُكَّازُكَ هُمَا يُعَزِّيَانِنِي.</p>
+      <p><b>5</b> تُرَتِّبُ قُدَّامِي مَائِدَةً تُجَاهَ مُضَايِقِيَّ. مَسَحْتَ بِالدُّهْنِ رَأْسِي. كَأْسِي رَيَّا.</p>
+      <p><b>6</b> إِنَّمَا خَيْرٌ وَرَحْمَةٌ يَتْبَعَانِنِي كُلَّ أَيَّامِ حَيَاتِي، وَأَسْكُنُ فِي بَيْتِ الرَّبِّ إِلَى مَدَى الْأَيَّامِ.</p>
+    </div>
+    <div class="note">خمسٌ وخمسون كلمة… وقلبُها في المنتصف: <b>«أَنْتَ مَعِي»</b>.</div>
+  </div>
+</section>
+
+
+<section data-dur="13000" class="slide snew">
+  <div class="glow gB"></div>
+  <div class="pad">
+    <div class="eyebrow"><span class="bar"></span>ما يفرّق الخروف عنّي</div>
+    <h2>الخروف لا خيار له…<br><em>وأنا لي الخيار</em></h2>
+    <div class="cmp">
+      <div class="cmpitem">
+        <div class="kt">الخروف</div>
+        <div class="kx">يتبع بعمى، ويضلّ بسهولة، ويُصاب بالذعر، ولا دفاع له أمام الأعداء.<br>
+          <b>عليه</b> أن يتبع الراعي — لا خيار له.</div>
+      </div>
+      <div class="cmpitem you">
+        <div class="kt">أنت</div>
+        <div class="kx">أعطاك الله عقلًا وإرادةً وقدرةً على القرار.<br>
+          <b>تستطيع</b> أن تتبع الراعي — وهنا يقع التحدّي.</div>
+      </div>
+    </div>
+    <div class="note">«اَلرَّبُّ رَاعِيَّ» — ليست «يمكن أن يكون» ولا «ينبغي أن يكون»، بل <b>هو</b>: هذا قرار.</div>
+  </div>
+</section>
+
+
+<section data-dur="15000" class="slide snew">
+  <div class="glow gA"></div>
+  <div class="pad">
+    <div class="eyebrow"><span class="bar"></span>كيف تعيش المزمور</div>
+    <h2>خمس خطوات…<br><em>في خمس دقائق</em></h2>
+    <div class="rows sp">
+      <div class="row"><div class="idx">1</div><div class="tx">
+        <div class="t">اتّخذ القرار</div>
+        <div class="d">«الرَّبُّ رَاعِيَّ» — ليس راعي الآخرين، بل راعيَّ أنا.</div></div></div>
+      <div class="row"><div class="idx">2</div><div class="tx">
+        <div class="t">ثِق به يوميًّا</div>
+        <div class="d">الغنم لا تفهم لماذا الأودية المظلمة… لكنها تعرف الصوت وتتبعه.</div></div></div>
+      <div class="row"><div class="idx">3</div><div class="tx">
+        <div class="t">ميّز صوته</div>
+        <div class="d">بالكتاب، والصلاة، والشركة، والروح القدس.</div></div></div>
+      <div class="row"><div class="idx">4</div><div class="tx">
+        <div class="t">ابقَ قريبًا منه</div>
+        <div class="d">«أَنْتَ مَعِي» ليست طريقًا باتجاه واحد — بل قرار يومي.</div></div></div>
+      <div class="row"><div class="idx">5</div><div class="tx">
+        <div class="t">اكتب مزمورك</div>
+        <div class="d">تذكّر مراعيَه الخضر، وشفاءه، وأوديته، ومائدته.</div></div></div>
+    </div>
+    <div class="note">الراعي لا يقودك إلى مكانٍ آمن فقط… بل يمشي معك في كلّ مكان.</div>
+  </div>
+</section>
+
+
+<section data-dur="15000" class="slide snew">
+  <div class="glow gC"></div>
+  <div class="pad">
+    <div class="eyebrow"><span class="bar"></span>وقفة شخصية</div>
+    <h2>اكتب مزمورك <em>23</em></h2>
+    <ul class="qlist">
+      <li>متى قادني إلى «مَرَاعٍ خُضْر» ومنحني راحة؟</li>
+      <li>متى «رَدَّ نَفْسِي» وشَفاني من الداخل؟</li>
+      <li>عبر أيّ «وَادِي ظِلِّ الْمَوْتِ» أمرّ الآن؟</li>
+      <li>أين «يُرَتِّبُ قُدّامِي مَائِدَةً» وسط الضغط؟</li>
+      <li>وبماذا جعل «كَأْسِي رَيَّا»؟</li>
+    </ul>
+    <div class="note">اكتُبه، واشكر، واجعله شهادتك.<br><b>والسؤال ليس: هل الطريق آمن؟ بل: مَن يسير معك فيه.</b></div>
+  </div>
+</section>
+
+<section data-dur="17000" class="slide s9">
+  <div class="glow a"></div>
+  <div class="pad">
+    <div>
+      <div class="eyebrow"><span class="bar"></span>الخلاصة</div>
+      <h2>في هذا المزمور<br><em>كلّ ما تحتاجه</em></h2>
+    </div>
+    <div class="rows">
+      <div class="row"><div class="idx">26</div><div class="tx">
+        <div class="t">هو يتقدّمك</div>
+        <div class="d">النصف الأوّل: «الرَّبُّ رَاعِيَّ فَلَا يُعْوِزُنِي شَيْءٌ».</div></div></div>
+      <div class="row"><div class="idx">28</div><div class="tx">
+        <div class="t">هو معك</div>
+        <div class="d">قلب المزمور، الكلمة الثامنة والعشرون: «أَنْتَ مَعِي».</div></div></div>
+      <div class="row"><div class="idx">26</div><div class="tx">
+        <div class="t">هو يسند خلفك</div>
+        <div class="d">النصف الثاني: «تُرَتِّبُ قُدَّامِي مَائِدَةً تُجَاهَ مُضَايِقِيَّ».</div></div></div>
+      <div class="row"><div class="idx">55</div><div class="tx">
+        <div class="t">وهو يحيطك</div>
+        <div class="d">26 + 3 + 26: كمالٌ لا ينقصه شيء.</div></div></div>
+    </div>
+    <div class="sum">
+      <div class="f">والسؤال ليس: هل الطريق آمن؟<br>بل: مَن يسير معك فيه.</div>
+      <div class="src">المصدر: مقال «الراعي الذي هو معك» — bibelstudium.de، عن مزمور 23 والنصّ المازوريتي<br>شاركها مع مَن يحتاج أن يعرف أنّ الراعي معه.</div>
+    </div>
+  </div>
+  <div class="pg"><span dir="ltr">9 / 9</span></div>
+</section>
+</div></div>
+<div id="ui"><div id="prog"><i></i></div><div id="bar"><button class="btn" id="prev" title="السابق"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="btn big" id="play" title="تشغيل/إيقاف"></button><button class="btn" id="next" title="التالي"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><div id="count">1 / 13</div><button class="btn" id="mute" title="الصوت"></button><button class="btn" id="full" title="ملء الشاشة"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 15v5h-5M20 9V4h-5M4 15v5h5"/></svg></button></div></div>
+<div id="gate"><div class="k">مزمور ٢٣</div><h1>الراعي الذي هو معك</h1><div class="s">عرض تلقائي · ١٣ شريحة · ترنيمة هادئة</div><button class="go" id="go">ابدأ العرض</button><button class="alt" id="goNo">ابدأ بدون موسيقى</button><div class="ext" id="note-ext" style="display:inline-block">الموسيقى: ترنيمة «يسوع أنت إلهي»</div><div class="hint">مسافة: إيقاف/تشغيل · الأسهم: التالي/السابق · M: الصوت · F: ملء الشاشة</div></div>
+<audio id="mus" loop preload="none" src="assets/audio/psalm-23-music.mp3"></audio>
+<script>
+(function(){
+  const stage=document.getElementById('stage');
+  const slides=[...stage.querySelectorAll('.slide')];
+  const prog=document.querySelector('#prog i');
+  const count=document.getElementById('count');
+  const gate=document.getElementById('gate');
+  const ui=document.getElementById('ui');
+  const audio=document.getElementById('mus');
+  /* يمكن استبدال الموسيقى المضمّنة بوضع ملف music.mp3 في نفس مجلّد هذا الملف */
+  (function(){
+    try{
+      const probe=new Audio(); probe.preload='metadata'; probe.src='assets/audio/psalm-23-music.mp3';
+      probe.addEventListener('loadedmetadata',()=>{
+        if(!probe.duration) return;
+        audio.src='assets/audio/psalm-23-music.mp3'; audio.loop=true; audio.load();
+        const n=document.getElementById('note-ext'); if(n) n.style.display='inline-block';
+      });
+    }catch(e){}
+  })();
+  const btnPlay=document.getElementById('play'), btnMute=document.getElementById('mute');
+  let idx=0, playing=false, elapsed=0, last=0, fadeTimer=null;
+
+  const ICON_PLAY='<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>';
+  const ICON_PAUSE='<svg viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg>';
+  const ICON_ON='<svg viewBox="0 0 24 24"><path d="M4 9v6h3l5 4V5L7 9H4z"/><path d="M17 9.5a4 4 0 0 1 0 5"/></svg>';
+  const ICON_OFF='<svg viewBox="0 0 24 24"><path d="M4 9v6h3l5 4V5L7 9H4z"/><path d="M17 9l4 6M21 9l-4 6"/></svg>';
+
+  function fit(){
+    const s=Math.min(window.innerWidth/1080, (window.innerHeight-104)/1350);
+    stage.style.transform='translate(-50%,-50%) scale('+s+')';
+  }
+  window.addEventListener('resize',fit); fit();
+
+  function dur(){ return (+slides[idx].dataset.dur)||11000; }
+  function render(){
+    slides.forEach((s,i)=>s.classList.toggle('on', i===idx));
+    count.textContent=(idx+1)+' / '+slides.length;
+    prog.style.width='0%'; elapsed=0;
+  }
+  function go(n){
+    idx=(n+slides.length)%slides.length;
+    render();
+  }
+  function toggle(force){
+    playing = (typeof force==='boolean') ? force : !playing;
+    btnPlay.innerHTML = playing?ICON_PAUSE:ICON_PLAY;
+    last=0;
+  }
+  function frame(ts){
+    if(playing){
+      if(last) elapsed += ts-last;
+      last=ts;
+      const p=Math.min(elapsed/dur(),1);
+      prog.style.width=(p*100)+'%';
+      if(p>=1) go(idx+1);
+    } else { last=ts; }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  // controls
+  document.getElementById('next').onclick=()=>go(idx+1);
+  document.getElementById('prev').onclick=()=>go(idx-1);
+  btnPlay.onclick=()=>toggle();
+  document.getElementById('full').onclick=()=>{
+    if(!document.fullscreenElement){ (document.documentElement.requestFullscreen||function(){}).call(document.documentElement); }
+    else { document.exitFullscreen(); }
+  };
+  function muteIcon(){ btnMute.innerHTML = audio.muted?ICON_OFF:ICON_ON; }
+  btnMute.onclick=()=>{ audio.muted=!audio.muted; muteIcon(); };
+  muteIcon();
+
+  document.addEventListener('keydown',e=>{
+    if(e.key===' '){ e.preventDefault(); toggle(); }
+    else if(e.key==='ArrowRight'||e.key==='ArrowDown'){ go(idx+1); }
+    else if(e.key==='ArrowLeft'||e.key==='ArrowUp'){ go(idx-1); }
+    else if(e.key.toLowerCase()==='m'){ btnMute.click(); }
+    else if(e.key.toLowerCase()==='f'){ document.getElementById('full').click(); }
+  });
+
+  // tap zones
+  stage.addEventListener('click',e=>{
+    const r=stage.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width;
+    if(x>0.66) go(idx+1); else if(x<0.34) go(idx-1);
+  });
+
+  // idle UI
+  let idleT=null;
+  function wake(){ document.body.classList.remove('idle'); clearTimeout(idleT);
+    idleT=setTimeout(()=>document.body.classList.add('idle'),3200); }
+  ['mousemove','touchstart','keydown'].forEach(ev=>window.addEventListener(ev,wake,{passive:true}));
+  wake();
+
+  // start
+  function fadeIn(target){
+    clearInterval(fadeTimer); audio.volume=0;
+    fadeTimer=setInterval(()=>{
+      audio.volume=Math.min(target, audio.volume+0.02);
+      if(audio.volume>=target) clearInterval(fadeTimer);
+    },90);
+  }
+  function start(withMusic){
+    gate.classList.add('hide');
+    render();
+    if(withMusic){ audio.play().then(()=>fadeIn(0.28)).catch(()=>{}); }
+    toggle(true);
+  }
+  document.getElementById('go').onclick=()=>start(true);
+  document.getElementById('goNo').onclick=()=>start(false);
+})();
+</script>
+</article>
+</body>
+</html>
