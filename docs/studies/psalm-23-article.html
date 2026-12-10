@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✝</text></svg>">
+<title>الراعي الذي هو معك — ترجمة عربية</title>
+<style>
+@font-face{font-family:'AmiriB';src:url(assets/fonts/amiri-bold.ttf) format('truetype');font-weight:700;}
+@font-face{font-family:'AmiriR';src:url(assets/fonts/amiri-regular.ttf) format('truetype');font-weight:400;}
+@font-face{font-family:'TajB';src:url(assets/fonts/tajawal-bold.ttf) format('truetype');font-weight:700;}
+@font-face{font-family:'TajR';src:url(assets/fonts/tajawal-regular.ttf) format('truetype');font-weight:400;}
+@font-face{font-family:'He';src:url(assets/fonts/hebrew.ttf) format('truetype');font-weight:400 900;}
+
+@page{size:A4;margin:20mm 17mm 18mm 17mm;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{background:#fff;}
+body{font-family:'TajR';color:#1d2b32;font-size:11.4pt;line-height:1.95;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;}
+.sheet{padding:0;}
+
+/* ---------- إطار الصفحة على الشاشة (لا يؤثّر على PDF) ---------- */
+@media screen{
+  html,body{background:#e7eae6;}
+  body{padding:40px 34px 56px;}
+  .sheet{max-width:800px;margin:0 auto;background:#fff;border:1px solid #d8d1c1;border-radius:12px;
+    padding:56px 60px 64px;box-shadow:0 20px 60px rgba(8,21,28,.16);position:relative;}
+  .sheet:before{content:"";position:absolute;inset:18px;border:1px solid rgba(168,121,44,.30);
+    border-radius:7px;pointer-events:none;}
+  .sheet>*{position:relative;z-index:2;}
+}
+@media screen and (max-width:700px){
+  html,body{background:#f2f3f1;}
+  body{padding:14px 10px 26px;}
+  .sheet{padding:26px 20px 30px;border-radius:8px;box-shadow:0 8px 24px rgba(8,21,28,.10);}
+  .sheet:before{inset:8px;}
+}
+
+/* ---------- cover banner ---------- */
+.banner{background:#08151c;color:#f7efe0;border-radius:14px;padding:34px 32px 30px;margin-bottom:26px;
+  position:relative;overflow:hidden;}
+.banner:after{content:"";position:absolute;inset:12px;border:1px solid rgba(211,162,84,.35);border-radius:8px;}
+.banner .kick{font-family:'TajB';font-size:9.5pt;letter-spacing:.34em;color:#d3a254;text-align:center;position:relative;z-index:2;}
+.banner h1{font-family:'AmiriB';font-weight:700;font-size:31pt;line-height:1.35;text-align:center;
+  margin-top:10px;color:#fdf6e8;position:relative;z-index:2;}
+.banner .de{font-family:'TajR';font-size:10pt;color:#9db4b8;text-align:center;margin-top:6px;direction:ltr;
+  letter-spacing:.04em;position:relative;z-index:2;}
+.banner .meta{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;margin-top:18px;
+  font-size:9.5pt;color:#cfdedb;position:relative;z-index:2;}
+.banner .meta span b{color:#f2d69f;font-family:'TajB';}
+.banner .note{font-family:'TajR';font-size:8.8pt;color:#8ea5a6;text-align:center;margin-top:14px;
+  line-height:1.7;position:relative;z-index:2;}
+
+/* ---------- headings ---------- */
+h2{font-family:'AmiriB';font-size:19pt;color:#0f2530;line-height:1.4;margin:26px 0 10px;
+  border-bottom:1.5px solid rgba(168,121,44,.35);padding-bottom:6px;}
+h3{font-family:'AmiriB';font-size:14.5pt;color:#8a5f22;line-height:1.5;margin:20px 0 6px;}
+h4{font-family:'TajB';font-size:11pt;color:#0f2530;margin:14px 0 4px;}
+p{margin:0 0 9px;text-align:right;}
+ul,ol{list-style:none;margin:0 0 12px;padding:0;}
+li{display:flex;gap:9px;margin-bottom:6px;text-align:right;}
+li>span{flex:1;}
+ul>li::before{content:"•";color:#c79a4e;font-family:'TajB';font-size:11pt;line-height:1.6;flex:0 0 auto;}
+ol{counter-reset:n;}
+ol>li{counter-increment:n;}
+ol>li::before{content:counter(n) ".";color:#8a5f22;font-family:'TajB';font-size:9pt;line-height:1.9;flex:0 0 16px;}
+
+b,strong{font-family:'TajB';font-weight:700;color:#0f2530;}
+bdi{white-space:nowrap;}
+em{font-style:normal;color:#8a5f22;}
+.heb{font-family:'He';font-weight:700;font-size:15pt;color:#8a5f22;direction:rtl;}
+.small{font-size:9.5pt;color:#5b7079;}
+.center{text-align:center;}
+
+/* ---------- quote / callout ---------- */
+blockquote{background:#f8f4ec;border-right:4px solid #c79a4e;border-radius:8px;
+  padding:14px 18px;margin:14px 0;font-family:'AmiriB';font-size:12.6pt;color:#27383f;line-height:1.85;}
+blockquote .r{display:block;font-family:'TajB';font-size:9pt;color:#8a5f22;letter-spacing:.1em;margin-top:6px;}
+.figure{background:#0d1f28;color:#f7efe0;border-radius:12px;padding:20px 22px;margin:16px 0;}
+.figure .big{font-family:'TajB';font-size:19pt;color:#f2d69f;text-align:center;line-height:1.2;white-space:nowrap;}
+.figure .cap{font-family:'AmiriR';font-size:10.5pt;color:#cfe0dd;text-align:center;margin-top:4px;}
+.figure .bar{display:flex;height:34px;border-radius:7px;overflow:hidden;margin-top:14px;border:1px solid rgba(211,162,84,.3);}
+.figure .seg{display:flex;align-items:center;justify-content:center;font-family:'TajB';font-size:12pt;color:#cfe0dd;background:rgba(255,255,255,.06);}
+.figure .seg.a,.figure .seg.b{flex:26;}
+.figure .seg.mid{flex:0 0 64px;background:linear-gradient(180deg,#e9c98f,#bd8a3c);color:#231503;font-size:11pt;}
+.figure .lbls{display:flex;justify-content:space-between;margin-top:6px;font-family:'TajB';font-size:8.6pt;color:#9db4b8;}
+.figure .gem{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:14px;direction:rtl;}
+.figure .gem .c{display:flex;flex-direction:column;align-items:center;}
+.figure .gem .h{font-family:'He';font-weight:700;font-size:16pt;color:#f2d69f;line-height:1.1;}
+.figure .gem i{font-style:normal;font-size:9pt;color:#cfe0dd;font-family:'TajB';margin-top:2px;}
+.figure .gem .pl{font-family:'TajB';font-size:11pt;color:rgba(242,214,159,.6);}
+.figure .gem .eqres{font-family:'TajB';font-size:14pt;color:#f7efe0;}
+
+/* ---------- aspects list ---------- */
+.aspects{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;margin:10px 0 14px;}
+.asp{border:1px solid #e6ddc9;border-radius:8px;padding:8px 12px;background:#fdfbf6;}
+.asp .t{font-family:'TajB';font-size:10pt;color:#8a5f22;}
+.asp .d{font-size:9.8pt;line-height:1.6;color:#33454d;}
+
+/* ---------- table of 55 words ---------- */
+.tables{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px;page-break-inside:avoid;}
+table{width:100%;border-collapse:collapse;font-size:8.3pt;}
+th{background:#0d1f28;color:#f2d69f;font-family:'TajB';font-size:8.2pt;padding:4px 6px;text-align:right;}
+td{padding:1.7px 6px;border-bottom:1px solid #ece4d2;}
+tr:nth-child(even) td{background:#fbf8f1;}
+td.n{color:#a98a55;font-family:'TajB';width:12%;}
+td.h{font-family:'He';font-weight:700;font-size:10.3pt;color:#0f2530;direction:rtl;width:34%;}
+td.g{color:#33454d;}
+.hl td{background:#fdf1d6 !important;}
+.hl td.h{color:#8a5f22;}
+
+/* ---------- footnotes ---------- */
+.foot{border-top:1px solid #e0d6c0;margin-top:24px;padding-top:10px;font-size:9pt;color:#5b7079;line-height:1.8;}
+.foot ol{margin-right:16px;}
+.pagebreak{page-break-before:always;}
+.appendix{page-break-inside:avoid;break-inside:avoid;margin-top:26px;}
+.appendix h2{margin-top:0;}
+.avoid{page-break-inside:avoid;}
+</style>
+</head>
+<body>
+<article class="document-content">
+<div class="sheet">
+
+<div class="banner">
+  <div class="kick">ترجمة عربية</div>
+  <h1>الراعي الذي هو معك</h1>
+  <div class="de">Der Hirte, der bei dir ist</div>
+  <div class="meta">
+    <span>المؤلف: <b>رولاند غارغبورغ</b></span>
+    <span>المصدر: <b>bibelstudium.de/a/8261</b></span>
+    <span>النشر: <b>2 نوفمبر 2025</b></span>
+    <span>المادة: <b>مزمور 23</b></span>
+  </div>
+  <div class="note">ترجمة عربية كاملة للمقال الألماني، أُعدّت للاستخدام الشخصي والدراسي مع الإشارة إلى المصدر.<br>
+  العنوان الأصلي: «الراعي الذي هو معك — سرّ مزمور 23» · زمن القراءة في الأصل: 19 دقيقة</div>
+</div>
+
+<h2>سرّ مزمور 23</h2>
+<p>أن تكون ليلك ونهارك تحت السماء المفتوحة. لا جدران ثابتة، ولا سقف فوق رأسك. أنت والطبيعة فقط. تسير في حرارة النهار، وتعيش برد الليل حول نار صغيرة. ثم هناك القطيع الذي عليك أن تعتني به وتحميه. أهلًا بك في حياة راعٍ قبل 3000 سنة!</p>
+<p>عرف داود هذه الحياة. وبوصفه أصغر أبناء يسّا الثمانية، كان هو مَن يحرس غنم العائلة. وبينما تولّى إخوته الأكبر مهامَّ «أهمّ» (مثلًا كمحاربين في جيش شاول)<sup dir="ltr">[1]</sup>، كان داود يقضي أيامه ولياليه في وحدة المراعي.</p>
+<p>لكنّ هذه الفترة تحديدًا هي التي شكّلته. ومن هذه الخبرات وُلد أحد أشهر نصوص الأدب العالمي: <b>مزمور 23</b>.</p>
+
+<h2>كيف كان الرعاة يعملون في العصور القديمة</h2>
+<h3>يوم الراعي</h3>
+<p>لم تكن الرعاية مهنة مريحة. كانت مهمة قاسية وخطيرة تحتاج انتباهًا وشجاعة كبيرين. لننظر فيما كان على الراعي أن يفعله:</p>
+
+<h4>صباحًا</h4>
+<p>كان الراعي يُخرج غنمه من الحظيرة الآمنة إلى المرعى. وعرف أفضل الأماكن في المحيط — مراعيَ خضراء للأكل وأماكن ماء هادئة للشرب. والغنم حذرة: لا تحبّ الشرب من الجداول سريعة الجريان لأنها قد تنزلق. لذلك كان الراعي يبحث عن ينابيع هادئة أو مياه بطيئة الجريان.</p>
+
+<h4>نهارًا</h4>
+<p>كان الراعي يسير أمام قطيعه. عرفت الغنم صوته فتبعته. وكان يراقب الطرق الجيدة، ويفحص المواضع الخطرة، ويساعد الحيوانات الجريحة. وأحيانًا كان يدهن الجروح الصغيرة بالزيت، الذي له أثر شافٍ ومهدِّئ. وكانت أداتان من عدّته:</p>
+<ul>
+  <li><span><b>العكاز</b> — عودٌ طويل منحنٍ من طرفه، يستعيد به الخروف إذا شرد نحو الخطر.</span></li>
+  <li><span><b>العصا</b> — عودٌ غليظ يحتاجه لدفع الحيوانات المفترسة.</span></li>
+</ul>
+
+<h4>ليلًا</h4>
+<p>عند الغسق كان على الراعي أن يكون شديد اليقظة. و«وادي ظلّ الموت» لم يكن استعارة — فهناك في إسرائيل والجوار أودية ضيّقة كثيرة («وَدْيان») خطرة: منحدرات شديدة، وسيول مفاجئة، ورؤية سيئة. هناك كانت الذئاب والدببة والأسود تتربّص. ويكتب داود نفسه لاحقًا أنه، وهو راعٍ، قتل أسدًا ودبًّا لينقذ غنمه (<span dir="rtl">صموئيل الأوّل <bdi dir="ltr">17:34-36</bdi></span>).</p>
+
+<h4>المميّز</h4>
+<p>كان الراعي يعرف كلّ واحدٍ من غنمه شخصيًا. كان يعطيها أسماء. وعرف أيّها خائفٌ أكثر، وأيّها يحبّ التقدّم، وأيّها يُجرح كثيرًا. كانت العلاقة بين الراعي والخروف حميمةً وشخصية.</p>
+
+<h2>التحفة الأدبية</h2>
+<p>مزمور 23 ليس جميلًا في مضمونه فقط — بل هو أيضًا عملٌ فنيّ لغوي. صاغه داود — بقيادة الروح القدس — بدقّة تجعل كلّ كلمةٍ تُحسب. حرفيًّا.</p>
+
+<h3>العدد 55: الكمال</h3>
+<p>في الأصل العبري (النصّ المازوريتي) يحتوي مزمور 23 على <b>55 كلمة</b>. وهذا بالتأكيد ليس صدفة، كما سنرى بعد قليل. فالعدد 55 هو مجموع كلّ الأعداد من 1 إلى 10:</p>
+<div class="figure avoid">
+  <div class="big" dir="ltr">1 + 2 + 3 + 4 + 5 + 6 + 7 + 8 + 9 + 10 = 55</div>
+</div>
+<p>في الكتاب المقدّس يرمز العدد <b>10</b> إلى الكمية الكاملة، إلى الكلّ: مثل الضربات العشر، والوصايا العشر، والعذارى العشر في المثل. يقول لنا داود بهذا: <b>في هذا المزمور تجد كلّ ما تحتاجه.</b> كلّ ملء رعاية الله مجموعٌ هنا.</p>
+
+<h3>الكلمات الثلاث في الوسط: «أنت معي»</h3>
+<p>إذا عددتَ الكلمات الـ55 في النصّ العبري، فإنّ في الوسط تمامًا — عند الكلمات <b>27</b> و<b>28</b> و<b>29</b> — ترد الكلمات الثلاث:</p>
+<blockquote class="center avoid">
+  <span class="heb">כִּי־אַתָּה עִמָּדִי</span><br>
+  <span class="small" dir="ltr">ki attāh ʿimmādī</span><br>
+  «لأنّك <em>أنتَ</em> معي»
+  <span class="r">مزمور <span dir="ltr">23:4</span></span>
+</blockquote>
+<p>هذا هو <b>قلب المزمور</b>، والرسالة المركزية لهذه الترنيمة. كلّ شيء في المزمور يدور حول هذه الكلمات الثلاث؛ فهي تشكّل المركز والأساس والقول الرئيسي. وهي مثل نقطة تحوّل: إلى هنا يتكلّم داود <em>عن</em> الله («يُربضني… يُورِدُني»)، ومن الآية 4 يتكلّم <em>إلى</em> الله («أنت معي»)؛ وترد الكلمة <b>28</b> في مركز المزمور هي كلمة «<b>أنت</b>» — علاقة شخصية مباشرة بالراعي الصالح.</p>
+
+<h3>العدد المخفيّ 26: اسم الله</h3>
+<p>بالكلمات الثلاث «أنت معي» ينقسم المزمور إلى نصفين متساويين، كلّ نصف منهما <b>26 كلمة</b>. يبدو هذا منطقيًا من أول نظرة؛ إنها رياضيات بسيطة. لكن لماذا 26 تحديدًا؟ لذلك علينا أن نلقي نظرة ثانية على هذا العدد.</p>
+
+<div class="figure avoid">
+  <div class="bar">
+    <div class="seg a">26</div><div class="seg mid">3</div><div class="seg b">26</div>
+  </div>
+  <div class="lbls"><span>كلمة قبل المركز</span><span>«أنت معي»</span><span>كلمة بعد المركز</span></div>
+  <div class="gem">
+    <div class="c"><span class="h">י</span><i>10</i></div><span class="pl">+</span>
+    <div class="c"><span class="h">ה</span><i>5</i></div><span class="pl">+</span>
+    <div class="c"><span class="h">ו</span><i>6</i></div><span class="pl">+</span>
+    <div class="c"><span class="h">ה</span><i>5</i></div>
+    <span class="eqres" dir="ltr">= 26</span>
+  </div>
+  <div class="cap">قيمة اسم الله يهوه (YHWH) بحساب الجيماتريا</div>
+</div>
+
+<h4>القيمة العددية</h4>
+<p>في الأبجدية العبرية لكلّ حرفٍ قيمةٌ عددية ثابتة. ويُسمّى هذا النظام <b>الجيماتريا</b>.</p>
+<p class="small">النظام الأساسي: أ (ألف) = 1، ب (بيت) = 2، ج (جيمل) = 3 … حتى ي (يود) = 10؛ ك (كاف) = 20، ل (لامد) = 30 … حتى ق (كوف) = 100؛ ر (ريش) = 200، ش (شين) = 300، ت (تاف) = 400.</p>
+<p>اسم الله — <b>YHWH</b> (يُكتب غالبًا «يهوه»، وتُترجم «الربّ») — يتكوّن من أربعة حروف:</p>
+<ul>
+  <li><span><b>ي</b> (يود) = 10</span></li>
+  <li><span><b>هـ</b> (هي) = 5</span></li>
+  <li><span><b>و</b> (واو) = 6</span></li>
+  <li><span><b>هـ</b> (هي) = 5</span></li>
+</ul>
+<p>ومجموعها: 10 + 5 + 6 + 5 = <b>26</b>. إذًا العدد 26 هو القيمة العددية لاسم الله YHWH. وقد أدخل داود القيمة 26 في مزموره مرّتين — مرّة قبل المركز، ومرّة بعده.</p>
+<p>وهذا يعني: <b>يهوه يتقدّمك</b> (النصف الأوّل، 26 كلمة)، و<b>يهوه يسند خلفك</b> (النصف الثاني، 26 كلمة). الله يحيط بك من كلّ الجهات!</p>
+
+<h4>انظر إلى المزمور مرّة أخرى</h4>
+<blockquote>
+  <b>1</b> اَلرَّبُّ رَاعِيَّ فَلَا يُعْوِزُنِي شَيْءٌ. <b>2</b> فِي مَرَاعٍ خُضْرٍ يُرْبِضُنِي. إِلَى مِيَاهِ الرَّاحَةِ يُورِدُنِي.
+  <b>3</b> يَرُدُّ نَفْسِي. يَهْدِينِي إِلَى سُبُلِ الْبِرِّ مِنْ أَجْلِ اسْمِهِ.
+  <b>4</b> أَيْضًا إِذَا سِرْتُ فِي وَادِي ظِلِّ الْمَوْتِ لَا أَخَافُ شَرًّا، لِأَنَّكَ أَنْتَ مَعِي. عَصَاكَ وَعُكَّازُكَ هُمَا يُعَزِّيَانِنِي.
+  <b>5</b> تُرَتِّبُ قُدَّامِي مَائِدَةً تُجَاهَ مُضَايِقِيَّ. مَسَحْتَ بِالدُّهْنِ رَأْسِي. كَأْسِي رَيَّا.
+  <b>6</b> إِنَّمَا خَيْرٌ وَرَحْمَةٌ يَتْبَعَانِنِي كُلَّ أَيَّامِ حَيَاتِي، وَأَسْكُنُ فِي بَيْتِ الرَّبِّ إِلَى مَدَى الْأَيَّامِ.
+  <span class="r">مزمور <span dir="ltr">23:1-6</span> — ترجمة فان دايك</span>
+</blockquote>
+<p>يبدأ المزمور حرفيًّا بـ«<b>اَلرَّبُّ</b> رَاعِيَّ» وينتهي بـ«فِي بَيْتِ <b>الرَّبِّ</b>»؛ والكلمة العبرية في الطرفين هي יהוה (يهوه). من البداية إلى النهاية اسم الله حاضر.</p>
+
+<h2>الرسالة لحياتك</h2>
+<p>يسرد داود في هذا المزمور القصير <b>17 بُعدًا</b> لرعاية الله لنا<sup dir="ltr">[2]</sup>:</p>
+<div class="aspects">
+  <div class="asp"><div class="t">العلاقة</div><div class="d">«اَلرَّبُّ رَاعِيَّ» — الأمر ليس دينًا، بل علاقة.</div></div>
+  <div class="asp"><div class="t">الرعاية</div><div class="d">«فَلَا يُعْوِزُنِي شَيْءٌ» — الله يعرف احتياجاتك.</div></div>
+  <div class="asp"><div class="t">الراحة</div><div class="d">«فِي مَرَاعٍ خُضْرٍ يُرْبِضُنِي» — الله يمنحك السكون.</div></div>
+  <div class="asp"><div class="t">الانتعاش</div><div class="d">«إِلَى مِيَاهِ الرَّاحَةِ يُورِدُنِي» — يُنعش روحك من جديد.</div></div>
+  <div class="asp"><div class="t">الشفاء</div><div class="d">«يَرُدُّ نَفْسِي» — يشفي الجروح الداخلية.</div></div>
+  <div class="asp"><div class="t">القيادة</div><div class="d">«يَهْدِينِي إِلَى سُبُلِ الْبِرِّ» — يدلّك على الطريق الصحيح.</div></div>
+  <div class="asp"><div class="t">الدافع</div><div class="d">«مِنْ أَجْلِ اسْمِهِ» — الأمر لمجد الله، لا لأدائك.</div></div>
+  <div class="asp"><div class="t">الاختبار</div><div class="d">«إِذَا سِرْتُ فِي وَادِي ظِلِّ الْمَوْتِ» — الأوقات الصعبة جزء من الطريق.</div></div>
+  <div class="asp"><div class="t">الحماية</div><div class="d">«لَا أَخَافُ شَرًّا» — لا خوف، حتى في الظلمة.</div></div>
+  <div class="asp"><div class="t">الوفاء</div><div class="d">«لِأَنَّكَ أَنْتَ مَعِي» — قلب المزمور: حضور الله.</div></div>
+  <div class="asp"><div class="t">التأديب</div><div class="d">«عَصَاكَ وَعُكَّازُكَ» — أحيانًا الله يجدّد علاقتك معه أيضًا.</div></div>
+  <div class="asp"><div class="t">الشركة</div><div class="d">«تُرَتِّبُ قُدَّامِي مَائِدَةً» — وسط التهديد يدعوك الله.</div></div>
+  <div class="asp"><div class="t">المسحة</div><div class="d">«مَسَحْتَ بِالدُّهْنِ رَأْسِي» — يُشفيك ويُكرمك.</div></div>
+  <div class="asp"><div class="t">الفيض</div><div class="d">«كَأْسِي رَيَّا» — يفيض عليك من غناه.</div></div>
+  <div class="asp"><div class="t">البركة</div><div class="d">«إِنَّمَا خَيْرٌ وَرَحْمَةٌ يَتْبَعَانِنِي» — الخير يسير خلفك.</div></div>
+  <div class="asp"><div class="t">الرجاء</div><div class="d">«أَسْكُنُ فِي بَيْتِ الرَّبِّ» — منظور أبدي.</div></div>
+  <div class="asp"><div class="t">الأبدية</div><div class="d">«إِلَى مَدَى الْأَيَّامِ» — هذه العلاقة لا تنتهي أبدًا!</div></div>
+</div>
+
+<h2>ما يفرّق الإنسان عن الخروف</h2>
+<p>الغنم ليست ذكية جدًا. تتبع بعمى، وتضلّ بسهولة، وتُصاب بالذعر، ولا دفاع لها أمام الأعداء. بدون راعٍ لا فرصة لها. أمّا الإنسان فمختلف: أعطانا الله عقلًا وإرادةً وقدرةً على القرار. وهنا بالضبط يقع التحدّي:</p>
+<ul>
+  <li><span>الخروف لا خيار له — <em>عليه</em> أن يتبع الراعي.</span></li>
+  <li><span>أنت لديك الخيار — <em>تستطيع</em> أن تتبع الراعي.</span></li>
+</ul>
+<p>يبدأ مزمور 23 بـ«<b>الربّ هو راعيَّ</b>». ليس «يمكن أن يكون» أو «ينبغي أن يكون»، بل <b>هو</b>. هذا قرار. يقول داود: قرّرتُ أن أثق بهذا الراعي.</p>
+
+<h2>تحدّيك: أن تعيش مزمور 23</h2>
+<p>هذا المزمور ليس نظريةً جميلة، بل أسلوب حياة. وما يصفه داود هنا عاشه فعلًا — في الليالي الوحيدة راعيًا، وفي الهرب من الملك شاول، وفي الحرب، وفي أوقات الحزن.</p>
+<p>والسؤال هو: <b>هل تجعل الربّ راعيك؟</b> وهذا يعني عمليًّا:</p>
+
+<h3>1. اتّخذ القرار</h3>
+<p>قل بوعي: «الربّ هو <b>راعيَّ</b>». ليس راعي الآخرين، وليس أيّ راعٍ — بل <b>راعيَّ</b>. هذه علاقة شخصية.</p>
+
+<h3>2. ثِق به يوميًّا</h3>
+<p>الثقة لا تعني فهم كلّ شيء. الغنم أيضًا لا تفهم لماذا يقودها الراعي عبر أودية مظلمة، لكنها تعرف صوت راعيها وتتبعه. إلى أين يقودك الله الآن؟ ربما لا تفهم، وربما يبدو الطريق مظلمًا. لكنه يعرف الطريق. ثِق به.</p>
+
+<h3>3. تعلّم أن تميّز صوته</h3>
+<p>قال يسوع: <em>«خِرَافِي تَسْمَعُ صَوْتِي، وَأَنَا أَعْرِفُهَا فَتَتْبَعُنِي»</em> (يوحنا 10: 27). وكيف تسمع صوته؟</p>
+<ul>
+  <li><span>عبر الكتاب المقدّس (كلمته المكتوبة)</span></li>
+  <li><span>عبر الصلاة (حديث مباشر معه)</span></li>
+  <li><span>عبر المسيحيين الآخرين (الشركة)</span></li>
+  <li><span>عبر الروح القدس (الإحساس الداخلي)</span></li>
+</ul>
+
+<h3>4. ابقَ قريبًا منه</h3>
+<p>«أنت معي» ليست طريقًا باتجاه واحد. الله معك — لكن هل تبقى أنت معه؟ أم تهرب باستمرار، وتحاول أن تفعل ما تريد، وتضيع في المشتّتات؟ أهمّ ثلاث كلمات في المزمور هي «<b>أنت معي</b>». ابقَ قريبًا منه؛ فهذا لا يحدث تلقائيًّا، بل هو قرار يومي.</p>
+
+<h3>5. اكتب مزمورك 23 الخاصّ</h3>
+<p>خُذ وقتًا واكتب أين اختبرتَ الله راعيًا لك:</p>
+<ul>
+  <li><span>متى قادك إلى «مراعٍ خضر» ومنحك راحة؟</span></li>
+  <li><span>متى «ردّ نفسك» وشفاك داخليًّا؟</span></li>
+  <li><span>عبر أيّ «أودية ظلّ الموت» تمرّ الآن؟</span></li>
+  <li><span>أين يُعِدّ لك «مائدة أمام أعدائك»؟</span></li>
+  <li><span>وبماذا جعل «كأسك تفيض»؟</span></li>
+</ul>
+<p>اكتبه، واشكر بالصلاة من أجله، واجعله شهادتك الشخصية.</p>
+
+<blockquote class="avoid">
+  الربّ هو راعيك. ليس أيّ راعٍ. ليس واحدًا من كثيرين. <b>راعيك</b>.<br>
+  هو يعرفك باسمك. هو يتقدّمك. هو يسند خلفك. وهو معك — دائمًا.<br>
+  والسؤال فقط: <b>هل تتبعه؟</b>
+  <span class="r">«أَيْضًا إِذَا سِرْتُ فِي وَادِي ظِلِّ الْمَوْتِ لَا أَخَافُ شَرًّا، لِأَنَّكَ أَنْتَ مَعِي» (مزمور <span dir="ltr">23:4</span> — فان دايك)</span>
+</blockquote>
+
+<div class="foot">
+  <b>هوامش المقال الأصلي:</b>
+  <ol>
+    <li><span><span dir="rtl">صموئيل الأوّل <bdi dir="ltr">17:12-15</bdi></span> — داود هو ابن ذلك الأفراتي من بيت لحم يهوذا، الذي اسمه يسّا، وكان له ثمانية أبناء… وكان داود هو الأصغر، وقد ذهب الثلاثة الأكبر وراء شاول. أمّا داود فكان يذهب ويعود من عند شاول ليرعى غنم أبيه في بيت لحم.</span></li>
+    <li><span>دانيال ميلوي: «الراعي الصالح معي»، bibelpraxis.de/a5952.</span></li>
+    <li><span>للنصّ العبري كلمةً كلمة: biblehub.com/interlinear/psalms/23.htm</span></li>
+  </ol>
+  <p style="margin-top:8px">المؤلف: رولاند غارغبورغ · المصدر: www.bibelstudium.de/a/8261 · العنوان الأصلي: Der Hirte, der bei dir ist · تاريخ النشر: 02.11.2025.<br>
+  هذه ترجمة عربية غير رسمية أُعدّت لأغراض الدراسة الشخصية؛ عند الاقتباس يُرجى الرجوع إلى النصّ الألماني الأصلي. الآيات العبرية مأخوذة من النصّ المازوريتي، والاقتباسات العربية للآيات منقولة حرفيًّا من ترجمة فان دايك.</p>
+</div>
+
+<section class="appendix">
+<h2>ملحق لدارسي الكتاب: الكلمات الـ55</h2>
+<p class="small">مزمور 23 في النصّ المازوريتي، مرقّمًا كلمةً كلمة — كما في أصل المقال (بتصرّف في نقل الترجمة إلى العربية). الكلمات 27-28-29 مظلّلة، وهي قلب المزمور.</p>
+<div class="tables">
+  <table>
+    <tr><th>#</th><th>العبرية</th><th>المعنى</th></tr>
+    <tr><td class="n">1</td><td class="h">יְהוָה</td><td class="g">الربّ (يهوه)</td></tr>
+    <tr><td class="n">2</td><td class="h">רֹעִי</td><td class="g">راعيَّ</td></tr>
+    <tr><td class="n">3</td><td class="h">לֹא</td><td class="g">لا</td></tr>
+    <tr><td class="n">4</td><td class="h">אֶחְסָר</td><td class="g">أُعوِز</td></tr>
+    <tr><td class="n">5</td><td class="h">בִּנְאוֹת</td><td class="g">في مراعي</td></tr>
+    <tr><td class="n">6</td><td class="h">דֶּשֶׁא</td><td class="g">العُشب</td></tr>
+    <tr><td class="n">7</td><td class="h">יַרְבִּיצֵנִי</td><td class="g">يُربضني</td></tr>
+    <tr><td class="n">8</td><td class="h">עַל</td><td class="g">إلى / على</td></tr>
+    <tr><td class="n">9</td><td class="h">מֵי</td><td class="g">مياه</td></tr>
+    <tr><td class="n">10</td><td class="h">מְנֻחוֹת</td><td class="g">الراحة</td></tr>
+    <tr><td class="n">11</td><td class="h">יְנַהֲלֵנִי</td><td class="g">يُورِدُني</td></tr>
+    <tr><td class="n">12</td><td class="h">נַפְשִׁי</td><td class="g">نفسي</td></tr>
+    <tr><td class="n">13</td><td class="h">יְשׁוֹבֵב</td><td class="g">يردّ / يُعيد</td></tr>
+    <tr><td class="n">14</td><td class="h">יַנְחֵנִי</td><td class="g">يهديني</td></tr>
+    <tr><td class="n">15</td><td class="h">בְּמַעְגְּלֵי</td><td class="g">في سُبُل</td></tr>
+    <tr><td class="n">16</td><td class="h">צֶדֶק</td><td class="g">البرّ</td></tr>
+    <tr><td class="n">17</td><td class="h">לְמַעַן</td><td class="g">من أجل</td></tr>
+    <tr><td class="n">18</td><td class="h">שְׁמוֹ</td><td class="g">اسمه</td></tr>
+    <tr><td class="n">19</td><td class="h">גַּם</td><td class="g">أيضًا</td></tr>
+    <tr><td class="n">20</td><td class="h">כִּי</td><td class="g">إذا</td></tr>
+    <tr><td class="n">21</td><td class="h">אֵלֵךְ</td><td class="g">أسير</td></tr>
+    <tr><td class="n">22</td><td class="h">בְּגֵיא</td><td class="g">في وادي</td></tr>
+    <tr><td class="n">23</td><td class="h">צַלְמָוֶת</td><td class="g">ظلّ الموت</td></tr>
+    <tr><td class="n">24</td><td class="h">לֹא</td><td class="g">لا</td></tr>
+    <tr><td class="n">25</td><td class="h">אִירָא</td><td class="g">أخاف</td></tr>
+    <tr><td class="n">26</td><td class="h">רָע</td><td class="g">شرًّا</td></tr>
+    <tr class="hl"><td class="n">27</td><td class="h">כִּי</td><td class="g">لأنّ</td></tr>
+    <tr class="hl"><td class="n">28</td><td class="h">אַתָּה</td><td class="g">أنت</td></tr>
+  </table>
+  <table>
+    <tr><th>#</th><th>العبرية</th><th>المعنى</th></tr>
+    <tr class="hl"><td class="n">29</td><td class="h">עִמָּדִי</td><td class="g">معي</td></tr>
+    <tr><td class="n">30</td><td class="h">שִׁבְטְךָ</td><td class="g">عصاك</td></tr>
+    <tr><td class="n">31</td><td class="h">וּמִשְׁעַנְתֶּךָ</td><td class="g">وعُكّازك</td></tr>
+    <tr><td class="n">32</td><td class="h">הֵמָּה</td><td class="g">هما</td></tr>
+    <tr><td class="n">33</td><td class="h">יְנַחֲמֻנִי</td><td class="g">يُعزّيانني</td></tr>
+    <tr><td class="n">34</td><td class="h">תַּעֲרֹךְ</td><td class="g">تُرَتِّبُ</td></tr>
+    <tr><td class="n">35</td><td class="h">לְפָנַי</td><td class="g">قُدّامي</td></tr>
+    <tr><td class="n">36</td><td class="h">שֻׁלְחָן</td><td class="g">مائدة</td></tr>
+    <tr><td class="n">37</td><td class="h">נֶגֶד</td><td class="g">تُجَاهَ</td></tr>
+    <tr><td class="n">38</td><td class="h">צֹרְרָי</td><td class="g">مُضايِقيّ</td></tr>
+    <tr><td class="n">39</td><td class="h">דִּשַּׁנְתָּ</td><td class="g">دهنتَ / مسحتَ</td></tr>
+    <tr><td class="n">40</td><td class="h">בַשֶּׁמֶן</td><td class="g">بالدهن</td></tr>
+    <tr><td class="n">41</td><td class="h">רֹאשִׁי</td><td class="g">رأسي</td></tr>
+    <tr><td class="n">42</td><td class="h">כּוֹסִי</td><td class="g">كأسي</td></tr>
+    <tr><td class="n">43</td><td class="h">רְוָיָה</td><td class="g">ريّان / ريّا</td></tr>
+    <tr><td class="n">44</td><td class="h">אַךְ</td><td class="g">إنّما</td></tr>
+    <tr><td class="n">45</td><td class="h">טוֹב</td><td class="g">خير</td></tr>
+    <tr><td class="n">46</td><td class="h">וָחֶסֶד</td><td class="g">والرحمة</td></tr>
+    <tr><td class="n">47</td><td class="h">יִרְדְּפוּנִי</td><td class="g">يتبعانني</td></tr>
+    <tr><td class="n">48</td><td class="h">כָּל</td><td class="g">كلّ</td></tr>
+    <tr><td class="n">49</td><td class="h">יְמֵי</td><td class="g">أيّام</td></tr>
+    <tr><td class="n">50</td><td class="h">חַיַּי</td><td class="g">حياتي</td></tr>
+    <tr><td class="n">51</td><td class="h">וְשַׁבְתִּי</td><td class="g">وأسكن / أعود</td></tr>
+    <tr><td class="n">52</td><td class="h">בְּבֵית</td><td class="g">في بيت</td></tr>
+    <tr><td class="n">53</td><td class="h">יְהוָה</td><td class="g">الربّ (يهوه)</td></tr>
+    <tr><td class="n">54</td><td class="h">לְאֹרֶךְ</td><td class="g">طول / مدى</td></tr>
+    <tr><td class="n">55</td><td class="h">יָמִים</td><td class="g">الأيّام</td></tr>
+  </table>
+</div>
+</section>
+
+</div>
+</article>
+</body>
+</html>

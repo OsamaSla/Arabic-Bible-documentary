@@ -11290,20 +11290,25 @@
         },
         {
           "n": 10,
-          "title": "إصحاح 11",
+          "title": "إصحاح 9",
           "anchor": "ch-10"
         },
         {
           "n": 11,
-          "title": "إصحاح 12",
+          "title": "إصحاح 11",
           "anchor": "ch-11"
+        },
+        {
+          "n": 12,
+          "title": "إصحاح 12",
+          "anchor": "ch-12"
         }
       ],
       "page_count": null,
-      "mtime": 1795998159,
-      "mtime_ns": 1795998159707105400,
-      "size": 86307,
-      "file_hash": "8c1485c9",
+      "mtime": 1796803596,
+      "mtime_ns": 1796803596000000000,
+      "size": 89037,
+      "file_hash": "40b86882",
       "refs": []
     },
     {
@@ -12509,13 +12514,23 @@
           "n": 4,
           "title": "إصحاح 2 - 3",
           "anchor": "ch-4"
+        },
+        {
+          "n": 5,
+          "title": "إصحاح 6 - 7",
+          "anchor": "ch-5"
+        },
+        {
+          "n": 6,
+          "title": "إصحاح 8 - 10",
+          "anchor": "ch-6"
         }
       ],
       "page_count": null,
-      "mtime": 1741477808,
-      "mtime_ns": 1741477808000000000,
-      "size": 34298,
-      "file_hash": "3665d81d",
+      "mtime": 1796736969,
+      "mtime_ns": 1796736969000000000,
+      "size": 36287,
+      "file_hash": "8e3d9ea8",
       "refs": []
     },
     {
@@ -24777,10 +24792,10 @@
         }
       ],
       "page_count": null,
-      "mtime": 1796448707,
-      "mtime_ns": 1796448707033457700,
-      "size": 56768,
-      "file_hash": "d847d913",
+      "mtime": 1796564177,
+      "mtime_ns": 1796564177931074400,
+      "size": 58065,
+      "file_hash": "34fc85c2",
       "refs": []
     },
     {
@@ -24815,10 +24830,108 @@
       "size": 17107,
       "file_hash": "362e7674",
       "refs": []
+    },
+    {
+      "id": "doc_0779",
+      "title": "النبي زكريا",
+      "description": "هذه الصفحات ستجد فيها شرحًا بسيطًا عن النبي زكريا.",
+      "author": "Edward Dennett",
+      "author_slug": "edward-dennett",
+      "completed": false,
+      "hidden": false,
+      "categories": [],
+      "category": "uncategorized",
+      "filename": "النبي زكريا.docx",
+      "rel_path": "",
+      "html_path": "documents/edward-dennett/doc_0779.html",
+      "download_path": "downloads/edward-dennett/doc_0779.docx",
+      "chapters": [
+        {
+          "n": 1,
+          "title": "النبي زكريا",
+          "anchor": "ch-1"
+        },
+        {
+          "n": 2,
+          "title": "تمهيد",
+          "anchor": "ch-2"
+        },
+        {
+          "n": 3,
+          "title": "زكريا 1",
+          "anchor": "ch-3"
+        }
+      ],
+      "page_count": null,
+      "mtime": 1796645141,
+      "mtime_ns": 1796645141000000000,
+      "size": 20516,
+      "file_hash": "882f8761",
+      "refs": []
+    },
+    {
+      "id": "study_psalm23_article",
+      "title": "الراعي الذي هو معك — سرّ مزمور 23",
+      "description": "ترجمة عربية كاملة لتأمل في مزمور 23: كيف كان الرعاة يعملون قبل ثلاثة آلاف سنة، وما تعنيه رعاية الرب لشعبه، وملحق بالكلمات الخمس والخمسين.",
+      "author": "Roland Garburg",
+      "author_slug": "roland-garburg",
+      "completed": true,
+      "hidden": false,
+      "categories": [
+        "mazamir"
+      ],
+      "category": "mazamir",
+      "filename": "psalm-23-article.html",
+      "rel_path": "",
+      "html_path": "studies/psalm-23-article.html",
+      "download_path": "",
+      "chapters": [],
+      "page_count": null,
+      "mtime": 1796945951,
+      "mtime_ns": 1796945951000000000,
+      "size": 33414,
+      "file_hash": "",
+      "static_page": true,
+      "refs": [
+        {
+          "b": "mazamir",
+          "c": 23
+        }
+      ]
+    },
+    {
+      "id": "study_psalm23_deck",
+      "title": "مزمور 23 — عرض تلقائي في خمس دقائق",
+      "description": "عرض مصوّر يمرّ بمزمور 23 كلمةً كلمة: المزمور كله في 55 كلمة، سبع عشرة لمسة راعٍ، وخمس خطوات للتطبيق.",
+      "author": "Roland Garburg",
+      "author_slug": "roland-garburg",
+      "completed": true,
+      "hidden": false,
+      "categories": [
+        "mazamir"
+      ],
+      "category": "mazamir",
+      "filename": "psalm-23-presentation.html",
+      "rel_path": "",
+      "html_path": "studies/psalm-23-presentation.html",
+      "download_path": "",
+      "chapters": [],
+      "page_count": null,
+      "mtime": 1796945951,
+      "mtime_ns": 1796945951000000000,
+      "size": 46384,
+      "file_hash": "",
+      "static_page": true,
+      "refs": [
+        {
+          "b": "mazamir",
+          "c": 23
+        }
+      ]
     }
   ],
-  "total_count": 766,
-  "completed_count": 341,
+  "total_count": 769,
+  "completed_count": 343,
   "authors": {
     "Achim Zöfelt": {
       "slug": "achim-zöfelt",
@@ -24922,7 +25035,7 @@
     },
     "Edward Dennett": {
       "slug": "edward-dennett",
-      "total": 6,
+      "total": 7,
       "completed": 1
     },
     "Emil Dönges": {
@@ -25354,6 +25467,11 @@
       "slug": "منوعات",
       "total": 105,
       "completed": 45
+    },
+    "Roland Garburg": {
+      "slug": "roland-garburg",
+      "total": 2,
+      "completed": 2
     }
   }
 }
