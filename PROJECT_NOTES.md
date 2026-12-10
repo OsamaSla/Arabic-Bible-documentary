@@ -149,3 +149,7 @@ Next: /compact required before continuing stage 3.
   clientWidth == 390`, all five fonts `document.fonts.check() == true`,
   images 1080×1350, audio `readyState 4` and `#goNo`/`#next` slide nav works.
 - Files: sources in `static-pages/`, published at `docs/studies/`.
+- Each study carries a fixed top-right chip `← العودة إلى الموقع` →
+  `../index.html` (40 px tall, dark pill + gold border, `z-index:9999`,
+  focus-visible ring, hidden in print), so a visitor can leave the
+  standalone design. Chip markup/CSS lives at the end of each source file.
