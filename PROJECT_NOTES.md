@@ -1,5 +1,5 @@
 # PROJECT NOTES — Arabic Bible documentary
-Last verified: 2026-12-11, working tree (static pages + per-book sticky header fix)
+Last verified: 2026-12-11, working tree (static pages: font-size controls + Luke 11 booklet)
 
 ## 1. What this is
 Static site (docs/) of Arabic Christian translations + Bible indexes.
@@ -121,8 +121,7 @@ Next: /compact required before continuing stage 3.
 ## 12. Hand-authored static pages (2026-12-11)
 - `static-pages/` holds design-heavy HTML that must NOT go through the .docx
   pipeline. `static_pages.json` entries: id, title, description, author,
-  categories, source, html_path.
-- `build.py: load_static_pages()` copies each source to `docs/<html_path>`
+  categories, source, html_path.- `build.py: load_static_pages()` copies each source to `docs/<html_path>`
   (+ `static-pages/assets/` → `docs/studies/assets/`) and appends a normal
   index entry. Author pages, `authors.html`, `bible/<book>/` chapter lists,
   the home page and `search-index.json` all pick it up automatically.
@@ -154,6 +153,42 @@ Next: /compact required before continuing stage 3.
   `← العودة إلى المؤلف` → `../authors/roland-garburg/index.html` and
   `مزمور 23` → `../bible/mazamir/#book-mazamir-ch-23` (no homepage link).
   Markup/CSS at the end of each source file (`<nav class="study-back">`).
+- Reader font-size control (2026-12-11): both studies now ship an A−/A+ pill.
+  Article: `.fzbar` fixed bottom-left, `--fz` zooms `.sheet`, steps
+  `[0.85…1.5]`, stored in `localStorage.psalm23_tr_fz`, `+`/`-` keys, and wide
+  word tables are wrapped in `.tscroll` at runtime. Deck: `#fsgroup` in the
+  control bar, `--fz` zooms `#stage .pad` (fallback `transform:scale` at
+  `1080px / var(--fz)`), steps `[0.88…1.19]`, `psalm23_show_fz`, `+`/`-` keys,
+  and `updScrollCue()` toggles `.slide.hasscroll` → `.morecue` chevron when a
+  zoomed slide overflows.
+- Luke 11 booklet: `luke-11-devotional.html` (title «اسألوا تُعطَوا — كتيّب في
+  لوقا ١١», author **محرر الموقع** → slug `محرر-الموقع`, category `luqa`,
+  published at `docs/studies/luke-11-devotional.html`). 8-chapter page-flip
+  reader with its own `--fs` control (`localStorage.luke11_fs`), 11 sections.
+- Its 4 inline base64 TTFs were byte-identical to the shared Amiri/Tajawal
+  files already in `static-pages/assets/fonts/` (SHA-256 match), so import just
+  repointed the `@font-face` URLs: 1.5 MB → 45 KB HTML.
+- Two author-layout bugs were fixed during import (present in the raw export,
+  proven with the unmodified file served at 390×844):
+  `.page.cover .inner{justify-content:center}` clipped the cover title above the
+  viewport when the content is taller than the card (banner y = −64). Replaced
+  with flex column + `margin-block:auto` on first/last child, which centers
+  when it fits and top-aligns (scrollable) when it doesn't.
+  `#book` padding at ≤620 px also had to grow to `52px 8px 86px` so the fixed
+  `.study-back` chips clear the cover kicker.
+- Favicon gotcha: the data-URI favicon must keep **single** quotes inside
+  `href="…"` (`viewBox='0 0 100 100'`). A double quote there ends the attribute
+  and the rest of the SVG (`<text>✝</text>`) leaks into `<body>` as text.
+  Evidence: imported page rendered `✝">` before the cover title and
+  `document.body.innerText` started with it; after the fix `stray=false`.
+- Verification (local `http.server` + Playwright, 390×844 and 1280×900): all
+  three pages `scrollWidth == clientWidth`, fonts loaded (`document.fonts`
+  errors = 0), A+/A− changes `--fz` and `100% → 110/112/119%`, deck cue appears
+  at max zoom and clears after scrolling, `psalm23_tr_fz` / `psalm23_show_fz` /
+  `luke11_fs` persist across reloads, no console errors, back-links resolve to
+  `../authors/محرر-الموقع/index.html` and `../bible/luqa/#book-luqa-ch-11`;
+  `docs/bible/luqa/` lists the booklet under الإصحاح 11.
+
 
 ## 13. Per-book sticky header fix (2026-12-11)
 - Bug: `.book-sticky-head` (book title + full chapter strip) was always
