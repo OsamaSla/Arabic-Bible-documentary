@@ -149,7 +149,8 @@ Next: /compact required before continuing stage 3.
   clientWidth == 390`, all five fonts `document.fonts.check() == true`,
   images 1080×1350, audio `readyState 4` and `#goNo`/`#next` slide nav works.
 - Files: sources in `static-pages/`, published at `docs/studies/`.
-- Each study carries a fixed top-right chip `← العودة إلى الموقع` →
-  `../index.html` (40 px tall, dark pill + gold border, `z-index:9999`,
-  focus-visible ring, hidden in print), so a visitor can leave the
-  standalone design. Chip markup/CSS lives at the end of each source file.
+- Each study carries a fixed top-right link cluster (dark pill + gold border,
+  38 px tall, `z-index:9999`, focus-visible ring, hidden in print):
+  `← العودة إلى المؤلف` → `../authors/roland-garburg/index.html` and
+  `مزمور 23` → `../bible/mazamir/#book-mazamir-ch-23` (no homepage link).
+  Markup/CSS at the end of each source file (`<nav class="study-back">`).

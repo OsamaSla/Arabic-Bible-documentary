@@ -118,9 +118,10 @@ td.g{color:#33454d;}
 .avoid{page-break-inside:avoid;}
 </style>
 <style>
-.study-back{position:fixed;top:calc(14px + env(safe-area-inset-top));inset-inline-start:14px;z-index:9999;display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 16px;border-radius:999px;background:rgba(8,21,28,.9);color:#f7efe0 !important;border:1px solid rgba(211,162,84,.55);font-family:'TajB','Tajawal',system-ui,sans-serif;font-size:13px;line-height:1;text-decoration:none !important;box-shadow:0 4px 14px rgba(0,0,0,.28);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background .2s ease,border-color .2s ease,transform .2s ease}
-.study-back:hover,.study-back:focus-visible{background:#0f2a36;border-color:#d3a254;transform:translateY(-1px)}
-.study-back:focus-visible{outline:2px solid #f2d69f;outline-offset:2px}
+.study-back{position:fixed;top:calc(14px + env(safe-area-inset-top));inset-inline-start:14px;z-index:9999;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;max-width:calc(100vw - 28px)}
+.study-back a{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 14px;border-radius:999px;background:rgba(8,21,28,.9);color:#f7efe0 !important;border:1px solid rgba(211,162,84,.55);font-family:'TajB','Tajawal',system-ui,sans-serif;font-size:13px;line-height:1;text-decoration:none !important;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.28);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background .2s ease,border-color .2s ease,transform .2s ease}
+.study-back a:hover,.study-back a:focus-visible{background:#0f2a36;border-color:#d3a254;transform:translateY(-1px)}
+.study-back a:focus-visible{outline:2px solid #f2d69f;outline-offset:2px}
 @media print{.study-back{display:none}}
 </style>
 </head>
@@ -380,6 +381,9 @@ td.g{color:#33454d;}
 
 </div>
 </article>
-<a class="study-back" href="../index.html" aria-label="العودة إلى الموقع">&#8592; العودة إلى الموقع</a>
+<nav class="study-back" aria-label="روابط الموقع">
+<a href="../authors/roland-garburg/index.html">&#8592; العودة إلى المؤلف</a>
+<a href="../bible/mazamir/#book-mazamir-ch-23">مزمور 23</a>
+</nav>
 </body>
 </html>
