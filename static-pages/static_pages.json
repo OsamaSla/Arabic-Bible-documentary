@@ -20,6 +20,16 @@
       "completed": true,
       "source": "psalm-23-presentation.html",
       "html_path": "studies/psalm-23-presentation.html"
+    },
+    {
+      "id": "study_luke11_devotional",
+      "title": "اسألوا تُعطَوا — كتيّب في لوقا ١١",
+      "description": "كتيّب في ثمانية فصول يقرأ لوقا 11: من الذي يجيب حين نصلّي، وماذا نطلب، ولماذا يتأخّر الجواب أو يُمنع؛ مع ثمانية عشر مثالًا كتابيًّا وسبع قواعد للسلوك اليوميّ.",
+      "author": "محرر الموقع",
+      "categories": ["luqa"],
+      "completed": true,
+      "source": "luke-11-devotional.html",
+      "html_path": "studies/luke-11-devotional.html"
     }
   ]
 }
