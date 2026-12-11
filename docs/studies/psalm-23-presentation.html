@@ -274,6 +274,40 @@ body.idle #ui{opacity:.18;}
   cursor:pointer;text-decoration:underline;text-underline-offset:4px;}
 #gate .hint{position:absolute;bottom:26px;font-family:'TajR';font-size:13px;color:#5c7478;line-height:1.9;}
 
+/* scroll cue when a zoomed slide overflows */
+.morecue{position:absolute;left:0;right:0;bottom:0;height:74px;z-index:8;opacity:0;pointer-events:none;
+  transition:opacity .35s;
+  background:linear-gradient(180deg,rgba(6,18,25,0) 0%,rgba(6,18,25,.88) 52%,rgba(6,18,25,.97) 100%);}
+.morecue:before{content:"";position:absolute;left:50%;bottom:18px;width:11px;height:11px;
+  border-right:2px solid rgba(242,214,159,.95);border-bottom:2px solid rgba(242,214,159,.95);
+  transform:translateX(-50%) rotate(45deg);animation:cuepulse 1.8s ease-in-out infinite;}
+.slide.hasscroll .morecue{opacity:1;}
+@keyframes cuepulse{50%{opacity:.35;}}
+/* ===== font zoom (A+ / A-) ===== */
+:root{--fz:1;}
+#stage .pad{overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;
+  scrollbar-color:rgba(211,162,84,.42) transparent;zoom:var(--fz);}
+#stage .pad::-webkit-scrollbar{width:8px;}
+#stage .pad::-webkit-scrollbar-thumb{background:rgba(211,162,84,.42);border-radius:8px;}
+@supports not (zoom:1){
+  #stage .pad{position:absolute;top:0;right:0;width:calc(1080px / var(--fz));height:calc(1350px / var(--fz));
+    transform:scale(var(--fz));transform-origin:top right;}
+}
+#fsgroup{display:flex;align-items:center;gap:2px;border:1px solid rgba(211,162,84,.30);
+  background:rgba(10,26,34,.65);border-radius:999px;padding:3px 6px;backdrop-filter:blur(6px);}
+#fsgroup .lbl{font-family:'TajB';font-size:11px;color:#8ea5a6;margin:0 6px 0 2px;letter-spacing:.04em;}
+.fsb{appearance:none;background:none;border:0;color:var(--gold2);cursor:pointer;font-family:'TajB';
+  font-size:15px;line-height:1;padding:7px 9px;border-radius:50%;transition:.15s;}
+.fsb:hover{background:rgba(211,162,84,.18);}
+.fsb:disabled{opacity:.3;cursor:not-allowed;}
+#fsval{font-family:'TajB';font-size:11.5px;color:#9db4b8;min-width:36px;text-align:center;direction:ltr;}
+@media (max-width:760px){
+  #fsgroup .lbl{display:none;}
+  #bar{gap:7px;padding:10px 8px 13px;}
+  .btn{width:40px;height:40px;}
+  .btn.big{width:48px;height:48px;}
+  #count{min-width:50px;font-size:11.5px;}
+}
 </style>
 <style>
 .study-back{position:fixed;top:calc(14px + env(safe-area-inset-top));inset-inline-start:14px;z-index:9999;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;max-width:calc(100vw - 28px)}
@@ -592,13 +626,14 @@ body.idle #ui{opacity:.18;}
   <div class="pg"><span dir="ltr">9 / 9</span></div>
 </section>
 </div></div>
-<div id="ui"><div id="prog"><i></i></div><div id="bar"><button class="btn" id="prev" title="السابق"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="btn big" id="play" title="تشغيل/إيقاف"></button><button class="btn" id="next" title="التالي"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><div id="count">1 / 13</div><button class="btn" id="mute" title="الصوت"></button><button class="btn" id="full" title="ملء الشاشة"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 15v5h-5M20 9V4h-5M4 15v5h5"/></svg></button></div></div>
-<div id="gate"><div class="k">مزمور ٢٣</div><h1>الراعي الذي هو معك</h1><div class="s">عرض تلقائي · ١٣ شريحة · ترنيمة هادئة</div><button class="go" id="go">ابدأ العرض</button><button class="alt" id="goNo">ابدأ بدون موسيقى</button><div class="ext" id="note-ext" style="display:inline-block">الموسيقى: ترنيمة «يسوع أنت إلهي»</div><div class="hint">مسافة: إيقاف/تشغيل · الأسهم: التالي/السابق · M: الصوت · F: ملء الشاشة</div></div>
+<div id="ui"><div id="prog"><i></i></div><div id="bar"><button class="btn" id="prev" title="السابق"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="btn big" id="play" title="تشغيل/إيقاف"></button><button class="btn" id="next" title="التالي"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><div id="count">1 / 13</div><div id="fsgroup" title="حجم الخط"><span class="lbl">حجم الخط</span><button class="fsb" id="fsDown" title="تصغير الخط">A−</button><span id="fsval">100%</span><button class="fsb" id="fsUp" title="تكبير الخط">A+</button></div><button class="btn" id="mute" title="الصوت"></button><button class="btn" id="full" title="ملء الشاشة"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 15v5h-5M20 9V4h-5M4 15v5h5"/></svg></button></div></div>
+<div id="gate"><div class="k">مزمور ٢٣</div><h1>الراعي الذي هو معك</h1><div class="s">عرض تلقائي · ١٣ شريحة · ترنيمة هادئة</div><button class="go" id="go">ابدأ العرض</button><button class="alt" id="goNo">ابدأ بدون موسيقى</button><div class="ext" id="note-ext" style="display:inline-block">الموسيقى: ترنيمة «يسوع أنت إلهي»</div><div class="hint">مسافة: إيقاف/تشغيل · الأسهم: التالي/السابق · M: الصوت · F: ملء الشاشة · + و − : حجم الخط</div></div>
 <audio id="mus" loop preload="none" src="assets/audio/psalm-23-music.mp3"></audio>
 <script>
 (function(){
   const stage=document.getElementById('stage');
   const slides=[...stage.querySelectorAll('.slide')];
+  slides.forEach(sl=>{ const c=document.createElement('i'); c.className='morecue'; sl.appendChild(c); });
   const prog=document.querySelector('#prog i');
   const count=document.getElementById('count');
   const gate=document.getElementById('gate');
@@ -618,6 +653,23 @@ body.idle #ui{opacity:.18;}
   const btnPlay=document.getElementById('play'), btnMute=document.getElementById('mute');
   let idx=0, playing=false, elapsed=0, last=0, fadeTimer=null;
 
+  /* ---- font zoom ---- */
+  const FSSTEPS=[0.88,0.94,1,1.06,1.12,1.19];
+  const fsV=document.getElementById('fsval'), fsD=document.getElementById('fsDown'), fsU=document.getElementById('fsUp');
+  let fsi=2;
+  try{ const sv=localStorage.getItem('psalm23_show_fz');
+       if(sv!==null){ const v=+sv; if(!isNaN(v)&&v>=0&&v<FSSTEPS.length) fsi=v; } }catch(e){}
+  function applyFZ(){
+    document.documentElement.style.setProperty('--fz', FSSTEPS[fsi]);
+    fsV.textContent=Math.round(FSSTEPS[fsi]*100)+'%';
+    fsD.disabled=(fsi===0); fsU.disabled=(fsi===FSSTEPS.length-1);
+    try{ localStorage.setItem('psalm23_show_fz', fsi); }catch(e){}
+    setTimeout(()=>updScrollCue(true), 60);
+  }
+  fsD.onclick=()=>{ if(fsi>0){ fsi--; applyFZ(); } };
+  fsU.onclick=()=>{ if(fsi<FSSTEPS.length-1){ fsi++; applyFZ(); } };
+  applyFZ();
+
   const ICON_PLAY='<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>';
   const ICON_PAUSE='<svg viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg>';
   const ICON_ON='<svg viewBox="0 0 24 24"><path d="M4 9v6h3l5 4V5L7 9H4z"/><path d="M17 9.5a4 4 0 0 1 0 5"/></svg>';
@@ -628,12 +680,30 @@ body.idle #ui{opacity:.18;}
     stage.style.transform='translate(-50%,-50%) scale('+s+')';
   }
   window.addEventListener('resize',fit); fit();
+  window.addEventListener('resize',()=>setTimeout(()=>updScrollCue(false),80));
+
+  function updScrollCue(only){
+    const list = only ? [slides[idx]] : slides;
+    list.forEach(sl=>{
+      const pad=sl.querySelector('.pad'); if(!pad) return;
+      const more = pad.scrollHeight - pad.clientHeight - pad.scrollTop;
+      sl.classList.toggle('hasscroll', more > 8);
+    });
+  }
+  document.addEventListener('scroll',e=>{
+    const pad=e.target;
+    if(!pad || !pad.classList || !pad.classList.contains('pad')) return;
+    const sl=pad.closest('.slide'); if(!sl) return;
+    sl.classList.toggle('hasscroll', pad.scrollHeight - pad.clientHeight - pad.scrollTop > 8);
+  }, true);
 
   function dur(){ return (+slides[idx].dataset.dur)||11000; }
   function render(){
     slides.forEach((s,i)=>s.classList.toggle('on', i===idx));
     count.textContent=(idx+1)+' / '+slides.length;
     prog.style.width='0%'; elapsed=0;
+    slides.forEach(s=>{ const pad=s.querySelector('.pad'); if(pad) pad.scrollTop=0; });
+    setTimeout(()=>updScrollCue(true), 40);
   }
   function go(n){
     idx=(n+slides.length)%slides.length;
@@ -674,6 +744,8 @@ body.idle #ui{opacity:.18;}
     else if(e.key==='ArrowLeft'||e.key==='ArrowUp'){ go(idx-1); }
     else if(e.key.toLowerCase()==='m'){ btnMute.click(); }
     else if(e.key.toLowerCase()==='f'){ document.getElementById('full').click(); }
+    else if(e.key==='+'||e.key==='='){ fsU.click(); }
+    else if(e.key==='-'||e.key==='_'){ fsD.click(); }
   });
 
   // tap zones

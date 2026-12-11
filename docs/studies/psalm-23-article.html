@@ -116,6 +116,26 @@ td.g{color:#33454d;}
 .appendix{page-break-inside:avoid;break-inside:avoid;margin-top:26px;}
 .appendix h2{margin-top:0;}
 .avoid{page-break-inside:avoid;}
+
+@media screen{ .tscroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;}
+  .sheet bdi{white-space:normal;}
+  .sheet{overflow-wrap:anywhere;} }
+@media screen and (max-width:700px){ .tables{grid-template-columns:1fr;gap:18px;} }
+@media print{ .tscroll{overflow:visible;} }
+/* ---------- font zoom tool (screen only) ---------- */
+:root{--fz:1;}
+@media screen{ .sheet{zoom:var(--fz);} }
+.fzbar{position:fixed;left:20px;bottom:20px;z-index:60;display:flex;align-items:center;gap:3px;
+  background:rgba(255,255,255,.96);border:1px solid #d8d1c1;border-radius:999px;padding:5px 8px;
+  box-shadow:0 8px 26px rgba(8,21,28,.16);font-family:'TajB';}
+.fzbar .lbl{font-size:11px;color:#97a5a0;margin:0 6px 0 3px;letter-spacing:.04em;}
+.fzb{appearance:none;background:none;border:0;color:#8a5f22;cursor:pointer;font-family:'TajB';
+  font-size:15px;line-height:1;padding:7px 9px;border-radius:50%;transition:.15s;}
+.fzb:hover{background:rgba(168,121,44,.14);}
+.fzb:disabled{opacity:.28;cursor:not-allowed;background:none;}
+#fzval{font-family:'TajB';font-size:12px;color:#5c6d72;min-width:40px;text-align:center;direction:ltr;}
+@media screen and (max-width:700px){ .fzbar{left:10px;bottom:12px;padding:4px 6px;} .fzbar .lbl{display:none;} }
+@media print{ .fzbar{display:none!important;} .sheet{zoom:1!important;} }
 </style>
 <style>
 .study-back{position:fixed;top:calc(14px + env(safe-area-inset-top));inset-inline-start:14px;z-index:9999;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;max-width:calc(100vw - 28px)}
@@ -126,6 +146,7 @@ td.g{color:#33454d;}
 </style>
 </head>
 <body>
+<div class="fzbar" id="fzbar"><span class="lbl">حجم الخط</span><button class="fzb" id="fzDown" title="تصغير الخط">A−</button><span id="fzval">100%</span><button class="fzb" id="fzUp" title="تكبير الخط">A+</button></div>
 <article class="document-content">
 <div class="sheet">
 
@@ -380,6 +401,37 @@ td.g{color:#33454d;}
 </section>
 
 </div>
+
+<script>
+(function(){
+  var STEPS=[0.85,0.95,1,1.1,1.22,1.36,1.5];
+  var val=document.getElementById('fzval'), dn=document.getElementById('fzDown'), up=document.getElementById('fzUp');
+  var i=2;
+  try{ var sv=localStorage.getItem('psalm23_tr_fz');
+       if(sv!==null){ var v=+sv; if(!isNaN(v)&&v>=0&&v<STEPS.length) i=v; } }catch(e){}
+  function apply(){
+    document.documentElement.style.setProperty('--fz', STEPS[i]);
+    val.textContent=Math.round(STEPS[i]*100)+'%';
+    dn.disabled=(i===0); up.disabled=(i===STEPS.length-1);
+    try{ localStorage.setItem('psalm23_tr_fz', i); }catch(e){}
+  }
+  dn.onclick=function(){ if(i>0){ i--; apply(); } };
+  up.onclick=function(){ if(i<STEPS.length-1){ i++; apply(); } };
+  document.addEventListener('keydown',function(e){
+    if(e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+    if(e.key==='+'||e.key==='='){ up.click(); }
+    else if(e.key==='-'||e.key==='_'){ dn.click(); }
+  });
+  /* اجعل جداول الكلمات قابلة للتمرير أفقيًّا عند تكبير الخط على الشاشات الصغيرة */
+  try{
+    document.querySelectorAll('.tables table').forEach(function(t){
+      var w=document.createElement('div'); w.className='tscroll';
+      t.parentNode.insertBefore(w,t); w.appendChild(t);
+    });
+  }catch(e){}
+  apply();
+})();
+</script>
 </article>
 <nav class="study-back" aria-label="روابط الموقع">
 <a href="../authors/roland-garburg/index.html">&#8592; العودة إلى المؤلف</a>

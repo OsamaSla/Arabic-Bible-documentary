@@ -24887,9 +24887,9 @@
       "download_path": "",
       "chapters": [],
       "page_count": null,
-      "mtime": 1796947982,
-      "mtime_ns": 1796947982000000000,
-      "size": 34599,
+      "mtime": 1796982389,
+      "mtime_ns": 1796982389000000000,
+      "size": 37558,
       "file_hash": "",
       "static_page": true,
       "refs": [
@@ -24917,9 +24917,9 @@
       "download_path": "",
       "chapters": [],
       "page_count": null,
-      "mtime": 1796947982,
-      "mtime_ns": 1796947982000000000,
-      "size": 47569,
+      "mtime": 1796982389,
+      "mtime_ns": 1796982389000000000,
+      "size": 51800,
       "file_hash": "",
       "static_page": true,
       "refs": [
@@ -24928,10 +24928,40 @@
           "c": 23
         }
       ]
+    },
+    {
+      "id": "study_luke11_devotional",
+      "title": "اسألوا تُعطَوا — كتيّب في لوقا ١١",
+      "description": "كتيّب في ثمانية فصول يقرأ لوقا 11: من الذي يجيب حين نصلّي، وماذا نطلب، ولماذا يتأخّر الجواب أو يُمنع؛ مع ثمانية عشر مثالًا كتابيًّا وسبع قواعد للسلوك اليوميّ.",
+      "author": "محرر الموقع",
+      "author_slug": "محرر-الموقع",
+      "completed": true,
+      "hidden": false,
+      "categories": [
+        "luqa"
+      ],
+      "category": "luqa",
+      "filename": "luke-11-devotional.html",
+      "rel_path": "",
+      "html_path": "studies/luke-11-devotional.html",
+      "download_path": "",
+      "chapters": [],
+      "page_count": null,
+      "mtime": 1796982389,
+      "mtime_ns": 1796982389000000000,
+      "size": 45032,
+      "file_hash": "",
+      "static_page": true,
+      "refs": [
+        {
+          "b": "luqa",
+          "c": 11
+        }
+      ]
     }
   ],
-  "total_count": 769,
-  "completed_count": 343,
+  "total_count": 770,
+  "completed_count": 344,
   "authors": {
     "Achim Zöfelt": {
       "slug": "achim-zöfelt",
@@ -25472,6 +25502,11 @@
       "slug": "roland-garburg",
       "total": 2,
       "completed": 2
+    },
+    "محرر الموقع": {
+      "slug": "محرر-الموقع",
+      "total": 1,
+      "completed": 1
     }
   }
 }
