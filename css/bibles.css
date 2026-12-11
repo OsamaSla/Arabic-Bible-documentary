@@ -265,7 +265,7 @@
 /* ---- Chapter blocks ---- */
 .chapter-block {
     margin-bottom: 1.25rem;
-    scroll-margin-top: 140px;
+    scroll-margin-top: var(--book-anchor-offset, 140px);
 }
 
 .chapter-block:last-child {
@@ -556,6 +556,14 @@
     margin: 0;
 }
 
+/* Books with many chapters (e.g. Psalms: 150) make this block taller than
+   the screen. If it stayed sticky it would pin over the commentary and hide
+   everything behind it, so bibles.js sets .is-static for tall heads. */
+.book-sticky-head.is-static {
+    position: static;
+    top: auto;
+}
+
 .book-chapters-strip a.is-empty {
     opacity: 0.55;
     font-weight: 400;
@@ -567,8 +575,11 @@
 
 @media (max-width: 768px) {
     .book-sticky-head {
-        top: var(--bibles-filter-top, 170px);
-        min-height: 180px;
+        /* On phones the chapter strip wraps into many rows; pinning it
+           covers the page. Keep it in normal flow (no-JS fallback). */
+        position: static;
+        top: auto;
+        min-height: 0;
     }
 }
 

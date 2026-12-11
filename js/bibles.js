@@ -124,18 +124,41 @@
     });
 
     document.addEventListener('DOMContentLoaded', function () {
-        openHashTarget(false);
         pinFilterOffset();
+        openHashTarget(false);
     });
     if (document.readyState !== 'loading') {
-        openHashTarget(false);
         pinFilterOffset();
+        openHashTarget(false);
     }
 
     /* Floating filter bar: dock exactly under the sticky site header.
        CSS fallback --bibles-filter-top applies until measured (no-JS safe). */
     var filterBar = document.querySelector('.bibles-filter');
     var stickyHead = document.querySelector('.book-sticky-head');
+
+    /* A pinned book header that is taller than the free screen (Psalms on a
+       phone = 25 rows) would sit on top of the whole page while scrolling.
+       Stick it only when it leaves room for what it navigates. */
+    function syncStickyHead() {
+        if (!stickyHead) {
+            return;
+        }
+        var header = document.querySelector('.site-header');
+        var headerH = (header && header.getBoundingClientRect)
+            ? header.getBoundingClientRect().height : 0;
+        var headH = stickyHead.offsetHeight;
+        var room = window.innerHeight - headerH;
+        var tall = headH > Math.max(200, room * 0.5);
+        stickyHead.classList.toggle('is-static', tall);
+        var stuck = window.getComputedStyle
+            ? window.getComputedStyle(stickyHead).position === 'sticky'
+            : !tall;
+        var offset = Math.round(headerH + (stuck ? headH : 0) + 12);
+        document.documentElement.style.setProperty(
+            '--book-anchor-offset', offset + 'px');
+    }
+
     function pinFilterOffset() {
         if (!filterBar && !stickyHead) {
             return;
@@ -152,6 +175,7 @@
         if (stickyHead) {
             stickyHead.style.setProperty('--bibles-filter-top', top);
         }
+        syncStickyHead();
     }
     pinFilterOffset();
     window.addEventListener('resize', pinFilterOffset);

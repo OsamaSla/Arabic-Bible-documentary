@@ -1,5 +1,5 @@
 # PROJECT NOTES — Arabic Bible documentary
-Last verified: 2026-12-11, working tree (hand-authored static pages: Psalm 23)
+Last verified: 2026-12-11, working tree (static pages + per-book sticky header fix)
 
 ## 1. What this is
 Static site (docs/) of Arabic Christian translations + Bible indexes.
@@ -154,3 +154,26 @@ Next: /compact required before continuing stage 3.
   `← العودة إلى المؤلف` → `../authors/roland-garburg/index.html` and
   `مزمور 23` → `../bible/mazamir/#book-mazamir-ch-23` (no homepage link).
   Markup/CSS at the end of each source file (`<nav class="study-back">`).
+
+## 13. Per-book sticky header fix (2026-12-11)
+- Bug: `.book-sticky-head` (book title + full chapter strip) was always
+  `position: sticky` with `z-index: 500`. On `/bible/mazamir/` the strip is
+  150 chapters → **1761 px tall** at 390 px wide (577 px at 1280), taller than
+  the viewport, so when scrolling it pinned at the top and covered every
+  chapter block behind it. Link `#book-mazamir-ch-23` landed under it too.
+- Fix: `js/bibles.js: syncStickyHead()` measures the head; if it exceeds
+  `max(200px, 50% of the viewport below the site header)` it adds
+  `.is-static` (`position: static`). Runs from `pinFilterOffset()` on load,
+  resize and `document.fonts.ready`, before `openHashTarget()` so deep links
+  are positioned with the final layout.
+- CSS fallback in `css/bibles.css`: `.book-sticky-head` is `position: static`
+  at ≤768 px (no-JS safe), and `.book-sticky-head.is-static` forces it above
+  that. Short books (Ruth 4, John 21) keep the sticky behaviour on desktop.
+- Anchor offset: `.chapter-block` now uses
+  `scroll-margin-top: var(--book-anchor-offset)`; JS sets it to
+  `header height + stuck head height + 12px` (84 px on phones, 416–526 px on
+  desktop). Deep link `#book-mazamir-ch-23` verified visible at both widths.
+- Verified with Playwright 390×844 and 1280×900: mazamir head computes
+  `static`, scrolls away (headTop −1083 at scrollY 1200), the first chapter
+  block is hit-testable; takwin/rauth/yuanna keep `sticky` on desktop with
+  the hit test clear of the head.
