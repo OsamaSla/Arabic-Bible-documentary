@@ -258,3 +258,25 @@ Next: /compact required before continuing stage 3.
   `hashchange`, in-page tile click and mega-nav click from a document page all
   leave the row `.active`, `aria-expanded="true"`, `#docs-<slug>` display
   `block`, focus on the row, no horizontal overflow.
+
+## 15. Build input + failure handling (2026-12-12)
+- The corpus path is no longer hardcoded. `scripts/convert.py`
+  `resolve_input_dir()` checks, in order: `--input`, `BIBLE_DOCS_INPUT`,
+  `<repo>/.build-input` (machine-local, gitignored, one path per line), then
+  `<repo>/docs-input/`. An explicit flag or env var that points nowhere exits
+  2 instead of falling back, so a typo cannot silently build the wrong site.
+- `scripts/build.py` no longer wraps `convert_documents()` in
+  `try/except Exception`. A conversion error used to leave `documents = []`
+  and the rest of the build went on with the stale `index.json`, printing
+  success. `SystemExit` from the old hardcoded-path check always escaped that
+  handler, which is why a missing corpus looked like it worked correctly.
+- Guards before any write: zero `.docx` files exits 2 unless `--allow-empty`;
+  a drop to under half the previous count (>=20 before) exits 2 unless
+  `--allow-prune`. `--allow-empty` also implies "do not prune-check".
+- `serve.py`, `watch.py`, `weekly_deploy.py` now resolve `SOURCE_DIR` through
+  the same helper; 0 `MegaDrive` literals remain in `scripts/*.py`.
+- Verified: missing `--input` / bad `BIBLE_DOCS_INPUT` / empty folder /
+  2-vs-779 shrink all exit 2 with `docs/` untouched; a normal build via
+  `.build-input` exits 0. Note a routine rebuild still rewrites `mtime` for
+  the 4 hand-authored static pages in `docs/documents/index.json` and
+  `docs/js/data-visible.js`; revert those when they are the only diff.
