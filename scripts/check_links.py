@@ -16,6 +16,20 @@ from pathlib import Path
 from urllib.parse import urlparse, urljoin, unquote
 import html
 
+# Safe print for Windows console encoding issues
+def safe_print(*args, **kwargs):
+    """Print with UTF-8 encoding handling for Windows console."""
+    try:
+        print(*args, **kwargs)
+    except UnicodeEncodeError:
+        # Fallback: encode to UTF-8, replace unencodable chars, write to buffer
+        text = ' '.join(str(a) for a in args)
+        sep = kwargs.get('sep', ' ')
+        end = kwargs.get('end', '\n')
+        if len(args) > 1:
+            text = sep.join(str(a) for a in args)
+        sys.stdout.buffer.write((text + end).encode('utf-8', errors='replace'))
+
 try:
     import requests
 except ImportError:
@@ -74,8 +88,15 @@ def resolve_internal(base_file: Path, href: str) -> tuple[Path | None, str | Non
     else:
         path_part, frag = href, None
 
+    # Strip cache-busting query string (e.g., ?v=3a5c8b40)
+    if '?' in path_part:
+        path_part = path_part.split('?', 1)[0]
+
+    # Handle same-page fragment (e.g., #ch-1) - target is the current file
+    if not path_part:
+        target = base_file
     # Absolute path from site root
-    if path_part.startswith('/'):
+    elif path_part.startswith('/'):
         target = DOCS_DIR / path_part.lstrip('/')
     else:
         target = (base_file.parent / path_part).resolve()
@@ -86,8 +107,8 @@ def resolve_internal(base_file: Path, href: str) -> tuple[Path | None, str | Non
     except ValueError:
         return None, frag  # escapes docs/
 
-    # Directory -> index.html
-    if target.is_dir() or (not target.suffix and not frag):
+    # Directory -> index.html (but not for same-page fragments which are already files)
+    if path_part and (target.is_dir() or (not target.suffix and not frag)):
         target = target / 'index.html'
 
     # If no fragment and file does not exist, maybe it's a directory without index
@@ -101,6 +122,10 @@ def resolve_internal(base_file: Path, href: str) -> tuple[Path | None, str | Non
 def check_fragment(file_path: Path, fragment: str) -> bool:
     """Check if an id/anchor exists in the target HTML file."""
     if not fragment:
+        return True
+    # Pages that generate book anchors via JavaScript at runtime
+    # These fragments are created dynamically by translations.js
+    if file_path.name in ('translations-ot.html', 'translations-nt.html') and fragment.startswith('book-'):
         return True
     try:
         content = file_path.read_text(encoding='utf-8')
@@ -169,7 +194,7 @@ def main():
 
     html_files = list(DOCS_DIR.rglob('*.html'))
     if not html_files:
-        print('[ERROR] No HTML files in docs/')
+        safe_print('[ERROR] No HTML files in docs/')
         return 2
 
     internal_broken = []
@@ -186,7 +211,7 @@ def main():
                 ok, detail = check_external(url, args.timeout, args.retries)
                 status = 'OK' if ok else 'BROKEN'
                 if args.verbose or not ok:
-                    print(f'  [{status}] {rel}:{line} {attr}={url} -> {detail}')
+                    safe_print(f'  [{status}] {rel}:{line} {attr}={url} -> {detail}')
                 if not ok:
                     external_broken.append((str(rel), line, url, detail))
             else:
@@ -194,30 +219,30 @@ def main():
                 if target is None:
                     internal_broken.append((str(rel), line, url, 'target not found'))
                     if args.verbose:
-                        print(f'  [BROKEN] {rel}:{line} {attr}={url} -> target not found')
+                        safe_print(f'  [BROKEN] {rel}:{line} {attr}={url} -> target not found')
                 elif frag and not check_fragment(target, frag):
                     internal_broken.append((str(rel), line, url, f'fragment #{frag} not in {target.relative_to(DOCS_DIR)}'))
                     if args.verbose:
-                        print(f'  [BROKEN] {rel}:{line} {attr}={url} -> fragment missing')
+                        safe_print(f'  [BROKEN] {rel}:{line} {attr}={url} -> fragment missing')
                 elif args.verbose:
-                    print(f'  [OK] {rel}:{line} {attr}={url}')
+                    safe_print(f'  [OK] {rel}:{line} {attr}={url}')
 
-    print(f'\nChecked {total} links across {len(html_files)} HTML files.')
+    safe_print(f'\nChecked {total} links across {len(html_files)} HTML files.')
     if internal_broken:
-        print(f'\n[FAIL] {len(internal_broken)} internal broken link(s):')
+        safe_print(f'\n[FAIL] {len(internal_broken)} internal broken link(s):')
         for rel, line, url, detail in internal_broken:
-            print(f'  {rel}:{line} {url} -> {detail}')
+            safe_print(f'  {rel}:{line} {url} -> {detail}')
     if external_broken:
         label = '[FAIL]' if args.fail_external else '[WARN]'
-        print(f'\n{label} {len(external_broken)} external broken link(s):')
+        safe_print(f'\n{label} {len(external_broken)} external broken link(s):')
         for rel, line, url, detail in external_broken:
-            print(f'  {rel}:{line} {url} -> {detail}')
+            safe_print(f'  {rel}:{line} {url} -> {detail}')
 
     if internal_broken:
         return 1
     if external_broken and args.fail_external:
         return 2
-    print('[OK] All internal links resolve.')
+    safe_print('[OK] All internal links resolve.')
     return 0
 
 if __name__ == '__main__':

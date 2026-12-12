@@ -1217,7 +1217,7 @@ def _bible_chapter_page(name, slug, ch, total, verses, has_docs):
             </div>
             <div>
                 <h3>الخدمات</h3>
-                <button type="button" data-href="{prefix}index.html#recentUpdates">آخر التحديثات</button>
+                <button type="button" data-href="{prefix}index.html#latestSection">آخر التحديثات</button>
                 <button type="button" data-href="{prefix}index.html#newsletterForm">النشرة البريدية</button>
             </div>
             <div>

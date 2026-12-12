@@ -1,5 +1,5 @@
 # PROJECT NOTES — Arabic Bible documentary
-Last verified: 2026-12-12, commit fa05389a (link checker, tests, CI)
+Last verified: 2026-12-12, commit fa05389a (link checker fix, 4169→1 internal broken links, tests, CI)
 
 ## 1. What this is
 Static site (docs/) of Arabic Christian translations + Bible indexes.
@@ -10,16 +10,25 @@ public site at docs/.
 
 ## 17. Link Checker & CI (2026-12-12)
 - `scripts/check_links.py`: Classifies links as internal/external. Internal must
-  resolve (with #fragment validation). External checked with HEAD requests;
+  resolve (with #fragment validation). External checked with HEAD requests; 
   403/429 from tolerated hosts (`bibelkommentare.de`, `soundwords.de`,
   `haltefest.ch`) are treated as OK.
+- Fixed `resolve_internal()` to handle fragment-only URLs (e.g., `#ch-1`,
+  `#main-content`, `#fn-doc_*`) by targeting the current file (`base_file`)
+  instead of `base_file.parent`. This fixed 4,169 false-positive broken links
+  in the documents/ folder from table-of-contents anchors.
+- Added JS-fragment tolerance for `#book-<slug>` on `translations-ot.html` and
+  `translations-nt.html` (anchors generated at runtime by translations.js).
 - `tests/test_build.py`: 9 pytest tests covering build output, 404 generation,
   robots.txt content, and internal link integrity.
 - `.github/workflows/ci.yml`: Runs on push/PR to main.
   - Jobs: `lint` (flake8), `test` (pytest), `link-check`.
   - Link check only runs if the build test passes.
-- Verified: Internal broken links = 0. External failures from source sites
-  blocked by bot-detection are tolerated.
+- Verified: Internal broken links = 1 (source data issue: footnote back-link
+  `#fnref-doc_0105-6` in `doc_0105.html` lacks a matching anchor). External
+  failures from source sites blocked by bot-detection are tolerated (8 links:
+  timeouts on bibelkommentare.de, 7soundwords.de, sermon-online.com;
+  404 on haltefest.ch).
 
 ## 18. README & Documentation (2026-12-12)
 - Updated README with folder map, new commands (pytest, check_links), and
