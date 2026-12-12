@@ -1,5 +1,5 @@
 # PROJECT NOTES — Arabic Bible documentary
-Last verified: 2026-12-11, working tree (static pages: font-size controls + Luke 11 booklet)
+Last verified: 2026-12-12, working tree (static pages: Luke 11 refresh + Luke 12, one-command importer)
 
 ## 1. What this is
 Static site (docs/) of Arabic Christian translations + Bible indexes.
@@ -188,6 +188,27 @@ Next: /compact required before continuing stage 3.
   `luke11_fs` persist across reloads, no console errors, back-links resolve to
   `../authors/محرر-الموقع/index.html` and `../bible/luqa/#book-luqa-ch-11`;
   `docs/bible/luqa/` lists the booklet under الإصحاح 11.
+- Adding a study is now **one command** (2026-12-12):
+  `python scripts/import_study.py FILE --author "محرر الموقع" --book luqa
+  --chapter 12 --description "..."` externalizes the embedded fonts/media,
+  strips Cloudflare, adds viewport + favicon + article wrapper + chips, applies
+  the booklet mobile fixes, updates `static_pages.json` and runs the build.
+  `--slug` replaces an existing study; `--no-build` skips the build. Guide:
+  `static-pages/README.md`, pointers in `DEPLOY_COMMANDS.md`.
+- `scripts/watch.py` now also hashes `static-pages/` (`get_tree_hash`), so a
+  running `python scripts/watch.py --push` rebuilds + pushes + deploys as soon
+  as an import lands — same one-command flow as dropping a .docx.
+- Cloudflare stripping gotcha: in these exports the beacon/`__CF$cv$params`
+  `<script>` blocks share the **last line** with `</body></html>`, so removing
+  whole lines deletes the closing body tag (`import: no </body> found`). The
+  importer removes the `<script>…</script>` blocks only.
+- Luke 12 (2026-12-12): `luke-12-devotional.html`, title «لا تخف أيُّها القطيع
+  الصغير — كتيّب في لوقا ١٢», same author/category, 12 sections, chip
+  `لوقا 12` → `#book-luqa-ch-12` (listed next to Christian Briem's article).
+- Luke 11 was re-imported from the newer export on 2026-12-12 (content edits:
+  e.g. TOC «الإلحاح: أن تبقى على الباب», reworded cover lead, `.call .src`
+  styles); same slug and `static_pages.json` entry, so the URL is unchanged.
+
 
 
 ## 13. Per-book sticky header fix (2026-12-11)
