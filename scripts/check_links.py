@@ -179,6 +179,10 @@ def check_external(url: str, timeout: float = 5.0, retries: int = 1) -> tuple[bo
             detail = 'timeout'
         except requests.RequestException as e:
             detail = type(e).__name__
+        # Tolerate connection errors/timeouts for known problematic domains
+        host = urlparse(url).netloc.lower()
+        if any(h in host for h in EXTERNAL_TOLERANT):
+            return True, f'{detail} (tolerated: {host})'
         if attempt < retries:
             continue
     return False, detail
