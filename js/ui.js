@@ -350,7 +350,12 @@ document.addEventListener('DOMContentLoaded', function () {
         if (item) {
             setTimeout(function () {
                 item.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                if (typeof window.toggleBook === 'function') {
+                // translations.js owns the deep link (open + focus). Only
+                // toggle when that helper is absent, otherwise the book
+                // would be opened and immediately closed again.
+                if (typeof window.openBook === 'function') {
+                    window.openBook(slug);
+                } else if (typeof window.toggleBook === 'function') {
                     window.toggleBook(slug);
                 }
             }, 150);

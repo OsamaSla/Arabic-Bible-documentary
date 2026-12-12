@@ -9,24 +9,56 @@ document.addEventListener('DOMContentLoaded', function() {
     loadAllData();
 });
 
+function closeAllBooks() {
+    document.querySelectorAll('.book-docs').forEach(d => d.style.display = 'none');
+    document.querySelectorAll('.book-item').forEach(b => {
+        b.classList.remove('active');
+        if (b.hasAttribute('aria-expanded')) b.setAttribute('aria-expanded', 'false');
+    });
+}
+
+function openBook(bookSlug) {
+    var docsDiv = document.getElementById('docs-' + bookSlug);
+    var bookItem = document.getElementById('book-' + bookSlug);
+    if (!docsDiv || !bookItem) return false;
+    closeAllBooks();
+    docsDiv.style.display = 'block';
+    bookItem.classList.add('active');
+    if (bookItem.hasAttribute('aria-expanded')) {
+        bookItem.setAttribute('aria-expanded', 'true');
+    }
+    return true;
+}
+
 function toggleBook(bookSlug) {
     var docsDiv = document.getElementById('docs-' + bookSlug);
-    var bookItem = document.querySelector('[data-book="' + bookSlug + '"]');
-    if (docsDiv) {
-        var isOpen = docsDiv.style.display === 'block';
-        document.querySelectorAll('.book-docs').forEach(d => d.style.display = 'none');
-        document.querySelectorAll('.book-item').forEach(b => {
-            b.classList.remove('active');
-            if (b.hasAttribute('aria-expanded')) b.setAttribute('aria-expanded', 'false');
-        });
-        if (!isOpen) {
-            docsDiv.style.display = 'block';
-            if (bookItem) {
-                bookItem.classList.add('active');
-                bookItem.setAttribute('aria-expanded', 'true');
-            }
-        }
+    if (!docsDiv) return;
+    var isOpen = docsDiv.style.display === 'block';
+    closeAllBooks();
+    if (!isOpen) openBook(bookSlug);
+}
+
+/* Deep links from the mega nav: translations-*.html#book-<slug>.
+   Open the target book without collapsing it, then bring it into view. */
+function focusBookFromHash() {
+    var hash = (location.hash || '').replace(/^#/, '');
+    if (hash.indexOf('book-') !== 0) return false;
+    var slug = hash.slice('book-'.length);
+    try {
+        slug = decodeURIComponent(slug);
+    } catch (e) {}
+    var bookItem = document.getElementById('book-' + slug);
+    if (!bookItem) return false;
+    openBook(slug);
+    if (bookItem.scrollIntoView) {
+        bookItem.scrollIntoView({ block: 'center', behavior: 'smooth' });
     }
+    try {
+        bookItem.focus({ preventScroll: true });
+    } catch (e) {
+        bookItem.focus();
+    }
+    return true;
 }
 
 async function loadAllData() {
@@ -135,7 +167,7 @@ async function loadAllData() {
                 ? ' role="button" tabindex="0" aria-expanded="false" aria-controls="docs-' + escapeHtml(book.slug) + '"'
                 : '';
 
-            return '<div class="book-item" data-book="' + escapeHtml(book.slug) + '" style="--book-h:' + hue + '"' + rowAttrs + '>' +
+            return '<div class="book-item" id="book-' + escapeHtml(book.slug) + '" data-book="' + escapeHtml(book.slug) + '" style="--book-h:' + hue + '"' + rowAttrs + '>' +
                 '<span class="book-name">' + escapeHtml(book.name_ar) + '</span>' +
                 '<span class="book-badges">' +
                 '<span class="book-count">' + count + ' \u0645\u0633\u062a\u0646\u062f</span>' +
@@ -181,6 +213,11 @@ async function loadAllData() {
             topicsList.innerHTML = generateBookItems(cats.topics.books);
         }
     }
+
+    // Open a book addressed by a deep link, and follow later hash changes
+    // (the mega nav on these pages only changes the hash, no reload).
+    window.addEventListener('hashchange', focusBookFromHash);
+    setTimeout(focusBookFromHash, 0);
     
     // Add stats near title
     const titleEl = document.querySelector('.translations-page h1');
