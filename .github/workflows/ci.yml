@@ -1,0 +1,106 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  lint-and-test:
+    name: Lint & Test (Python 3.12)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -q requests pytest
+
+      - name: Syntax check (py_compile)
+        run: |
+          python -m py_compile scripts/*.py tests/*.py
+
+      - name: Run pytest
+        run: |
+          python -m pytest tests/ -v
+
+      - name: Build site (dry-run with test corpus)
+        env:
+          BIBLE_DOCS_INPUT: ${{ github.workspace }}/docs-input
+        run: |
+          python scripts/build.py --input "$BIBLE_DOCS_INPUT" --allow-empty --full
+        # Note: this uses the minimal docs-input/ sample. A real build
+        # requires the full corpus (not in CI).
+
+  link-check:
+    name: Link Check (built site)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    needs: lint-and-test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -q requests
+
+      # This job only runs on main push where the full corpus is available
+      # (e.g., self-hosted runner with MegaDrive mounted).
+      # On shared runners it will skip gracefully.
+      - name: Build full site (if corpus present)
+        id: build
+        run: |
+          if [ -d "/mnt/megadrive/ترجمات" ] || [ -d "D:/MegaDrive/ترجمات" ]; then
+            echo "CORPUS=1" >> $GITHUB_OUTPUT
+            python scripts/build.py --full
+          else
+            echo "CORPUS=0" >> $GITHUB_OUTPUT
+            echo "Corpus not available on this runner; skipping full build."
+          fi
+
+      - name: Check internal links
+        if: steps.build.outputs.CORPUS == '1'
+        run: |
+          python scripts/check_links.py --verbose
+
+      - name: Check external links (warn only)
+        if: steps.build.outputs.CORPUS == '1'
+        run: |
+          python scripts/check_links.py --fail-external || true
+
+  # Optional: deploy to Firebase on main push (manual approval recommended)
+  # deploy-firebase:
+  #   name: Deploy to Firebase
+  #   runs-on: ubuntu-latest
+  #   needs: link-check
+  #   if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+  #   environment: production
+  #   steps:
+  #     - uses: actions/checkout@v4
+  #     - uses: FirebaseExtended/action-hosting-deploy@v0
+  #       with:
+  #         repoToken: '${{ secrets.GITHUB_TOKEN }}'
+  #         firebaseServiceAccount: '${{ secrets.FIREBASE_SERVICE_ACCOUNT }}'
+  #         projectId: arabic-bible-documentary
