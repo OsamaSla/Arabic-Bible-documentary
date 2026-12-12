@@ -16,6 +16,9 @@ venv.bak/
 # Source documents (too large for git)
 docs-input/
 
+# Machine-local corpus path read by scripts/convert.py / build.py
+.build-input
+
 # Temp files
 _tmp_*.txt
 create_sample.py

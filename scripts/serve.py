@@ -49,7 +49,6 @@ sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding='utf-8', errors='repla
 BASE_DIR = Path(__file__).parent.parent
 DOCS_DIR = BASE_DIR / 'docs'
 SCRIPT_DIR = BASE_DIR / 'scripts'
-SOURCE_DIR = Path(r'D:\MegaDrive\ترجمات')
 LAST_BUILD_PATH = BASE_DIR / '.last_build'
 LOCAL_HIDDEN_DIR = BASE_DIR / 'local-hidden'
 ADMIN_PANEL_PATH = BASE_DIR / 'admin-panel.html'
@@ -66,7 +65,9 @@ if str(SCRIPT_DIR) not in sys.path:
 from git_ops import git_add_commit_push
 from weekly_deploy import get_weekly_status, register_weekly_schedule
 from weekly_deploy import log as weekly_log
-from convert import escape_html
+from convert import escape_html, resolve_input_dir
+
+SOURCE_DIR = resolve_input_dir(base_dir=BASE_DIR)
 
 _MIME = {
     '.html': 'text/html; charset=utf-8',

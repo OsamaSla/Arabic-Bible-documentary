@@ -13,7 +13,6 @@ from datetime import datetime
 from pathlib import Path
 
 BASE_DIR = Path(__file__).parent.parent
-SOURCE_DIR = Path(r'D:\MegaDrive\ترجمات')
 LAST_BUILD = BASE_DIR / '.last_build'
 LOG_DIR = BASE_DIR / 'logs'
 LOG_FILE = LOG_DIR / 'weekly-deploy.log'
@@ -21,6 +20,9 @@ RUN_LOCK = BASE_DIR / '.weekly_deploy.lock'
 
 sys.path.insert(0, str(BASE_DIR / 'scripts'))
 from git_ops import git_add_commit_push
+from convert import resolve_input_dir
+
+SOURCE_DIR = resolve_input_dir(base_dir=BASE_DIR)
 
 
 def log(msg):

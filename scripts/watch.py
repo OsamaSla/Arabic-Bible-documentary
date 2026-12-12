@@ -24,9 +24,10 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 from git_ops import git_add_commit_push
+from convert import resolve_input_dir
 
-SOURCE_DIR = Path(r'D:\MegaDrive\ترجمات')
 BASE_DIR = SCRIPT_DIR.parent
+SOURCE_DIR = resolve_input_dir(base_dir=BASE_DIR)
 CONFIG_FILES = [
     BASE_DIR / 'categories.json',
     BASE_DIR / 'doc_categories.json',

@@ -7,6 +7,7 @@ generates flat HTML pages and index.json.
 
 import os
 import sys
+import argparse
 import json
 import re
 import hashlib
@@ -1081,15 +1082,73 @@ def _outputs_present(base_dir, entry):
 # Filled by main() so build.py can target the steps that touch changed files.
 LAST_RUN = {}
 
+INPUT_ENV_VAR = 'BIBLE_DOCS_INPUT'
+INPUT_CONFIG_FILE = '.build-input'
 
-def main(force=False, input_dir=None):
+
+def resolve_input_dir(explicit=None, base_dir=None):
+    """Locate the .docx corpus.
+
+    Order: --input, BIBLE_DOCS_INPUT, `<repo>/.build-input` (machine-local,
+    gitignored), then `<repo>/docs-input`. There is deliberately no hardcoded
+    machine path: a missing corpus stops the build instead of silently
+    rebuilding from whatever index.json happens to be lying around.
+    """
+    base_dir = Path(base_dir) if base_dir else Path(__file__).parent.parent
+
+    def normalize(raw_path, relative_to):
+        path = Path(os.path.expanduser(os.path.expandvars(str(raw_path))))
+        return path if path.is_absolute() else relative_to / path
+
+    # An explicit flag or env var is authoritative: if it points nowhere,
+    # stop instead of silently falling back to another folder.
+    if explicit:
+        path = normalize(explicit, Path.cwd())
+        if path.is_dir():
+            return path
+        print(f'[ERROR] --input is not a directory: {path}')
+        sys.exit(2)
+    env_value = os.environ.get(INPUT_ENV_VAR)
+    if env_value:
+        path = normalize(env_value, base_dir)
+        if path.is_dir():
+            return path
+        print(f'[ERROR] {INPUT_ENV_VAR} is not a directory: {path}')
+        sys.exit(2)
+
+    tried = []
+    config_path = base_dir / INPUT_CONFIG_FILE
+    if config_path.is_file():
+        try:
+            lines = config_path.read_text(encoding='utf-8').splitlines()
+        except OSError:
+            lines = []
+        for line in lines:
+            value = line.strip()
+            if value and not value.startswith('#'):
+                path = normalize(value, base_dir)
+                if path.is_dir():
+                    return path
+                print(f'[ERROR] {INPUT_CONFIG_FILE} points to a missing '
+                      f'directory: {path}')
+                sys.exit(2)
+    default = base_dir / 'docs-input'
+    tried.append(f'  docs-input/: {default}')
+    if default.is_dir():
+        return default
+
+    print('[ERROR] Input directory not found. Tried:')
+    print('\n'.join(tried))
+    print(f'[ERROR] Pass --input <folder> or set {INPUT_ENV_VAR} '
+          f'(or put the path in {INPUT_CONFIG_FILE}).')
+    sys.exit(2)
+
+
+def main(force=False, input_dir=None, allow_empty=False, allow_prune=False):
     base_dir = Path(__file__).parent.parent
-    input_dir = Path(input_dir) if input_dir else Path('D:\\MegaDrive\\ترجمات')
+    input_dir = resolve_input_dir(input_dir, base_dir)
     output_dir = base_dir / 'docs'
     local_hidden_dir = base_dir / 'local-hidden'
-    if not input_dir.exists():
-        print(f'[ERROR] Input directory not found: {input_dir}')
-        sys.exit(1)
     docs_dir = output_dir / 'documents'
     downloads_dir = output_dir / 'downloads'
     hidden_docs_dir = local_hidden_dir / 'documents'
@@ -1101,7 +1160,26 @@ def main(force=False, input_dir=None):
     print('[SCAN] Scanning source directory...')
     source_docs = scan_source_directory(input_dir)
     print(f'[SCAN] Found {len(source_docs)} documents ({sum(1 for d in source_docs if d["completed"])} completed, {sum(1 for d in source_docs if d.get("hidden"))} hidden)')
-    previous = {} if force else load_previous_index(local_hidden_dir)
+
+    previous_index = load_previous_index(local_hidden_dir)
+    previous_count = len(previous_index)
+
+    # Refuse to run against the wrong folder: a stray --input (or a missing
+    # config) that points at a small sample would otherwise drop most of the
+    # published documents from index.json. Both guards run before any writes.
+    if not source_docs and not allow_empty:
+        print(f'[ERROR] No .docx files found under {input_dir}.')
+        print('[ERROR] Pass --allow-empty to build an empty site on purpose.')
+        sys.exit(2)
+    if (not (allow_prune or allow_empty) and previous_count >= 20
+            and len(source_docs) * 2 < previous_count):
+        print(f'[ERROR] Refusing to prune: input has {len(source_docs)} documents '
+              f'but the previous build had {previous_count}.')
+        print(f'[ERROR] Check --input / {INPUT_ENV_VAR} / {INPUT_CONFIG_FILE}. '
+              'Pass --allow-prune to accept a large drop.')
+        sys.exit(2)
+
+    previous = {} if force else previous_index
     if force:
         print('[CACHE] --full: ignoring the previous build')
     else:
@@ -1363,3 +1441,23 @@ def main(force=False, input_dir=None):
     print(f'[DONE] Files at: {output_dir}')
     print(f'[DONE] Hidden files at: {local_hidden_dir}')
     return documents
+
+
+def _parse_args(argv=None):
+    parser = argparse.ArgumentParser(
+        description='Convert .docx sources into docs/ (stage 1 of the build).')
+    parser.add_argument('--full', action='store_true',
+                        help='ignore the previous build cache')
+    parser.add_argument('--input', metavar='DIR',
+                        help='folder containing the .docx corpus')
+    parser.add_argument('--allow-empty', action='store_true',
+                        help='allow an input with no .docx files')
+    parser.add_argument('--allow-prune', action='store_true',
+                        help='allow a large drop in document count')
+    return parser.parse_args(argv)
+
+
+if __name__ == '__main__':
+    args = _parse_args()
+    main(force=args.full, input_dir=args.input,
+         allow_empty=args.allow_empty, allow_prune=args.allow_prune)

@@ -6,6 +6,7 @@ Runs the conversion and generates the complete site in docs/
 
 import os
 import sys
+import argparse
 import json
 import re
 import shutil
@@ -1463,7 +1464,7 @@ def _write_if_changed(path, text):
     """Write text to path, skipping identical files and retrying once.
 
     Bulk rewrites of 1000+ unchanged files churn cloud-sync clients
-    (MegaDrive) into locking the next file mid-build (Errno 22); skipping
+    into locking the next file mid-build (Errno 22); skipping
     identical content avoids both the churn and the crash.
     """
     try:
@@ -2402,7 +2403,7 @@ def bust_asset_cache(docs_dir, page_paths=None, previous_stamp=None):
     return stamp
 
 
-def main(force=False):
+def main(force=False, input_dir=None, allow_empty=False, allow_prune=False):
     base_dir = Path(__file__).parent.parent
     manifest = {} if force else _load_manifest(base_dir)
     since = manifest.get('finished_at')
@@ -2419,15 +2420,11 @@ def main(force=False):
     print('[BUILD] Creating directories...')
     docs_dir = setup_directories(base_dir)
     
-    # Run conversion
+    # Run conversion. Do not catch: continuing after a failure would rebuild
+    # the site from the previous index.json and report success on stale content.
     print('\n[BUILD] Converting Word documents...')
-    try:
-        documents = convert_documents(force=force)
-    except Exception as e:
-        # ASCII-safe: exception text may hold non-console-encodable paths
-        safe_err = str(e).encode('ascii', 'replace').decode()
-        print(f'  [WARNING] Conversion error: {safe_err}')
-        documents = []
+    convert_documents(force=force, input_dir=input_dir,
+                      allow_empty=allow_empty, allow_prune=allow_prune)
     
     # Load index data
     index_path = docs_dir / 'documents' / 'index.json'
@@ -2616,5 +2613,21 @@ def main(force=False):
     print('  Live:     https://arabic-bible-documentary.web.app')
 
 
+def _parse_args(argv=None):
+    parser = argparse.ArgumentParser(
+        description='Build the static site in docs/.')
+    parser.add_argument('--full', action='store_true',
+                        help='ignore caches and do a complete pass')
+    parser.add_argument('--input', metavar='DIR',
+                        help='folder containing the .docx corpus')
+    parser.add_argument('--allow-empty', action='store_true',
+                        help='allow an input with no .docx files')
+    parser.add_argument('--allow-prune', action='store_true',
+                        help='allow a large drop in document count')
+    return parser.parse_args(argv)
+
+
 if __name__ == '__main__':
-    main(force='--full' in sys.argv[1:])
+    args = _parse_args()
+    main(force=args.full, input_dir=args.input,
+         allow_empty=args.allow_empty, allow_prune=args.allow_prune)
