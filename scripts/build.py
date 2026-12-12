@@ -1989,7 +1989,7 @@ def generate_author_pages(docs_dir, index_data, catalog=None, categories=None):
         if child.is_dir() and child.name not in current_slugs:
             import shutil
             shutil.rmtree(child)
-            print(f'  [OK] removed stale author dir authors/{child.name}/')
+            print(f'  [OK] removed stale author dir authors/{child.name.encode("ascii", "replace").decode()}/')
 
     print(f'  [OK] Generated {len(authors)} author pages')
 
