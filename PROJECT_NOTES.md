@@ -280,3 +280,18 @@ Next: /compact required before continuing stage 3.
   `.build-input` exits 0. Note a routine rebuild still rewrites `mtime` for
   the 4 hand-authored static pages in `docs/documents/index.json` and
   `docs/js/data-visible.js`; revert those when they are the only diff.
+
+## 16. Hygiene: 404 / .nojekyll / robots.txt (2026-12-12)
+- `templates/404.html` ? full site chrome (rx-header, rx-nav, site-footer),
+  RTL Arabic, `noindex` meta, friendly 404 message with links to home,
+  Bibles, Authors, Translations, and search. Not a static-page: excluded
+  from index, nav, and search.
+- `robots.txt` ? allows all, disallows `/admin-panel.html`,
+  `/local-hidden/`, `/docs-input/`. Sitemap line commented until a
+  canonical host is chosen (GitHub Pages + Firebase both serve the same
+  content; pick one before generating).
+- `.nojekyll` ? empty file created in `docs/` so GitHub Pages does not
+  strip dotfiles (e.g., future `.well-known/`).
+- `copy_static_files()` in `build.py` copies all three; rebuild verified
+  at 390x844 and 1280x900: no horizontal overflow, header/footer present,
+  no console errors beyond pre-existing CSP font block.
