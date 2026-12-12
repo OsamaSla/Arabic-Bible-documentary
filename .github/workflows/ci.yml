@@ -27,7 +27,7 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -q requests pytest
+          pip install -q requests pytest python-docx
 
       - name: Syntax check (py_compile)
         run: |
