@@ -1,5 +1,5 @@
 # PROJECT NOTES — Arabic Bible documentary
-Last verified: 2026-12-13, commit (link checker fixes complete, CI ready)
+Last verified: 2026-12-13, commit 30cc12a0 (CI passes: python-docx installed, docs-input skip)
 
 ## 1. What this is
 Static site (docs/) of Arabic Christian translations + Bible indexes.
@@ -23,8 +23,12 @@ public site at docs/.
 - `tests/test_build.py`: 9 pytest tests covering build output, 404 generation,
   robots.txt content, and internal link integrity.
 - `.github/workflows/ci.yml`: Runs on push/PR to main.
-  - Jobs: `lint` (flake8), `test` (pytest), `link-check`.
-  - Link check only runs if the build test passes.
+  - Jobs: `lint-and-test` (py_compile, pytest 9/9, dry-run build), `link-check`.
+  - `python-docx` MUST be installed in CI (convert.py imports `docx` at module
+    level; commit 17575938 fixed a total collection failure). Build step skips
+    gracefully when the gitignored `docs-input/` corpus is absent (30cc12a0);
+    link-check always skips on shared runners (no corpus).
+  - Verified green 2026-12-13: run #8 (30cc12a0) — pytest 9/9 on Linux.
 - Verified: Internal broken links = 1 (source data issue: footnote back-link
   `#fnref-doc_0105-6` in `doc_0105.html` lacks a matching anchor). External
   failures from source sites blocked by bot-detection are tolerated (timeouts
