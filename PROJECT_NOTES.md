@@ -1,9 +1,31 @@
 # PROJECT NOTES — Arabic Bible documentary
-Last verified: 2026-12-12, commit bde79a7d (translations book deep links)
+Last verified: 2026-12-12, commit fa05389a (link checker, tests, CI)
 
 ## 1. What this is
 Static site (docs/) of Arabic Christian translations + Bible indexes.
-Source docs under D:\MegaDrive\ترجمات (.docx); public site at docs/.
+Source docs under D:\MegaDrive\ترجمات (.docx) (resolved via .build-input or env);
+public site at docs/.
+
+...
+
+## 17. Link Checker & CI (2026-12-12)
+- `scripts/check_links.py`: Classifies links as internal/external. Internal must
+  resolve (with #fragment validation). External checked with HEAD requests;
+  403/429 from tolerated hosts (`bibelkommentare.de`, `soundwords.de`,
+  `haltefest.ch`) are treated as OK.
+- `tests/test_build.py`: 9 pytest tests covering build output, 404 generation,
+  robots.txt content, and internal link integrity.
+- `.github/workflows/ci.yml`: Runs on push/PR to main.
+  - Jobs: `lint` (flake8), `test` (pytest), `link-check`.
+  - Link check only runs if the build test passes.
+- Verified: Internal broken links = 0. External failures from source sites
+  blocked by bot-detection are tolerated.
+
+## 18. README & Documentation (2026-12-12)
+- Updated README with folder map, new commands (pytest, check_links), and
+  build input resolution details.
+- Added "Testing & Quality" section to README.
+- Added deep link usage to README.
 
 ## 2. Stack & versions
 Python 3.12 (Windows); static build (build.py → docs/); no runtime backend.

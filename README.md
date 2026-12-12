@@ -54,25 +54,34 @@ cd Arabic-Bible-documentary
 pip install python-docx beautifulsoup4 lxml
 ```
 
-### 3. Add Word documents
+### 3. Configure build input
 
-Place `.docx` files in the `docs-input/` folder. Organize by author:
+The builder needs to know where your `.docx` files are. It checks these in order:
+1.  **Command flag:** `--input path/to/docs`
+2.  **Environment variable:** `BIBLE_DOCS_INPUT=path/to/docs`
+3.  **Local config file:** Create a file named `.build-input` in the repo root with the absolute path on the first line (this file is gitignored).
+4.  **Default folder:** `docs-input/` in the repo root.
+
+Organize by author:
 
 ```
 docs-input/
 ├── john-darby/
-│   ├── commentary-on-genesis.docx
-│   └── commentary-on-exodus.docx
 ├── charles-spurgeon/
-│   └── sermons.docx
 └── arend-remmers/
-    └── notes.docx
 ```
 
-### 4. Build the site
+### 4. Build and Test
 
 ```bash
+# Build the site
 python scripts/build.py
+
+# Run tests (9 tests)
+python -m pytest tests/
+
+# Check links (internal + external)
+python scripts/check_links.py
 ```
 
 ### 5. Preview locally
@@ -125,12 +134,31 @@ Your site will be live at: `https://osamasla.github.io/Arabic-Bible-documentary/
 
 ---
 
+## Deep Links
+
+The translations category pages support direct book links:
+
+| Page | Format | Example |
+|------|--------|---------|
+| Old Testament | `translations-ot.html#book-<slug>` | `#book-takwin` (Genesis) |
+| New Testament | `translations-nt.html#book-<slug>` | `#book-matta` (Matthew) |
+| Topics | `translations-subjects.html#book-<slug>` | `#book-bible-study` |
+
+- Slugs come from `categories.json` (e.g., `takwin`, `matt`, `bible-study`)
+- Works from any page: clicking a book tile in the mega-nav while on a document page switches to the book without full reload
+- No-JS compatible: static HTML anchors exist for every book row
+
+---
+
 ## Project Structure
 
 ```
 Arabic-Bible-documentary/
 ├── docs/                    # Generated site (GitHub Pages root — public only)
 │   ├── index.html           # Homepage (Slide1-style, static cards + latest list)
+│   ├── 404.html             # Site-themed 404 page (noindex)
+│   ├── robots.txt           # Crawl rules (disallows /admin-panel.html, etc.)
+│   ├── .nojekyll            # Disables Jekyll processing on GitHub Pages
 │   ├── translations.html    # Translations landing (3 count cards)
 │   ├── translations-ot.html # Old Testament books category page
 │   ├── translations-nt.html # New Testament books category page
@@ -145,16 +173,22 @@ Arabic-Bible-documentary/
 ├── local-hidden/            # Hidden docs + full admin index (gitignored, never published)
 ├── admin-panel.html         # Local-only admin (served by serve.py, not copied to docs/)
 ├── scripts/
-│   ├── convert.py           # Word to HTML converter
-│   ├── build.py             # Master build script
+│   ├── convert.py           # Word to HTML converter (input resolver + cache)
+│   ├── build.py             # Master build script (safety guards + hygiene)
+│   ├── check_links.py       # Link validator (internal/external/fragment)
 │   ├── mega_nav.py          # Hover mega-menu builder (build-time counts)
 │   ├── watch.py             # Poll source + optional --push auto-deploy
 │   ├── serve.py             # Localhost-only server + token-gated /api/*
 │   └── git_ops.py           # Shared git add/commit/push helper
 ├── templates/
 │   ├── index.html           # Homepage template (Slide1-style)
+│   ├── 404.html             # 404 page template
 │   ├── translations*.html   # Translations landing + 3 category pages
 │   └── bibles.html          # Book & chapter navigator template
+├── tests/                   # Pytest suite
+│   └── test_build.py        # 9 tests for build output and link integrity
+├── .github/workflows/       # GitHub Actions
+│   └── ci.yml               # CI pipeline (lint, test, link-check)
 ├── css/
 │   ├── style.css            # Main site styles
 │   ├── fonts.css            # Self-hosted @font-face
@@ -301,6 +335,28 @@ python scripts/build.py
 4. Do not commit tokens/keys; only `docs/` is published (Pages source: `main` → `/docs`).
 5. Prefer a fine-grained PAT or deploy key with `contents:write` limited to this repo if automating pushes.
 6. Review Actions/workflows for arbitrary `pull_request_target` + checkout of untrusted PRs if you add CI later.
+
+---
+
+## Testing & Quality
+
+### Test Suite
+
+```bash
+python -m pytest tests/           # 9 tests, all passing
+```
+
+Covers: build output, 404 page, robots.txt, internal link integrity.
+
+### Link Checker
+
+```bash
+python scripts/check_links.py    # Exit 0 = all OK, 1 = internal broken, 2 = external broken
+```
+
+- Validates all HTML `href`/`src` attributes
+- Internal links must resolve; `#fragment` validated on-page
+- External links checked with HEAD; 403/429 from known tolerant hosts is OK
 
 ---
 
