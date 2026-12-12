@@ -1,5 +1,5 @@
 # PROJECT NOTES — Arabic Bible documentary
-Last verified: 2026-12-12, working tree (static pages: Luke 11 refresh + Luke 12, one-command importer)
+Last verified: 2026-12-12, commit bde79a7d (translations book deep links)
 
 ## 1. What this is
 Static site (docs/) of Arabic Christian translations + Bible indexes.
@@ -241,3 +241,20 @@ Next: /compact required before continuing stage 3.
   `static`, scrolls away (headTop −1083 at scrollY 1200), the first chapter
   block is hit-testable; takwin/rauth/yuanna keep `sticky` on desktop with
   the hit test clear of the head.
+
+## 14. Translations book deep links (2026-12-12)
+- `js/translations.js` gives every rendered `.book-item` a real
+  `id="book-<slug>"` and `focusBookFromHash()` opens the book named by
+  `location.hash` on load and on `hashchange` (open-only, scroll + focus).
+- Correction to the earlier audit: these links were **not** dead before this.
+  `js/ui.js` already handled `translations-*.html#book-<slug>` on load with
+  `toggleBook` after the list rendered. Missing pieces were the real anchor
+  (no-JS / static link checks), focus, and in-page hash navigation (clicking
+  another book in the mega nav while already on the page did nothing).
+- `js/ui.js` now calls `window.openBook` when present (fallback: `toggleBook`).
+  Without that, both handlers ran and the second one closed the book the first
+  had just opened.
+- Verified with Playwright at 390x844 and 1280x900: direct deep link, manual
+  `hashchange`, in-page tile click and mega-nav click from a document page all
+  leave the row `.active`, `aria-expanded="true"`, `#docs-<slug>` display
+  `block`, focus on the row, no horizontal overflow.
