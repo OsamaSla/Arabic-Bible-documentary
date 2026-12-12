@@ -208,6 +208,14 @@ Next: /compact required before continuing stage 3.
 - Luke 11 was re-imported from the newer export on 2026-12-12 (content edits:
   e.g. TOC «الإلحاح: أن تبقى على الباب», reworded cover lead, `.call .src`
   styles); same slug and `static_pages.json` entry, so the URL is unchanged.
+- Updated exports landed again later on 2026-12-12: both booklets changed the
+  Arabic reference style to `١١: ١-٤` (space after the colon); Luke 11 also
+  reworded the lamp/eye and key-of-knowledge paragraphs and added a
+  `fitPage()` autoshrink (`applyFS`/`render`) that steps a page's `.inner`
+  font-size down 1.5 % (max 10 steps) while `scrollHeight > clientHeight + 4`,
+  so a zoomed page never overflows its frame. Re-import with
+  `scripts/import_study.py --slug <existing>`; the build only touches
+  `docs/studies/*` + `docs/js/data-visible.js`.
 
 
 
