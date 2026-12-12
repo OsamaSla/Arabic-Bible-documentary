@@ -24887,8 +24887,8 @@
       "download_path": "",
       "chapters": [],
       "page_count": null,
-      "mtime": 1796982389,
-      "mtime_ns": 1796982389000000000,
+      "mtime": 1797058951,
+      "mtime_ns": 1797058951000000000,
       "size": 37558,
       "file_hash": "",
       "static_page": true,
@@ -24917,8 +24917,8 @@
       "download_path": "",
       "chapters": [],
       "page_count": null,
-      "mtime": 1796982389,
-      "mtime_ns": 1796982389000000000,
+      "mtime": 1797058951,
+      "mtime_ns": 1797058951000000000,
       "size": 51800,
       "file_hash": "",
       "static_page": true,
@@ -24947,9 +24947,9 @@
       "download_path": "",
       "chapters": [],
       "page_count": null,
-      "mtime": 1796982389,
-      "mtime_ns": 1796982389000000000,
-      "size": 45032,
+      "mtime": 1797058951,
+      "mtime_ns": 1797058951000000000,
+      "size": 46980,
       "file_hash": "",
       "static_page": true,
       "refs": [
@@ -24958,10 +24958,40 @@
           "c": 11
         }
       ]
+    },
+    {
+      "id": "study_luke_12_devotional",
+      "title": "لا تخف أيها القطيع الصغير — كتيّب في لوقا ١٢",
+      "description": "كتيّب في ثمانية فصول يقرأ لوقا 12: خمير الفريسيين، ومَن تخاف، والاعتراف أمام الناس، والطمع والغني الغبيّ، والهمّ، والكنز والقلب، والسهر لرجوع الربّ؛ مع اثني عشر مثالًا كتابيًّا وسبع قواعد للسلوك اليوميّ.",
+      "author": "محرر الموقع",
+      "author_slug": "محرر-الموقع",
+      "completed": true,
+      "hidden": false,
+      "categories": [
+        "luqa"
+      ],
+      "category": "luqa",
+      "filename": "luke-12-devotional.html",
+      "rel_path": "",
+      "html_path": "studies/luke-12-devotional.html",
+      "download_path": "",
+      "chapters": [],
+      "page_count": null,
+      "mtime": 1797058951,
+      "mtime_ns": 1797058951000000000,
+      "size": 50437,
+      "file_hash": "",
+      "static_page": true,
+      "refs": [
+        {
+          "b": "luqa",
+          "c": 12
+        }
+      ]
     }
   ],
-  "total_count": 770,
-  "completed_count": 344,
+  "total_count": 771,
+  "completed_count": 345,
   "authors": {
     "Achim Zöfelt": {
       "slug": "achim-zöfelt",
@@ -25505,8 +25535,8 @@
     },
     "محرر الموقع": {
       "slug": "محرر-الموقع",
-      "total": 1,
-      "completed": 1
+      "total": 2,
+      "completed": 2
     }
   }
 }
