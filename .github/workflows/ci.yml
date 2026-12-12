@@ -41,9 +41,13 @@ jobs:
         env:
           BIBLE_DOCS_INPUT: ${{ github.workspace }}/docs-input
         run: |
-          python scripts/build.py --input "$BIBLE_DOCS_INPUT" --allow-empty --full
-        # Note: this uses the minimal docs-input/ sample. A real build
-        # requires the full corpus (not in CI).
+          if [ -d "$BIBLE_DOCS_INPUT" ]; then
+            python scripts/build.py --input "$BIBLE_DOCS_INPUT" --allow-empty --full
+          else
+            echo "docs-input not present on runner; skipping dry-run build."
+          fi
+        # Note: docs-input/ is gitignored (source docs are local-only).
+        # A real build needs the full corpus, which is not available on CI.
 
   link-check:
     name: Link Check (built site)
