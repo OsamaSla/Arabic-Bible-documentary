@@ -32,6 +32,7 @@ CONFIG_FILES = [
     BASE_DIR / 'doc_categories.json',
 ]
 TEMPLATE_DIR = BASE_DIR / 'templates'
+STATIC_DIR = BASE_DIR / 'static-pages'
 
 
 def get_dir_hash(directory):
@@ -49,6 +50,17 @@ def get_files_hash(files):
     parts = []
     for f in files:
         if f.exists():
+            parts.append(f'{f}:{f.stat().st_mtime_ns}')
+    return hashlib.md5('|'.join(parts).encode()).hexdigest()
+
+
+def get_tree_hash(directory):
+    """Hash paths + mtimes of every file under a directory (any extension)."""
+    if not directory.exists():
+        return ''
+    parts = []
+    for f in sorted(directory.rglob('*')):
+        if f.is_file():
             parts.append(f'{f}:{f.stat().st_mtime_ns}')
     return hashlib.md5('|'.join(parts).encode()).hexdigest()
 
@@ -91,6 +103,7 @@ def main():
     print(f'[WATCH] Source: {SOURCE_DIR}')
     print(f'[WATCH] Config: {[str(f.name) for f in CONFIG_FILES]}')
     print(f'[WATCH] Templates: {TEMPLATE_DIR}')
+    print(f'[WATCH] Static pages: {STATIC_DIR}')
     print(f'[WATCH] Auto-push: {"on" if do_push else "off"}')
     print('[WATCH] Press Ctrl+C to stop.\n')
 
@@ -98,6 +111,7 @@ def main():
     prev_source_hash = get_dir_hash(SOURCE_DIR)
     prev_config_hash = get_files_hash(CONFIG_FILES)
     prev_template_hash = get_dir_hash(TEMPLATE_DIR)
+    prev_static_hash = get_tree_hash(STATIC_DIR)
 
     # Run initial build
     if run_build() == 0:
@@ -110,6 +124,7 @@ def main():
             curr_source_hash = get_dir_hash(SOURCE_DIR)
             curr_config_hash = get_files_hash(CONFIG_FILES)
             curr_template_hash = get_dir_hash(TEMPLATE_DIR)
+            curr_static_hash = get_tree_hash(STATIC_DIR)
 
             changes = []
             if curr_source_hash != prev_source_hash:
@@ -123,6 +138,10 @@ def main():
             if curr_template_hash != prev_template_hash:
                 changes.append('templates')
                 prev_template_hash = curr_template_hash
+
+            if curr_static_hash != prev_static_hash:
+                changes.append('static pages')
+                prev_static_hash = curr_static_hash
 
             if changes:
                 label = ', '.join(changes)

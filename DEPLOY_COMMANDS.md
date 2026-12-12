@@ -36,6 +36,19 @@ python scripts/build.py --full     # full rebuild
 ```
 
 ## Add a hand-designed HTML study (keeps its own CSS/design)
+### One command
+```
+python scripts/import_study.py "C:\path\export.html" --author "محرر الموقع" ^
+    --book luqa --chapter 12 --description "..."
+python scripts/watch.py --push        REM build + commit + push + firebase deploy
+```
+The importer externalizes the embedded fonts/images/audio, strips the
+Cloudflare beacon, adds viewport + favicon + the search/article wrapper and the
+back-link chips, updates `static-pages/static_pages.json`, then builds.
+Use `--slug <name>` to replace an existing study. Details and gotchas:
+`static-pages/README.md`.
+
+### Manual route
 1. Put the file (and its assets) in `static-pages/`:
    `static-pages/my-study.html`, `static-pages/assets/{fonts,img,audio}/…`
    Use relative URLs like `assets/img/pic.jpg`.
@@ -57,7 +70,8 @@ python scripts/build.py --full     # full rebuild
 4. Deploy with the commands above.
 > The build skips `docs/studies/` when injecting the site ruler/nav, so the
 > page keeps its own design. Category slugs come from `categories.json`
-> (e.g. `mazamir` = المزامير).
+> (e.g. `mazamir` = المزامير). `watch.py --push` also watches
+> `static-pages/`, so a running watcher deploys an import on its own.
 
 ## Firebase (hosting)
 ```
