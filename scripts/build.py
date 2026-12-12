@@ -106,6 +106,24 @@ def copy_static_files(base_dir, docs_dir):
         shutil.copy2(cat_src, docs_dir / 'categories.json')
         print(f'  [OK] categories.json copied')
 
+    # Copy 404.html from templates (not a static-page: no index entry, no nav)
+    err_src = base_dir / 'templates' / '404.html'
+    if err_src.exists():
+        shutil.copy2(err_src, docs_dir / '404.html')
+        print(f'  [OK] 404.html copied')
+
+    # Create .nojekyll so GitHub Pages does not ignore dotfiles
+    nojekyll = docs_dir / '.nojekyll'
+    if not nojekyll.exists():
+        nojekyll.write_text('', encoding='utf-8')
+        print(f'  [OK] .nojekyll created')
+
+    # Copy robots.txt
+    robots_src = base_dir / 'robots.txt'
+    if robots_src.exists():
+        shutil.copy2(robots_src, docs_dir / 'robots.txt')
+        print(f'  [OK] robots.txt copied')
+
 
 def load_static_pages(base_dir, docs_dir):
     """Publish hand-authored HTML pages kept in static-pages/.
