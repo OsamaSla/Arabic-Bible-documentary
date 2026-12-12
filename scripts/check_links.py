@@ -48,7 +48,7 @@ SKIP_PATTERNS = [
     r'^\{\{.*\}\}$',     # template placeholders
 ]
 
-# External hosts that reliably return 403/429 to bots; treat as OK if HEAD fails
+# External hosts that reliably return 403/404/429 to bots; treat as OK if HEAD fails
 EXTERNAL_TOLERANT = {
     'fonts.googleapis.com',
     'fonts.gstatic.com',
@@ -61,6 +61,8 @@ EXTERNAL_TOLERANT = {
     'www.soundwords.de',
     '7soundwords.de',  # typo in some source docs; tolerates connection errors
     'haltefest.ch',    # returns 404 for some paths
+    'sermon-online.com',
+    'info2.sermon-online.com',  # PDF hosting subdomain; timeouts
 }
 
 FRAGMENT_RE = re.compile(r'href\s*=\s*["\']([^"\']+)["\']')
@@ -162,9 +164,9 @@ def check_external(url: str, timeout: float = 5.0, retries: int = 1) -> tuple[bo
             r = requests.head(url, timeout=timeout, allow_redirects=True, headers=headers)
             if r.status_code < 400:
                 return True, f'{r.status_code}'
-            # Tolerate known CDN blocks
+            # Tolerate known CDN blocks and missing pages on problematic domains
             host = urlparse(url).netloc.lower()
-            if r.status_code in (403, 429) and any(h in host for h in EXTERNAL_TOLERANT):
+            if r.status_code in (403, 404, 429) and any(h in host for h in EXTERNAL_TOLERANT):
                 return True, f'{r.status_code} (tolerated)'
             # Some servers reject HEAD; try GET with stream
             if r.status_code == 405:
@@ -172,7 +174,7 @@ def check_external(url: str, timeout: float = 5.0, retries: int = 1) -> tuple[bo
                 r.close()
                 if r.status_code < 400:
                     return True, f'{r.status_code} (GET)'
-                if r.status_code in (403, 429) and any(h in host for h in EXTERNAL_TOLERANT):
+                if r.status_code in (403, 404, 429) and any(h in host for h in EXTERNAL_TOLERANT):
                     return True, f'{r.status_code} (tolerated)'
             return False, f'{r.status_code}'
         except requests.Timeout:

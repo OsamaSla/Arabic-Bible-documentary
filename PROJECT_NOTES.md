@@ -11,8 +11,9 @@ public site at docs/.
 ## 17. Link Checker & CI (2026-12-12)
 - `scripts/check_links.py`: Classifies links as internal/external. Internal must
   resolve (with #fragment validation). External checked with HEAD requests; 
-  403/429 from tolerated hosts (`bibelkommentare.de`, `soundwords.de`,
-  `haltefest.ch`) are treated as OK.
+  403/429 and connection errors/timeouts from tolerated hosts
+  (`bibelkommentare.de`, `soundwords.de`, `7soundwords.de`, `haltefest.ch`,
+  `sermon-online.com`) are treated as OK.
 - Fixed `resolve_internal()` to handle fragment-only URLs (e.g., `#ch-1`,
   `#main-content`, `#fn-doc_*`) by targeting the current file (`base_file`)
   instead of `base_file.parent`. This fixed 4,169 false-positive broken links
@@ -26,9 +27,8 @@ public site at docs/.
   - Link check only runs if the build test passes.
 - Verified: Internal broken links = 1 (source data issue: footnote back-link
   `#fnref-doc_0105-6` in `doc_0105.html` lacks a matching anchor). External
-  failures from source sites blocked by bot-detection are tolerated (8 links:
-  timeouts on bibelkommentare.de, 7soundwords.de, sermon-online.com;
-  404 on haltefest.ch).
+  failures from source sites blocked by bot-detection are tolerated (timeouts
+  on bibelkommentare.de, 7soundwords.de, sermon-online.com; 404 on haltefest.ch).
 
 ## 18. README & Documentation (2026-12-12)
 - Updated README with folder map, new commands (pytest, check_links), and
