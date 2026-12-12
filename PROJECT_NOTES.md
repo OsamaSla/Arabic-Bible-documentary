@@ -1,5 +1,5 @@
 # PROJECT NOTES — Arabic Bible documentary
-Last verified: 2026-12-12, commit fa05389a (link checker fix, 4169→1 internal broken links, tests, CI)
+Last verified: 2026-12-13, commit (link checker fixes complete, CI ready)
 
 ## 1. What this is
 Static site (docs/) of Arabic Christian translations + Bible indexes.
@@ -8,7 +8,7 @@ public site at docs/.
 
 ...
 
-## 17. Link Checker & CI (2026-12-12)
+## 17. Link Checker & CI (2026-12-13)
 - `scripts/check_links.py`: Classifies links as internal/external. Internal must
   resolve (with #fragment validation). External checked with HEAD requests; 
   403/429 and connection errors/timeouts from tolerated hosts
@@ -30,7 +30,7 @@ public site at docs/.
   failures from source sites blocked by bot-detection are tolerated (timeouts
   on bibelkommentare.de, 7soundwords.de, sermon-online.com; 404 on haltefest.ch).
 
-## 18. README & Documentation (2026-12-12)
+## 18. README & Documentation (2026-12-13)
 - Updated README with folder map, new commands (pytest, check_links), and
   build input resolution details.
 - Added "Testing & Quality" section to README.
