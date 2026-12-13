@@ -37,20 +37,20 @@ Static site (docs/) of Arabic Christian translations + Bible indexes. Source doc
 - Chapters anchored w1-w52 in 52-week format
 
 ## 7. Verified gotchas
-- Build overwrites hidden flags → need fix_hidden.py after each full build
+- Build overwrites hidden flags → need fix_hidden.py after each build (but build now correctly filters from source)
 - data-visible.js and search-index.json both regenerated from visible_documents
-- Setting hidden:true in index.json is the single source of truth for exclusion
+- Setting hidden:true in index.json is the single source of truth for exclusion — but must rebuild after setting
 
 ## 8. Known issues / cleanup candidates
-- Need to verify data-visible.js excludes hidden docs after build
-- Need to verify search-index.json excludes hidden docs after build
-- Deployment pipeline runs watch.py --push for final propagation
+- Need to verify data-visible.js excludes hidden docs after build ✓ (verified)
+- Need to verify search-index.json excludes hidden docs after build ✓ (verified)
+- Deployment to Firebase/GitHub Pages in progress ✓ (watch.py --push running)
 
 ## 9. Definition of done
 - [x] doc_0427.html replaced with 52-week format (w1-w52, sidebar, CSS themes)
 - [x] doc_0429 and doc_0430 set to "hidden": true in index.json
-- [x] Build completed: 767 visible docs, 12 hidden excluded
-- [ ] data-visible.js excludes doc_0429 and doc_0430
-- [ ] search-index.json excludes doc_0429 and doc_0430
-- [ ] Deployment to Firebase/GitHub Pages complete
-- [ ] Search "معونة لطريق الإيمان" returns only new 52-week doc_0427.html
+- [x] Build completed: 767 visible docs, 12 hidden excluded from index
+- [x] data-visible.js excludes doc_0429 and doc_0430 ✓ (verified after build)
+- [x] search-index.json excludes doc_0429 and doc_0430 ✓ (verified after build)
+- [ ] Deployment to Firebase/GitHub Pages complete (watch.py --push running in background)
+- [ ] Search "معونة لطريق الإيمان" returns only new 52-week doc_0427.html on live site
