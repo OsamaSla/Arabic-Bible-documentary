@@ -1164,6 +1164,15 @@ def main(force=False, input_dir=None, allow_empty=False, allow_prune=False):
     previous_index = load_previous_index(local_hidden_dir)
     previous_count = len(previous_index)
 
+    # Load hidden flags from previous full index (local-hidden/documents-index.json)
+    # This preserves manually-set hidden flags even in --full mode
+    manual_hidden_flags = {}
+    for entry in previous_index.values():
+        if entry.get('hidden'):
+            manual_hidden_flags[entry['id']] = True
+    if manual_hidden_flags:
+        print(f'[CACHE] Preserving {len(manual_hidden_flags)} manual hidden flags from previous index')
+
     # Refuse to run against the wrong folder: a stray --input (or a missing
     # config) that points at a small sample would otherwise drop most of the
     # published documents from index.json. Both guards run before any writes.
@@ -1181,7 +1190,7 @@ def main(force=False, input_dir=None, allow_empty=False, allow_prune=False):
 
     previous = {} if force else previous_index
     if force:
-        print('[CACHE] --full: ignoring the previous build')
+        print('[CACHE] --full: ignoring the previous build (but preserving manual hidden flags)')
     else:
         print(f'[CACHE] {len(previous)} documents in the previous build')
 
@@ -1301,6 +1310,10 @@ def main(force=False, input_dir=None, allow_empty=False, allow_prune=False):
         if is_hidden:
             html_rel = 'local-hidden/' + html_rel
             dl_rel = 'local-hidden/' + dl_rel
+        # Preserve hidden flag from previous index if manually set (cap.hidden == True)
+        # Also check manual_hidden_flags loaded from public index.json (for --full mode)
+        # This allows hiding documents without moving them to hidden folders
+        preserved_hidden = bool(cap and cap.get('hidden')) or manual_hidden_flags.get(doc_id, False)
         doc = {
             'id': doc_id,
             'title': title,
@@ -1308,7 +1321,7 @@ def main(force=False, input_dir=None, allow_empty=False, allow_prune=False):
             'author': source_doc['author'],
             'author_slug': author_slug,
             'completed': source_doc['completed'],
-            'hidden': is_hidden,
+            'hidden': preserved_hidden or is_hidden,
             'categories': [],
             'category': 'uncategorized',
             'filename': source_doc['filename'],

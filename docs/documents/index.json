@@ -13498,248 +13498,6 @@
       "refs": []
     },
     {
-      "id": "doc_0429",
-      "title": "معونة لطريق الإيمان",
-      "description": "المختارات المكون منها هذا المجلد أُخذت من أندر الخدمات من ناحية نوعيتها.",
-      "author": "John Nelson Darby",
-      "author_slug": "john-nelson-darby",
-      "completed": false,
-      "hidden": false,
-      "categories": [],
-      "category": "uncategorized",
-      "filename": "معونة لطريق الإيمان.docx",
-      "rel_path": "معونة لطريق الإيمان",
-      "html_path": "documents/john-nelson-darby/معونة-لطريق-الإيمان/doc_0429.html",
-      "download_path": "downloads/john-nelson-darby/معونة-لطريق-الإيمان/doc_0429.docx",
-      "chapters": [
-        {
-          "n": 1,
-          "title": "معونة لطريق الإيمان",
-          "anchor": "ch-1"
-        },
-        {
-          "n": 2,
-          "title": "الخطية (الأسبوع .1)",
-          "anchor": "ch-2"
-        },
-        {
-          "n": 3,
-          "title": "نعمة (الأسبوع 2.)",
-          "anchor": "ch-3"
-        },
-        {
-          "n": 4,
-          "title": "كلمة الله (الأسبوع 3.)",
-          "anchor": "ch-4"
-        },
-        {
-          "n": 5,
-          "title": "الروح القدس (الأسبوع 4.)",
-          "anchor": "ch-5"
-        },
-        {
-          "n": 6,
-          "title": "كمالات المسيح ... (الأسبوع 5.)",
-          "anchor": "ch-6"
-        },
-        {
-          "n": 7,
-          "title": "إيمان (الأسبوع 6.)",
-          "anchor": "ch-7"
-        },
-        {
-          "n": 8,
-          "title": "سلام (الأسبوع 7.)",
-          "anchor": "ch-8"
-        },
-        {
-          "n": 9,
-          "title": "إرشاد (الأسبوع 8.)",
-          "anchor": "ch-9"
-        },
-        {
-          "n": 10,
-          "title": "تواضع (الأسبوع 9.)",
-          "anchor": "ch-10"
-        },
-        {
-          "n": 11,
-          "title": "امتحان (الأسبوع 10.)",
-          "anchor": "ch-11"
-        },
-        {
-          "n": 12,
-          "title": "شركة (الأسبوع 11.)",
-          "anchor": "ch-12"
-        },
-        {
-          "n": 13,
-          "title": "محاربة (الأسبوع 12.)",
-          "anchor": "ch-13"
-        },
-        {
-          "n": 14,
-          "title": "إخلاص (الأسبوع 13.)",
-          "anchor": "ch-14"
-        },
-        {
-          "n": 15,
-          "title": "مخاوف عديمة الإيمان (اٍلأسبوع 14.)",
-          "anchor": "ch-15"
-        },
-        {
-          "n": 16,
-          "title": "انفصال عن العالم (الأسبوع 15.)",
-          "anchor": "ch-16"
-        },
-        {
-          "n": 17,
-          "title": "فرح (أسبوع 16.)",
-          "anchor": "ch-17"
-        },
-        {
-          "n": 18,
-          "title": "اعتماد (الأسبوع 17.)",
-          "anchor": "ch-18"
-        },
-        {
-          "n": 19,
-          "title": "حَمْل الصليب (الأسبوع 18.)",
-          "anchor": "ch-19"
-        },
-        {
-          "n": 20,
-          "title": "ناظرين إلى يسوع (الأسبوع 19.)",
-          "anchor": "ch-20"
-        },
-        {
-          "n": 21,
-          "title": "نمو (أسبوع 20.)",
-          "anchor": "ch-21"
-        },
-        {
-          "n": 22,
-          "title": "حضور الله (الأسبوع 21.)",
-          "anchor": "ch-22"
-        },
-        {
-          "n": 23,
-          "title": "الخدمة (الأسبوع 22).",
-          "anchor": "ch-23"
-        },
-        {
-          "n": 24,
-          "title": "محبة إلهية (1) (الأسبوع 23)",
-          "anchor": "ch-24"
-        },
-        {
-          "n": 25,
-          "title": "محبة إلهية (2) (الأسبوع 24)",
-          "anchor": "ch-25"
-        },
-        {
-          "n": 26,
-          "title": "إنكار الذات (الأسبوع 25)",
-          "anchor": "ch-26"
-        },
-        {
-          "n": 27,
-          "title": "أغاني الليل (الأسبوع 26.)",
-          "anchor": "ch-27"
-        },
-        {
-          "n": 28,
-          "title": "رجل الأوجاع (الأسبوع 27.)",
-          "anchor": "ch-28"
-        },
-        {
-          "n": 29,
-          "title": "محبة (الأسبوع 28.)",
-          "anchor": "ch-29"
-        },
-        {
-          "n": 30,
-          "title": "كامل كفاية المسيح (الأسبوع 29.)",
-          "anchor": "ch-30"
-        },
-        {
-          "n": 31,
-          "title": "طاقة إلهية (الأسبوع 30.)",
-          "anchor": "ch-31"
-        },
-        {
-          "n": 32,
-          "title": "معونة من الأقداس (الأسبوع 31.)",
-          "anchor": "ch-32"
-        },
-        {
-          "n": 33,
-          "title": "راحة (الأسبوع 32.)",
-          "anchor": "ch-33"
-        },
-        {
-          "n": 34,
-          "title": "أمانة الله (الأسبوع 33.)",
-          "anchor": "ch-34"
-        },
-        {
-          "n": 35,
-          "title": "خضوع (الأسبوع 34)",
-          "anchor": "ch-35"
-        },
-        {
-          "n": 36,
-          "title": "إرضاء (الأسبوع 35.)",
-          "anchor": "ch-36"
-        },
-        {
-          "n": 37,
-          "title": "أن نكون قريبين من الله (الأسبوع 36.)",
-          "anchor": "ch-37"
-        },
-        {
-          "n": 38,
-          "title": "تراجع وإصلاح (الأسبوع 37.)",
-          "anchor": "ch-38"
-        },
-        {
-          "n": 39,
-          "title": "نور الأبدية (الأسبوع 38)",
-          "anchor": "ch-39"
-        }
-      ],
-      "page_count": null,
-      "mtime": 1650393436,
-      "mtime_ns": 1650393436000000000,
-      "size": 100560,
-      "file_hash": "23dc27f1",
-      "refs": []
-    },
-    {
-      "id": "doc_0430",
-      "title": "من كتاب معونة في درب الإيمان ليوحنا داربي",
-      "description": "\" مَمْلُوئِينَ مِنْ ثَمَرِ الْبِرِّ الَّذِي بِيَسُوعَ الْمَسِيحِ لِمَجْدِ اللهِ وَحَمْدِهِ.\"",
-      "author": "John Nelson Darby",
-      "author_slug": "john-nelson-darby",
-      "completed": false,
-      "hidden": false,
-      "categories": [
-        "church"
-      ],
-      "category": "church",
-      "filename": "من كتاب معونة في درب الإيمان ليوحنا داربي.docx",
-      "rel_path": "معونة لطريق الإيمان",
-      "html_path": "documents/john-nelson-darby/معونة-لطريق-الإيمان/doc_0430.html",
-      "download_path": "downloads/john-nelson-darby/معونة-لطريق-الإيمان/doc_0430.docx",
-      "chapters": [],
-      "page_count": null,
-      "mtime": 1751698662,
-      "mtime_ns": 1751698662000000000,
-      "size": 16726,
-      "file_hash": "68d235e4",
-      "refs": []
-    },
-    {
       "id": "doc_0431",
       "title": "ملاحظات حول أمثال الكنز والشبكة",
       "description": "هل تسمح لي بأن أسأل بعض الأمور حول تفسيرك للأمثال التي في متى 13؟",
@@ -24884,8 +24642,8 @@
       "download_path": "",
       "chapters": [],
       "page_count": null,
-      "mtime": 1797186218,
-      "mtime_ns": 1797186218000000000,
+      "mtime": 1797187721,
+      "mtime_ns": 1797187721000000000,
       "size": 37558,
       "file_hash": "",
       "static_page": true,
@@ -24914,8 +24672,8 @@
       "download_path": "",
       "chapters": [],
       "page_count": null,
-      "mtime": 1797186218,
-      "mtime_ns": 1797186218000000000,
+      "mtime": 1797187721,
+      "mtime_ns": 1797187721000000000,
       "size": 51800,
       "file_hash": "",
       "static_page": true,
@@ -24944,8 +24702,8 @@
       "download_path": "",
       "chapters": [],
       "page_count": null,
-      "mtime": 1797186218,
-      "mtime_ns": 1797186218000000000,
+      "mtime": 1797187721,
+      "mtime_ns": 1797187721000000000,
       "size": 46992,
       "file_hash": "",
       "static_page": true,
@@ -24974,8 +24732,8 @@
       "download_path": "",
       "chapters": [],
       "page_count": null,
-      "mtime": 1797186218,
-      "mtime_ns": 1797186218000000000,
+      "mtime": 1797187721,
+      "mtime_ns": 1797187721000000000,
       "size": 50452,
       "file_hash": "",
       "static_page": true,
@@ -24987,7 +24745,7 @@
       ]
     }
   ],
-  "total_count": 771,
+  "total_count": 769,
   "completed_count": 345,
   "authors": {
     "Achim Zöfelt": {
@@ -25232,7 +24990,7 @@
     },
     "John Nelson Darby": {
       "slug": "john-nelson-darby",
-      "total": 150,
+      "total": 148,
       "completed": 96
     },
     "John Thomas Mawson": {

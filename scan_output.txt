@@ -1,0 +1,97 @@
+954: def scan_source_directory(input_dir):
+955:     """Recursively scan source directory, preserving subfolder structure.
+956:     Tracks relative path from author root for each document.
+957:     Status folders: تم = completed, hidden/مخفي = hidden."""
+958:     documents = []
+959:     for author_name in sorted(os.listdir(input_dir)):
+960:         author_path = os.path.join(input_dir, author_name)
+961:         if not os.path.isdir(author_path):
+962:             continue
+963:         if author_name in ['Rubbish', 'Trados', 'كتب ترانيم']:
+964:             continue
+965:         _scan_recursive(author_path, author_path, author_name, documents, is_done=False, is_hidden=False)
+966:     return documents
+967: 
+968: 
+969: def _scan_recursive(current_path, author_root, author_name, documents, is_done, is_hidden):
+970:     """Recursively scan a directory for .docx files.
+971:     Exact folder 'تم' marks subtree completed; 'hidden'/'مخفي' marks subtree hidden."""
+972:     for item in sorted(os.listdir(current_path)):
+973:         item_path = os.path.join(current_path, item)
+974:         if os.path.isdir(item_path):
+975:             if item == 'تم':
+976:                 _scan_recursive(item_path, author_root, author_name, documents, True, is_hidden)
+977:             elif _is_hidden_folder(item):
+978:                 _scan_recursive(item_path, author_root, author_name, documents, is_done, True)
+979:             else:
+980:                 sub_is_done = is_done or ('تم' in item and item != 'تم')
+981:                 sub_is_hidden = is_hidden or _is_hidden_folder(item)
+982:                 _scan_recursive(item_path, author_root, author_name, documents, sub_is_done, sub_is_hidden)
+983:         elif item.lower().endswith('.docx') and not item.startswith('~'):
+984:             rel_path = os.path.relpath(current_path, author_root)
+985:             if rel_path == '.':
+986:                 rel_path = ''
+987:             documents.append({
+988:                 'author': author_name,
+989:                 'filename': item,
+990:                 'filepath': item_path,
+991:                 'rel_path': rel_path,
+992:                 'completed': is_done,
+993:                 'hidden': is_hidden
+994:             })
+995: 
+996: 
+997: def _norm_rel(rel):
+998:     """Normalize a relative path so keys compare across builds."""
+999:     rel = (rel or '').replace('/', os.sep).replace('\\', os.sep)
+1000:     return rel.strip(os.sep)
+1001: 
+1002: 
+1003: def _doc_key(entry):
+1004:     """Stable identity of one source file across builds."""
+1005:     return (
+1006:         entry.get('author') or '',
+1007:         _norm_rel(entry.get('rel_path')),
+1008:         entry.get('filename') or '',
+1009:     )
+1010: 
+1011: 
+1012: def load_previous_index(local_hidden_dir):
+1013:     """doc-key -> entry from the last build (full index, hidden included)."""
+1014:     path = Path(local_hidden_dir) / 'documents-index.json'
+1015:     if not path.exists():
+1016:         return {}
+1017:     try:
+1018:         with open(path, 'r', encoding='utf-8') as f:
+1019:             data = json.load(f)
+1020:     except (OSError, ValueError):
+1021:         return {}
+1022:     previous = {}
+1023:     for entry in data.get('documents', []):
+1024:         key = _doc_key(entry)
+1025:         if key[0] and key[2]:
+1026:             previous[key] = entry
+1027:     return previous
+1028: 
+1029: 
+1030: def _id_num(entry):
+1031:     m = re.fullmatch(r'doc_(\d+)', str(entry.get('id') or ''))
+1032:     return int(m.group(1)) if m else None
+1033: 
+1034: 
+1035: _OUTPUT_ROOTS = {}
+1036: 
+1037: 
+1038: def _output_roots(base_dir):
+1039:     """Absolute (docs/, local-hidden/) once per base_dir, for path checks."""
+1040:     key = str(base_dir)
+1041:     roots = _OUTPUT_ROOTS.get(key)
+1042:     if roots is None:
+1043:         base = Path(base_dir)
+1044:         roots = tuple(
+1045:             os.path.normcase(os.path.abspath(base / name))
+1046:             for name in ('docs', 'local-hidden')
+1047:         )
+1048:         _OUTPUT_ROOTS[key] = roots
+1049:     return roots
+1050: 
