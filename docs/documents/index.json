@@ -24642,8 +24642,8 @@
       "download_path": "",
       "chapters": [],
       "page_count": null,
-      "mtime": 1797187721,
-      "mtime_ns": 1797187721000000000,
+      "mtime": 1797191088,
+      "mtime_ns": 1797191088000000000,
       "size": 37558,
       "file_hash": "",
       "static_page": true,
@@ -24672,8 +24672,8 @@
       "download_path": "",
       "chapters": [],
       "page_count": null,
-      "mtime": 1797187721,
-      "mtime_ns": 1797187721000000000,
+      "mtime": 1797191088,
+      "mtime_ns": 1797191088000000000,
       "size": 51800,
       "file_hash": "",
       "static_page": true,
@@ -24702,8 +24702,8 @@
       "download_path": "",
       "chapters": [],
       "page_count": null,
-      "mtime": 1797187721,
-      "mtime_ns": 1797187721000000000,
+      "mtime": 1797191088,
+      "mtime_ns": 1797191088000000000,
       "size": 46992,
       "file_hash": "",
       "static_page": true,
@@ -24732,8 +24732,8 @@
       "download_path": "",
       "chapters": [],
       "page_count": null,
-      "mtime": 1797187721,
-      "mtime_ns": 1797187721000000000,
+      "mtime": 1797191088,
+      "mtime_ns": 1797191088000000000,
       "size": 50452,
       "file_hash": "",
       "static_page": true,
@@ -24743,10 +24743,35 @@
           "c": 12
         }
       ]
+    },
+    {
+      "id": "study_faith_help_52weeks",
+      "title": "معونة لطريق الإيمان — ٥٢ أسبوعًا",
+      "description": "معونة لطريق الإيمان — 52 أسبوعًا من دراسة الفصل الأول من رسالة يوحنا، مع 52 أسبوعًا من التفاسير، والشرح، والتمارين، والشرح اليومي.",
+      "author": "John Nelson Darby",
+      "author_slug": "john-nelson-darby",
+      "completed": true,
+      "hidden": false,
+      "categories": [
+        "faith-life"
+      ],
+      "category": "faith-life",
+      "filename": "doc_0427.html",
+      "rel_path": "",
+      "html_path": "studies/faith-help-52weeks.html",
+      "download_path": "",
+      "chapters": [],
+      "page_count": null,
+      "mtime": 1797191088,
+      "mtime_ns": 1797191088000000000,
+      "size": 282771,
+      "file_hash": "",
+      "static_page": true,
+      "refs": []
     }
   ],
-  "total_count": 769,
-  "completed_count": 345,
+  "total_count": 770,
+  "completed_count": 346,
   "authors": {
     "Achim Zöfelt": {
       "slug": "achim-zöfelt",
@@ -24990,8 +25015,8 @@
     },
     "John Nelson Darby": {
       "slug": "john-nelson-darby",
-      "total": 148,
-      "completed": 96
+      "total": 149,
+      "completed": 97
     },
     "John Thomas Mawson": {
       "slug": "john-thomas-mawson",

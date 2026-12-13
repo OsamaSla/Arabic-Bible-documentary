@@ -1,0 +1,3 @@
+BEFORE: title='مجيء الرب', html_path='documents/john-nelson-darby/doc_0427.html'
+AFTER:  title='معونة لطريق الإيمان — ٥٢ أسبوعًا', html_path='documents/john-nelson-darby/معونة-لطريق-الإيمان/doc_0427.html'
+index.json updated successfully

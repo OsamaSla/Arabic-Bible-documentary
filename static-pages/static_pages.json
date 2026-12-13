@@ -40,6 +40,16 @@
       "completed": true,
       "source": "luke-12-devotional.html",
       "html_path": "studies/luke-12-devotional.html"
+    },
+    {
+      "id": "study_faith_help_52weeks",
+      "title": "معونة لطريق الإيمان — ٥٢ أسبوعًا",
+      "description": "معونة لطريق الإيمان — 52 أسبوعًا من دراسة الفصل الأول من رسالة يوحنا، مع 52 أسبوعًا من التفاسير، والشرح، والتمارين، والشرح اليومي.",
+      "author": "John Nelson Darby",
+      "categories": ["faith-life"],
+      "completed": true,
+      "source": "doc_0427.html",
+      "html_path": "studies/faith-help-52weeks.html"
     }
   ]
 }
