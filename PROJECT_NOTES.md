@@ -22,6 +22,7 @@ Static site (docs/) of Arabic Christian translations + Bible indexes. Source doc
 ## 4. Commands that work here
 - `python scripts/build.py --full` — rebuild everything from scratch
 - `python scripts/watch.py --push` — build + git commit + push + Firebase deploy
+- `python scripts/import_study.py FILE.html --author "Name" [...]` — add a hand-authored HTML page (procedure: repo `AGENTS.md` + `static-pages/README.md`)
 - `python fix_hidden.py` — repair hidden:true flags in index.json (overwritten by build)
 
 ## 5. Data model, cloud resources, deploy pipeline
@@ -46,6 +47,7 @@ Static site (docs/) of Arabic Christian translations + Bible indexes. Source doc
 - JS sources live in `js/`; build copies them to `docs/js/`. Edit `js/*.js`, never `docs/js/*.js` (overwritten)
 - Root-absolute URLs (`/index.html`, `/css/…`) break GitHub Pages project subpath (`/Arabic-Bible-documentary/`); use `../` from `studies/` pages, or the base-injecting script in `templates/404.html`
 - Full-text index only reads `<article class="document-content">`; `_article_terms` now falls back to `<main>` (covers hand-authored static pages)
+- `watch.py --push` is a permanent watcher: five instances left running from earlier sessions produced interleaved builds on the same `docs/` tree (build logs showing 115 vs 1375 stamped pages), `json.decoder.JSONDecodeError` reading `docs/documents/index.json`, and `git` failures (`index.lock` exists, `short read while indexing docs/bible/...`). Evidence 2026-12-14: `Get-CimInstance Win32_Process -Filter "Name='python.exe'"` listed 5 `scripts/watch.py --push` PIDs; killing them and running one `build.py --full` restored a single stamp. Always check for running watchers before a manual build.
 
 ## 8. Known issues / cleanup candidates
 - None
