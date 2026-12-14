@@ -1,6 +1,6 @@
 # PROJECT NOTES — Arabic Bible documentary
 
-Last verified: 2026-12-13, commit c587af19
+Last verified: 2026-12-14, commit pending
 
 ## 1. What this is
 Static site (docs/) of Arabic Christian translations + Bible indexes. Source docs under D:\MegaDrive\ترجمات (.docx) (resolved via .build-input or env); public site at docs/.
@@ -43,15 +43,25 @@ Static site (docs/) of Arabic Christian translations + Bible indexes. Source doc
 - Modified convert.py to preserve manual hidden flags from local-hidden/documents-index.json even in --full builds
 - Hand-authored pages go in static-pages/ with static_pages.json manifest (build merges them into index)
 - Duplicate doc IDs between .docx pipeline and static-pages cause search conflicts — use unique IDs
+- JS sources live in `js/`; build copies them to `docs/js/`. Edit `js/*.js`, never `docs/js/*.js` (overwritten)
+- Root-absolute URLs (`/index.html`, `/css/…`) break GitHub Pages project subpath (`/Arabic-Bible-documentary/`); use `../` from `studies/` pages, or the base-injecting script in `templates/404.html`
+- Full-text index only reads `<article class="document-content">`; `_article_terms` now falls back to `<main>` (covers hand-authored static pages)
 
 ## 8. Known issues / cleanup candidates
 - None
 
 ## 9. Definition of done — 4 issues fixed (2026-12-13)
 - [x] doc_0427 (now study_faith_help_52weeks at /studies/faith-help-52weeks.html) searchable by title "معونة لطريق الإيمان" — registered in static-pages/static_pages.json with unique ID
-- [x] Phrase/quoted search ("..." or «...» or (...)) works — tokenizes quoted phrases as single units in docs/js/search.js and docs/js/search-page.js
+- [x] Phrase/quoted search ("..." or «...» or (...)) works — `parseQuery()` in `js/search.js` / `js/search-page.js` (source, then copied to docs/js by build)
 - [x] 404.html uses root-relative paths (/css/, /js/, /index.html, etc.) — works from any depth URL
 - [x] "الموقع" button in doc_0427.html links to /index.html (absolute) — fixed in source and copied static page
 - [x] Full build completed (python scripts/build.py --full)
 - [x] Deployed to Firebase Hosting (arabic-bible-documentary.web.app)
 - [x] Deployed to GitHub Pages (git push)
+
+## 10. Recheck round 2 (2026-12-14)
+- [x] "الموقع" 404: link was root-absolute `/index.html` → 404 on GitHub Pages subpath. Now `../index.html` in `static-pages/doc_0427.html` (verified in browser: lands on index.html).
+- [x] Phrase search now real: `parseQuery()` in `js/search.js` extracts `"…"`, `«…»`, `“…”`, `(…)`; instant + results page require the exact contiguous phrase; content-only phrases are verified by fetching the page text.
+  - Evidence: `(معونة لطريق الإيمان)` → 1 result; unquoted same words → 33 results; `(هذه الأقوال المنتقاة)` (body-only phrase of the article) → 1 result (local server + browser).
+- [x] 404 assets: `templates/404.html` injects `<base>` (site root, detects `*.github.io/<repo>/`) before CSS/JS; relative hrefs; deep paths now styled. Verified locally (3 stylesheets, theme applied).
+- [x] Orphan copies of the article (`docs/studies/doc_0427.html`, `docs/documents/john-nelson-darby/معونة-لطريق-الإيمان/doc_0427.html`) got matching relative links.
