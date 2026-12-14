@@ -13476,28 +13476,6 @@
       "refs": []
     },
     {
-      "id": "doc_0428",
-      "title": "الروح القدس",
-      "description": "كم من مرة تفكر في ذلك يوميًا، بأن جسدك هو هيكل للروح القدس؟",
-      "author": "John Nelson Darby",
-      "author_slug": "john-nelson-darby",
-      "completed": false,
-      "hidden": false,
-      "categories": [],
-      "category": "uncategorized",
-      "filename": "الروح القدس.docx",
-      "rel_path": "معونة لطريق الإيمان",
-      "html_path": "documents/john-nelson-darby/معونة-لطريق-الإيمان/doc_0428.html",
-      "download_path": "downloads/john-nelson-darby/معونة-لطريق-الإيمان/doc_0428.docx",
-      "chapters": [],
-      "page_count": null,
-      "mtime": 1600493824,
-      "mtime_ns": 1600493824000000000,
-      "size": 14686,
-      "file_hash": "5a23e751",
-      "refs": []
-    },
-    {
       "id": "doc_0431",
       "title": "ملاحظات حول أمثال الكنز والشبكة",
       "description": "هل تسمح لي بأن أسأل بعض الأمور حول تفسيرك للأمثال التي في متى 13؟",
@@ -18127,42 +18105,6 @@
       "mtime_ns": 1678275271000000000,
       "size": 69702,
       "file_hash": "5a7c62ea",
-      "refs": []
-    },
-    {
-      "id": "doc_0578",
-      "title": "عظات في نشيد الأنشاد",
-      "description": "إننا سوف نتأمل في أحد أسفار الكتاب المقدس أظن أن الكثير منا انشغلوا به.",
-      "author": "William Kelly",
-      "author_slug": "william-kelly",
-      "completed": false,
-      "hidden": false,
-      "categories": [
-        "luqa",
-        "gospel"
-      ],
-      "category": "luqa",
-      "filename": "عظات في نشيد الأنشاد.docx",
-      "rel_path": "",
-      "html_path": "documents/william-kelly/doc_0578.html",
-      "download_path": "downloads/william-kelly/doc_0578.docx",
-      "chapters": [
-        {
-          "n": 1,
-          "title": "عظات في نشيد الأنشاد",
-          "anchor": "ch-1"
-        },
-        {
-          "n": 2,
-          "title": "إصحاح 1 + 2",
-          "anchor": "ch-2"
-        }
-      ],
-      "page_count": null,
-      "mtime": 1693208325,
-      "mtime_ns": 1693208325000000000,
-      "size": 31189,
-      "file_hash": "196719fd",
       "refs": []
     },
     {
@@ -24625,6 +24567,59 @@
       "refs": []
     },
     {
+      "id": "doc_0784",
+      "title": "محاضرات في سفر نشيد الأنشاد",
+      "description": "لننظر في سفر من أسفار الكتاب المقدس شغل أذهان كثيرين منا بقوة على الأرجح.",
+      "author": "William Kelly",
+      "author_slug": "william-kelly",
+      "completed": true,
+      "hidden": false,
+      "categories": [],
+      "category": "uncategorized",
+      "filename": "محاضرات في سفر نشيد الأنشاد.docx",
+      "rel_path": "تم",
+      "html_path": "documents/william-kelly/تم/doc_0784.html",
+      "download_path": "downloads/william-kelly/تم/doc_0784.docx",
+      "chapters": [
+        {
+          "n": 1,
+          "title": "محاضرات في سفر نشيد الأنشاد",
+          "anchor": "ch-1"
+        },
+        {
+          "n": 2,
+          "title": "الأصحاحان 1 و2",
+          "anchor": "ch-2"
+        },
+        {
+          "n": 3,
+          "title": "الأصحاح 3، 1-7",
+          "anchor": "ch-3"
+        },
+        {
+          "n": 4,
+          "title": "الأصحاح 3، 7 - 5، 16",
+          "anchor": "ch-4"
+        },
+        {
+          "n": 5,
+          "title": "الأصحاحان 6 و7",
+          "anchor": "ch-5"
+        },
+        {
+          "n": 6,
+          "title": "الأصحاح 8",
+          "anchor": "ch-6"
+        }
+      ],
+      "page_count": null,
+      "mtime": 1797281398,
+      "mtime_ns": 1797281398999879700,
+      "size": 62917,
+      "file_hash": "f657d874",
+      "refs": []
+    },
+    {
       "id": "study_psalm23_article",
       "title": "الراعي الذي هو معك — سرّ مزمور 23",
       "description": "ترجمة عربية كاملة لتأمل في مزمور 23: كيف كان الرعاة يعملون قبل ثلاثة آلاف سنة، وما تعنيه رعاية الرب لشعبه، وملحق بالكلمات الخمس والخمسين.",
@@ -24642,8 +24637,8 @@
       "download_path": "",
       "chapters": [],
       "page_count": null,
-      "mtime": 1797230723,
-      "mtime_ns": 1797230723000000000,
+      "mtime": 1797283146,
+      "mtime_ns": 1797283146000000000,
       "size": 37558,
       "file_hash": "",
       "static_page": true,
@@ -24672,8 +24667,8 @@
       "download_path": "",
       "chapters": [],
       "page_count": null,
-      "mtime": 1797230723,
-      "mtime_ns": 1797230723000000000,
+      "mtime": 1797283146,
+      "mtime_ns": 1797283146000000000,
       "size": 51800,
       "file_hash": "",
       "static_page": true,
@@ -24702,8 +24697,8 @@
       "download_path": "",
       "chapters": [],
       "page_count": null,
-      "mtime": 1797230723,
-      "mtime_ns": 1797230723000000000,
+      "mtime": 1797283146,
+      "mtime_ns": 1797283146000000000,
       "size": 46992,
       "file_hash": "",
       "static_page": true,
@@ -24732,8 +24727,8 @@
       "download_path": "",
       "chapters": [],
       "page_count": null,
-      "mtime": 1797230723,
-      "mtime_ns": 1797230723000000000,
+      "mtime": 1797283146,
+      "mtime_ns": 1797283146000000000,
       "size": 50452,
       "file_hash": "",
       "static_page": true,
@@ -24762,16 +24757,16 @@
       "download_path": "",
       "chapters": [],
       "page_count": null,
-      "mtime": 1797230723,
-      "mtime_ns": 1797230723000000000,
+      "mtime": 1797283146,
+      "mtime_ns": 1797283146000000000,
       "size": 282648,
       "file_hash": "",
       "static_page": true,
       "refs": []
     }
   ],
-  "total_count": 770,
-  "completed_count": 346,
+  "total_count": 769,
+  "completed_count": 347,
   "authors": {
     "Achim Zöfelt": {
       "slug": "achim-zöfelt",
@@ -25015,7 +25010,7 @@
     },
     "John Nelson Darby": {
       "slug": "john-nelson-darby",
-      "total": 149,
+      "total": 148,
       "completed": 97
     },
     "John Thomas Mawson": {
@@ -25146,7 +25141,7 @@
     "William Kelly": {
       "slug": "william-kelly",
       "total": 45,
-      "completed": 17
+      "completed": 18
     },
     "William Trotter": {
       "slug": "william-trotter",
