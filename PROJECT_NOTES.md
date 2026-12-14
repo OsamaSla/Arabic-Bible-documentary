@@ -1,6 +1,6 @@
 # PROJECT NOTES — Arabic Bible documentary
 
-Last verified: 2026-12-14, commit 229dc4996
+Last verified: 2026-12-15, commit 5dbfd14
 
 ## 1. What this is
 Static site (docs/) of Arabic Christian translations + Bible indexes. Source docs under D:\MegaDrive\ترجمات (.docx) (resolved via .build-input or env); public site at docs/.
@@ -48,6 +48,12 @@ Static site (docs/) of Arabic Christian translations + Bible indexes. Source doc
 - Root-absolute URLs (`/index.html`, `/css/…`) break GitHub Pages project subpath (`/Arabic-Bible-documentary/`); use `../` from `studies/` pages, or the base-injecting script in `templates/404.html`
 - Full-text index only reads `<article class="document-content">`; `_article_terms` now falls back to `<main>` (covers hand-authored static pages)
 - `watch.py --push` is a permanent watcher: five instances left running from earlier sessions produced interleaved builds on the same `docs/` tree (build logs showing 115 vs 1375 stamped pages), `json.decoder.JSONDecodeError` reading `docs/documents/index.json`, and `git` failures (`index.lock` exists, `short read while indexing docs/bible/...`). Evidence 2026-12-14: `Get-CimInstance Win32_Process -Filter "Name='python.exe'"` listed 5 `scripts/watch.py --push` PIDs; killing them and running one `build.py --full` restored a single stamp. Always check for running watchers before a manual build.
+- **Cloudflare-export gotcha**: "Save As" from the live site (Cloudflare-proxied) injects two scripts that must be stripped before committing to `static-pages/`:
+  1. `<script src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="...">` (beacon/analytics)
+  2. Inline `<script>(function(){...challenge-platform...})();</script>` (bot challenge)
+  These violate CSP, break local preview, and must be removed. The export also drops the `site-foot` footer and top-bar «↩ الموقع» link — both must be restored manually. Always verify `grep -r cloudflare static-pages/` returns nothing after merge.
+- **cp862 mojibake (this machine)**: Python's default text encoding here is **cp862** (Windows Hebrew locale), not UTF-8. Any script that does `open(path)` / `print()` without `encoding='utf-8'` on a UTF-8 HTML file silently re-encodes Arabic into cp862 mojibake (`أ`→`╪ú`, `٪`→`┘¬`, `☀`→`Γרא`, `…`→`Γאª`, `—`→`Γאפ`, `«`→`┬½`). Evidence 2026-12-15: `static-pages/faith-help-52weeks.html` shipped with 15 corrupted lines in `<title>`, a CSS comment, the `toTop` button, and the whole `<script>` block (theme label, `norm()`/`looseRe()` Arabic regexes, search result strings) — visible on the live page as a garbled theme chip and `139┘¬` in the font-size pill. Recovery: `text.encode('cp862').decode('utf-8')` per affected line (cp437/cp850 fail — `╪` only exists in cp862/cp850's 0xD8). **Always pass `encoding='utf-8'` explicitly** in scripts that read/write site HTML.
+- **git show encoding**: `git show HEAD:static-pages/faith-help-52weeks.html` outputs UTF-16 (file was committed as UTF-16LE with BOM). Reading via `git show` in PowerShell or Python without explicit encoding corrupts Arabic (mojibake). Use `git show HEAD:... | iconv -f utf-16le -t utf-8` or Python `open(..., encoding='utf-16')` when extracting old versions for diff/merge.
 
 ## 8. Known issues / cleanup candidates
 - None
@@ -67,3 +73,14 @@ Static site (docs/) of Arabic Christian translations + Bible indexes. Source doc
   - Evidence: `(معونة لطريق الإيمان)` → 1 result; unquoted same words → 33 results; `(هذه الأقوال المنتقاة)` (body-only phrase of the article) → 1 result (local server + browser).
 - [x] 404 assets: `templates/404.html` injects `<base>` (site root, detects `*.github.io/<repo>/`) before CSS/JS; relative hrefs; deep paths now styled. Verified locally (3 stylesheets, theme applied).
 - [x] Orphan copies of the article (`docs/studies/doc_0427.html`, `docs/documents/john-nelson-darby/معونة-لطريق-الإيمان/doc_0427.html`) got matching relative links.
+
+## 11. Article replacement: faith-help-52weeks (2026-12-15)
+- Source: `C:\Users\osama\Desktop\عَوْنٌ لِطَرِيقِ الإِيمَانِ.htm` (278,600 bytes, "Save As" from live Cloudflare-proxied site)
+- Replaced `static-pages/faith-help-52weeks.html` (was UTF-16LE, 1027 lines) with merged UTF-8 version (1065 lines)
+- Changes: 53 sections, ~31% text revised, several chapter titles renamed (e.g., "الخطية"→"الخطيّة", "أغاني الليل"→"ترانيم في الليل", "الإرهاق"→"اليأس والإرهاق")
+- Stripped Cloudflare beacon + challenge-platform scripts (see gotcha #12)
+- Restored top-bar «↩ الموقع» link (`../index.html`) and `.site-foot` footer with site navigation
+- Added missing `<aside class="sidebar">` with TOC matching new chapter `data-title` values
+- Deleted orphan folder `docs/documents/john-nelson-darby/معونة-لطريق-الإيمان/` (contained previous version `doc_0427.html`, now unreachable; `doc_0427` in index.json now maps to «مجيء الرب»)
+- Build verified: no Cloudflare refs in `docs/`, back-links resolve, search-index.json updated, TOC/drawer/search work, 52 chapters present
+- Commits: (A) asset stamp rebuild 1,377 files (`?v=cf8f4ddc`), (B) article replacement + orphan deletion

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>معونة لطريق الإيمان Γאפ ٥٢ ╪ú╪│╪¿┘ט╪╣┘כ╪º</title>
+<title>معونة لطريق الإيمان — ٥٢ أسبوعًا</title>
 <style>
 :root{
   --bg:#f6f1e7; --bg2:#efe7d8; --card:#fffdf8; --ink:#2c2a26; --muted:#7b7263;
@@ -102,7 +102,7 @@ a{color:inherit}
   .toc a{font-size:1.05em}
   .btnToc{display:inline-block}
 }
-/* ╪▓╪▒ ┬½┘ו╪¡╪¬┘ט┘ך╪º╪¬┬╗ ┘ך╪╕┘ח╪▒ ┘ב┘ך ╪º┘ה┘ח╪º╪¬┘ב ┘ב┘ג╪╖╪ל ┘ט┘ך┘ן╪«┘ב┘י ╪╣┘ה┘י ╪º┘ה╪¡╪º╪│┘ט╪¿ */
+/* زر «محتويات» يظهر في الهاتف فقط، ويُخفى على الحاسوب */
 @media (min-width:921px){.btnToc{display:none}}
 mark{background:color-mix(in srgb,var(--accent2) 45%, transparent);color:inherit;border-radius:4px;padding:0 2px}
 
@@ -963,13 +963,13 @@ mark{background:color-mix(in srgb,var(--accent2) 45%, transparent);color:inherit
     </footer>
   </main>
 </div>
-<button id="toTop" title="╪Ñ┘ה┘י ╪º┘ה╪ú╪╣┘ה┘י">Γזס</button>
+<button id="toTop" title="إلى الأعلى">↑</button>
 <script>
 (function(){
   var root=document.documentElement;
   var saved={}; try{saved=JSON.parse(localStorage.getItem('hg-settings')||'{}')}catch(e){}
   var fs=saved.fs||19;
-  function applyFs(){root.style.setProperty('--fs',fs+'px');document.getElementById('fontVal').textContent=Math.round(fs/19*100)+'┘¬';}
+  function applyFs(){root.style.setProperty('--fs',fs+'px');document.getElementById('fontVal').textContent=Math.round(fs/19*100)+'٪';}
   applyFs();
   function save(){saved.fs=fs;try{localStorage.setItem('hg-settings',JSON.stringify(saved));}catch(e){}}
   document.getElementById('fontInc').onclick=function(){fs=Math.min(30,fs+1.5);applyFs();save();};
@@ -977,7 +977,7 @@ mark{background:color-mix(in srgb,var(--accent2) 45%, transparent);color:inherit
   document.getElementById('fontVal').onclick=function(){fs=19;applyFs();save();};
   // theme
   var theme=saved.theme||'light';
-  function applyTheme(){root.setAttribute('data-theme',theme);document.getElementById('themeBtn').textContent=theme==='dark'?'Γרא ┘ב╪º╪¬╪¡':'🌙 داكن';}
+  function applyTheme(){root.setAttribute('data-theme',theme);document.getElementById('themeBtn').textContent=theme==='dark'?'☀ فاتح':'🌙 داكن';}
   applyTheme();
   document.getElementById('themeBtn').onclick=function(){theme=theme==='dark'?'light':'dark';applyTheme();saved.theme=theme;try{localStorage.setItem('hg-settings',JSON.stringify(saved));}catch(e){}};
   // drawer
@@ -1029,19 +1029,19 @@ mark{background:color-mix(in srgb,var(--accent2) 45%, transparent);color:inherit
   var q=document.getElementById('searchbox');
   function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
   function norm(s){
-    return (s||'').replace(/[┘כ-┘ע┘░]/g,'').replace(/[╪ú╪Ñ╪ó]/g,'╪º').replace(/┘י/g,'┘ך').replace(/╪ñ/g,'┘ט').replace(/╪ª/g,'┘ך').replace(/╪⌐/g,'┘ח').toLowerCase();
+    return (s||'').replace(/[ً-ْٰ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ة/g,'ه').toLowerCase();
   }
   function escRe(s){var bs=String.fromCharCode(92);var special='.^$*+?()[]{}|'+bs;var out='';for(var i=0;i<s.length;i++){var c=s[i];if(special.indexOf(c)>=0)out+=bs;out+=c;}return out;}
   function clearMarks(){document.querySelectorAll('mark').forEach(function(m){var t=m.textContent;m.replaceWith(document.createTextNode(t));});}
   function looseRe(v){
-    var cls='[┘כ-┘ע┘░]*', out='';
+    var cls='[ً-ْٰ]*', out='';
     for(var i=0;i<v.length;i++){
       var c=v[i];
-      if(/[╪ú╪Ñ╪ó╪º]/.test(c)) out+='[╪ú╪Ñ╪ó╪º]';
-      else if(c==='┘י') out+='[┘י┘ך]';
-      else if(c==='╪⌐') out+='[╪⌐┘ח]';
-      else if(c==='╪ñ') out+='[╪ñ┘ט]';
-      else if(c==='╪ª') out+='[╪ª┘ך]';
+      if(/[أإآا]/.test(c)) out+='[أإآا]';
+      else if(c==='ى') out+='[ىي]';
+      else if(c==='ة') out+='[ةه]';
+      else if(c==='ؤ') out+='[ؤو]';
+      else if(c==='ئ') out+='[ئي]';
       else out+=escRe(c);
       if(i<v.length-1) out+=cls;
     }
@@ -1067,7 +1067,7 @@ mark{background:color-mix(in srgb,var(--accent2) 45%, transparent);color:inherit
         if(hits.length>=2) return;
         if(norm(el.textContent).indexOf(nv)>=0){
           var txt=el.textContent.trim();
-          if(txt.length>140) txt=txt.slice(0,140)+'Γאª';
+          if(txt.length>140) txt=txt.slice(0,140)+'…';
           hits.push('<span class="res-snip">'+esc(txt)+'</span>');
         }
       });
@@ -1076,8 +1076,8 @@ mark{background:color-mix(in srgb,var(--accent2) 45%, transparent);color:inherit
         html+='<a class="res-item" data-go="'+s.id+'"><span class="res-title">'+esc(title)+'</span>'+hits.join('')+'</a>';
       }
     });
-    if(!count){html='<p class="res-head">┘ה╪º ┘ז╪¬╪º╪ª╪¼ ┘ו╪╖╪º╪¿┘ג╪⌐.</p>';}
-    else{html='<p class="res-head">╪º┘ה┘ז╪¬╪º╪ª╪¼ ┘ב┘ך '+count+' ┘ב╪╡┘ה┘כ╪º Γאפ ╪º┘ז┘ג╪▒ ┘ה┘ה╪º┘ז╪¬┘ג╪º┘ה:</p>'+html;}
+    if(!count){html='<p class="res-head">لا نتائج مطابقة.</p>';}
+    else{html='<p class="res-head">النتائج في '+count+' فصلًا — انقر للانتقال:</p>'+html;}
     results.innerHTML=html;
     results.style.display='block';
     chapters.forEach(function(s){s.classList.remove('active');});
