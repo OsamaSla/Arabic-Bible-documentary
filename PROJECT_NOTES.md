@@ -1,6 +1,6 @@
 # PROJECT NOTES — Arabic Bible documentary
 
-Last verified: 2026-12-14, commit pending
+Last verified: 2026-12-14, commit 229dc4996
 
 ## 1. What this is
 Static site (docs/) of Arabic Christian translations + Bible indexes. Source docs under D:\MegaDrive\ترجمات (.docx) (resolved via .build-input or env); public site at docs/.
