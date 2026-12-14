@@ -10,6 +10,7 @@
     var SNIPPET_RADIUS = 70;
     var SNIPPET_FETCH_POOL = 6;
     var MAX_RESULTS_RENDER = 500;
+    var MAX_PHRASE_VERIFY = 250;
 
     function esc(s) {
         return window.escapeHtml ? window.escapeHtml(s) : String(s == null ? '' : s)
@@ -55,12 +56,24 @@
                 return r.text();
             }).then(function (html) {
                 var d = new DOMParser().parseFromString(html, 'text/html');
-                var a = d.querySelector('.document-content');
+                var a = d.querySelector('.document-content') || d.querySelector('main') ||
+                        d.querySelector('article') || d.body;
                 var t = a ? (a.textContent || '') : '';
                 return t.replace(/\s+/g, ' ').trim();
             }).catch(function () { return ''; });
         }
         return textCache[key];
+    }
+
+    /* Normalized, whitespace-collapsed text used for exact phrase checks. */
+    function phraseText(s) {
+        return window.ArSearch.normalize(String(s == null ? '' : s))
+            .toLowerCase().replace(/\s+/g, ' ').trim();
+    }
+
+    function metaHasPhrases(doc, phrases) {
+        var hay = phraseText([doc.title, doc.description, doc.author].join(' '));
+        return phrases.every(function (p) { return hay.indexOf(p) !== -1; });
     }
 
     function snippetHtml(text, words) {
@@ -100,11 +113,25 @@
             list.innerHTML = '';
             return;
         }
-        var words = window.ArSearch.tokenize(q);
-        if (!words.length) {
+        var parsed = window.ArSearch.parseQuery
+            ? window.ArSearch.parseQuery(q)
+            : { phrases: [], words: window.ArSearch.tokenize(q) };
+        var phrases = parsed.phrases;
+        var words = parsed.words;
+        var phraseTokens = [];
+        phrases.forEach(function (p) {
+            window.ArSearch.tokenize(p).forEach(function (t) {
+                if (phraseTokens.indexOf(t) === -1) phraseTokens.push(t);
+            });
+        });
+        if (!words.length && !phrases.length) {
             renderMeta(meta, 'تعذر فهم كلمات البحث.');
             return;
         }
+        var allTokens = words.slice();
+        phraseTokens.forEach(function (t) {
+            if (allTokens.indexOf(t) === -1) allTokens.push(t);
+        });
         renderMeta(meta, 'جاري البحث…');
         list.innerHTML = '';
 
@@ -112,53 +139,107 @@
             .then(function (pair) {
                 var docs = pair[0] || [];
                 var full = pair[1];
-                var contentIdx = new Set(full ? window.ArSearch.matchContent(q, full) : []);
+                var contentIdx = new Set(full ? window.ArSearch.matchContent(allTokens.join(' '), full) : []);
                 var scored = [];
                 docs.forEach(function (doc, i) {
-                    var s = scoreDoc(doc, words, contentIdx.has(i));
-                    if (s > 0) scored.push({ doc: doc, score: s, idx: i });
-                });
-                scored.sort(function (a, b) {
-                    return (b.score - a.score) || String(a.doc.title).localeCompare(String(b.doc.title));
-                });
-                var total = scored.length;
-                var shown = scored.slice(0, MAX_RESULTS_RENDER);
-                renderMeta(meta, total === 0 ? 'لا توجد نتائج عن: ' + q : total + ' نتيجة عن: ' + q +
-                    ' (العناوين والمؤلفون والنصوص الكاملة)');
-                if (!shown.length) return;
-                shown.forEach(function (entry, n) { entry.n = n; });
-                list.innerHTML = shown.map(function (entry) {
-                    var doc = entry.doc;
-                    var title = esc(doc.title || 'بدون عنوان');
-                    var author = esc(doc.author || '');
-                    return '<article class="result-item" data-n="' + entry.n + '">' +
-                        '<a class="result-title" href="' + esc(docUrl(doc, q)) + '">' + title + '</a>' +
-                        (author ? '<div class="result-meta">' + author + '</div>' : '') +
-                        '<p class="search-snippet" data-snippet>جاري استخراج المقتطف…</p>' +
-                        '</article>';
-                }).join('');
-                // Fill snippets with a small fetch pool, in rank order.
-                var queue = shown.slice();
-                var active = 0;
-                function pump() {
-                    while (active < SNIPPET_FETCH_POOL && queue.length) {
-                        (function (entry) {
-                            active++;
-                            docText(entry.doc).then(function (text) {
-                                active--;
-                                var html = snippetHtml(text, words);
-                                var sel = '.result-item[data-n="' + entry.n + '"] [data-snippet]';
-                                var p = list.querySelector(sel);
-                                if (p) {
-                                    if (html) p.innerHTML = html;
-                                    else p.remove();
-                                }
-                                pump();
-                            });
-                        })(queue.shift());
+                    var hit = contentIdx.has(i);
+                    var s = scoreDoc(doc, words, hit);
+                    if (phrases.length) {
+                        var hay = phraseText([doc.title, doc.description, doc.author].join(' '));
+                        var phraseOk = phrases.every(function (p) { return hay.indexOf(p) !== -1; });
+                        var wordsOk = words.every(function (w) { return hay.indexOf(w) !== -1; });
+                        if (phraseOk && wordsOk) {
+                            scored.push({ doc: doc, score: s + 200, idx: i, meta: true });
+                        } else if (hit) {
+                            // All phrase words appear in the content: verify
+                            // the exact phrase by fetching the page below.
+                            scored.push({ doc: doc, score: Math.max(s, 1), idx: i, meta: false });
+                        }
+                        return;
                     }
+                    if (s > 0) scored.push({ doc: doc, score: s, idx: i, meta: true });
+                });
+
+                // Prefer metadata hits; verify exact phrases in full text only
+                // for content candidates (bounded fetch pool).
+                var needsCheck = [], pre = [];
+                scored.forEach(function (e) { (e.meta ? pre : needsCheck).push(e); });
+                scored = pre;
+
+                function finish() {
+                    scored.sort(function (a, b) {
+                        return (b.score - a.score) || String(a.doc.title).localeCompare(String(b.doc.title));
+                    });
+                    var total = scored.length;
+                    var shown = scored.slice(0, MAX_RESULTS_RENDER);
+                    var label = total === 0 ? 'لا توجد نتائج عن: ' + q : total + ' نتيجة عن: ' + q +
+                        ' (العناوين والمؤلفون والنصوص الكاملة)';
+                    if (phrases.length) {
+                        label = total === 0 ? 'لا توجد نتائج عن العبارة: ' + q
+                            : total + ' نتيجة عن العبارة: ' + q;
+                    }
+                    renderMeta(meta, label);
+                    if (!shown.length) return;
+                    shown.forEach(function (entry, n) { entry.n = n; });
+                    list.innerHTML = shown.map(function (entry) {
+                        var doc = entry.doc;
+                        var title = esc(doc.title || 'بدون عنوان');
+                        var author = esc(doc.author || '');
+                        return '<article class="result-item" data-n="' + entry.n + '">' +
+                            '<a class="result-title" href="' + esc(docUrl(doc, q)) + '">' + title + '</a>' +
+                            (author ? '<div class="result-meta">' + author + '</div>' : '') +
+                            '<p class="search-snippet" data-snippet>جاري استخراج المقتطف…</p>' +
+                            '</article>';
+                    }).join('');
+                    // Fill snippets with a small fetch pool, in rank order.
+                    var snippetWords = words.concat(phrases);
+                    var queue = shown.slice();
+                    var active = 0;
+                    function pump() {
+                        while (active < SNIPPET_FETCH_POOL && queue.length) {
+                            (function (entry) {
+                                active++;
+                                docText(entry.doc).then(function (text) {
+                                    active--;
+                                    var html = snippetHtml(text, snippetWords);
+                                    var sel = '.result-item[data-n="' + entry.n + '"] [data-snippet]';
+                                    var p = list.querySelector(sel);
+                                    if (p) {
+                                        if (html) p.innerHTML = html;
+                                        else p.remove();
+                                    }
+                                    pump();
+                                });
+                            })(queue.shift());
+                        }
+                    }
+                    pump();
                 }
-                pump();
+
+                if (needsCheck.length) {
+                    var queue = needsCheck.slice(0, MAX_PHRASE_VERIFY);
+                    var active = 0;
+                    (function pumpCheck() {
+                        while (active < SNIPPET_FETCH_POOL && queue.length) {
+                            (function (entry) {
+                                active++;
+                                docText(entry.doc).then(function (text) {
+                                    active--;
+                                    var t = phraseText(text);
+                                    var ok = phrases.every(function (p) { return t.indexOf(p) !== -1; });
+                                    if (ok) {
+                                        entry.score += 150;
+                                        scored.push(entry);
+                                    }
+                                    pumpCheck();
+                                });
+                            })(queue.shift());
+                        }
+                        if (queue.length === 0 && active === 0) finish();
+                    })();
+                } else {
+                    finish();
+                }
             })
             .catch(function () {
                 renderMeta(meta, 'تعذر تحميل فهرس البحث. تحقق من الاتصال ثم أعد المحاولة.');

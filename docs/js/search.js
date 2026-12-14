@@ -37,6 +37,26 @@ window.ArSearch = (function () {
         return out;
     }
 
+    /* Quoted phrases ("…", «…», “…”, (…)) must match verbatim; the rest of
+       the query is matched as AND words. Returns normalized phrases + words. */
+    var PHRASE_RE = /"([^"]+)"|«([^»]+)»|“([^”]+)”|\(([^)]+)\)/g;
+    function parseQuery(str) {
+        var src = String(str == null ? '' : str);
+        var phrases = [], m;
+        PHRASE_RE.lastIndex = 0;
+        while ((m = PHRASE_RE.exec(src)) !== null) {
+            var raw = m[1] || m[2] || m[3] || m[4] || '';
+            var p = normalize(raw).toLowerCase().replace(/\s+/g, ' ').trim();
+            if (p) phrases.push(p);
+        }
+        var words = [], seen = {};
+        PHRASE_RE.lastIndex = 0;
+        tokenize(src.replace(PHRASE_RE, ' ')).forEach(function (w) {
+            if (!seen[w]) { seen[w] = 1; words.push(w); }
+        });
+        return { phrases: phrases, words: words };
+    }
+
     /* Normalized text + map[normIdx] = origIdx (diacritics dropped). */
     function normWithMap(str) {
         var orig = String(str == null ? '' : str);
@@ -132,7 +152,7 @@ window.ArSearch = (function () {
     }
 
     return {
-        normalize: normalize, tokenize: tokenize,
+        normalize: normalize, tokenize: tokenize, parseQuery: parseQuery,
         normWithMap: normWithMap, findRanges: findRanges,
         loadMeta: loadMeta, loadFullIndex: loadFullIndex,
         matchContent: matchContent
@@ -333,18 +353,25 @@ class Search {
     }
 
     searchDocuments(query) {
-        const words = window.ArSearch ? window.ArSearch.tokenize(query) : [query.toLowerCase()];
+        const parsed = window.ArSearch
+            ? window.ArSearch.parseQuery(query)
+            : { phrases: [], words: [String(query || '').toLowerCase()] };
+        const phrases = parsed.phrases;
+        const words = parsed.words;
         const norm = window.ArSearch
             ? (t) => window.ArSearch.normalize(t).toLowerCase()
             : (t) => String(t || '').toLowerCase();
         const matched = this.documents.filter(doc => {
-            const hay = norm(doc.title) + ' ' + norm(doc.description) + ' ' +
+            const hay = (norm(doc.title) + ' ' + norm(doc.description) + ' ' +
                         norm(doc.author) + ' ' +
                         (Array.isArray(doc.categories)
                             ? doc.categories.join(' ')
-                            : String(doc.category || ''));
-            const hayN = norm(hay);
-            return words.length > 0 && words.every(w => hayN.includes(w));
+                            : String(doc.category || ''))).replace(/\s+/g, ' ');
+            const wordsOk = words.length === 0 || words.every(w => hay.includes(w));
+            if (phrases.length) {
+                return wordsOk && phrases.every(p => hay.includes(p));
+            }
+            return words.length > 0 && wordsOk;
         });
         return { all: matched, shown: matched.slice(0, 20) };
     }
@@ -445,8 +472,11 @@ function highlightQueryInArticle() {
         raw = (new URLSearchParams(window.location.search).get('hl') || '').trim();
     } catch (e) { return; }
     if (raw.length < 2) return;
+    var parsed = window.ArSearch.parseQuery
+        ? window.ArSearch.parseQuery(raw)
+        : { phrases: [], words: window.ArSearch.tokenize(raw) };
     var words = [];
-    window.ArSearch.tokenize(raw).forEach(function (w) {
+    parsed.words.concat(parsed.phrases).forEach(function (w) {
         if (words.indexOf(w) === -1) words.push(w);
     });
     if (!words.length) return;

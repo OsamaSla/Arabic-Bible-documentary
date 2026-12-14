@@ -1291,26 +1291,36 @@ def _article_terms(page):
         def __init__(self):
             super().__init__()
             self.in_article = False
+            self.in_main = False
             self.skip_depth = 0
-            self.parts = []
+            self.article_parts = []
+            self.main_parts = []
 
         def handle_starttag(self, tag, attrs):
             if tag == 'article':
                 for k, v in attrs:
                     if k == 'class' and 'document-content' in v:
                         self.in_article = True
+            elif tag == 'main':
+                self.in_main = True
             elif tag in ('script', 'style', 'template'):
                 self.skip_depth += 1
 
         def handle_endtag(self, tag):
             if tag == 'article' and self.in_article:
                 self.in_article = False
+            elif tag == 'main' and self.in_main:
+                self.in_main = False
             elif tag in ('script', 'style', 'template') and self.skip_depth:
                 self.skip_depth -= 1
 
         def handle_data(self, data):
-            if self.in_article and not self.skip_depth:
-                self.parts.append(data)
+            if self.skip_depth:
+                return
+            if self.in_article:
+                self.article_parts.append(data)
+            elif self.in_main:
+                self.main_parts.append(data)
 
     try:
         html = page.read_text(encoding='utf-8')
@@ -1321,7 +1331,8 @@ def _article_terms(page):
         parser.feed(html)
     except Exception:
         return None
-    text = STRIP_RE.sub('', re.sub(r'\s+', ' ', ''.join(parser.parts)))
+    parts = parser.article_parts or parser.main_parts
+    text = STRIP_RE.sub('', re.sub(r'\s+', ' ', ''.join(parts)))
     text = text.translate(ALEF_MAP)
     seen = []
     known = set()

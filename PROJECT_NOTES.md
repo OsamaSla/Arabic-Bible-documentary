@@ -1,6 +1,6 @@
 # PROJECT NOTES — Arabic Bible documentary
 
-Last verified: 2026-12-13, commit 30cc12a0 (CI passes: python-docx installed, docs-input skip)
+Last verified: 2026-12-13, commit c587af19
 
 ## 1. What this is
 Static site (docs/) of Arabic Christian translations + Bible indexes. Source docs under D:\MegaDrive\ترجمات (.docx) (resolved via .build-input or env); public site at docs/.
@@ -39,18 +39,19 @@ Static site (docs/) of Arabic Christian translations + Bible indexes. Source doc
 ## 7. Verified gotchas
 - Build overwrites hidden flags → need fix_hidden.py after each build (but build now correctly filters from source)
 - data-visible.js and search-index.json both regenerated from visible_documents
-- Setting hidden:true in index.json is the single source of truth for exclusion — but must rebuild after setting
+- Setting hidden:true in index.json is the single source of truth for exclusion — must rebuild after setting
 - Modified convert.py to preserve manual hidden flags from local-hidden/documents-index.json even in --full builds
+- Hand-authored pages go in static-pages/ with static_pages.json manifest (build merges them into index)
+- Duplicate doc IDs between .docx pipeline and static-pages cause search conflicts — use unique IDs
 
 ## 8. Known issues / cleanup candidates
 - None
 
-## 9. Definition of done
-- [x] doc_0427.html replaced with 52-week format (w1-w52, sidebar, CSS themes)
-- [x] doc_0429 and doc_0430 set to "hidden": true in index.json
-- [x] Build completed: 767 visible docs, 12 hidden excluded from index
-- [x] data-visible.js excludes doc_0429 and doc_0430 ✓ (verified after build)
-- [x] search-index.json excludes doc_0429 and doc_0430 ✓ (verified after build)
-- [x] Deployment to Firebase Hosting complete ✓
-- [x] Deployment to GitHub Pages complete ✓
-- [x] Search "معونة لطريق الإيمان" returns only new 52-week doc_0427.html on live site ✓ (verified locally)
+## 9. Definition of done — 4 issues fixed (2026-12-13)
+- [x] doc_0427 (now study_faith_help_52weeks at /studies/faith-help-52weeks.html) searchable by title "معونة لطريق الإيمان" — registered in static-pages/static_pages.json with unique ID
+- [x] Phrase/quoted search ("..." or «...» or (...)) works — tokenizes quoted phrases as single units in docs/js/search.js and docs/js/search-page.js
+- [x] 404.html uses root-relative paths (/css/, /js/, /index.html, etc.) — works from any depth URL
+- [x] "الموقع" button in doc_0427.html links to /index.html (absolute) — fixed in source and copied static page
+- [x] Full build completed (python scripts/build.py --full)
+- [x] Deployed to Firebase Hosting (arabic-bible-documentary.web.app)
+- [x] Deployed to GitHub Pages (git push)
