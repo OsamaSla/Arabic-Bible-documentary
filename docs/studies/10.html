@@ -1488,6 +1488,12 @@ html[data-theme="light"] .range {
     max-width:100%;
   }
   .study-back a { min-height:44px; }
+  .slide-card {
+    min-height:0;
+    max-height:none;
+    overflow:visible;
+  }
+  .slide-card::after { border-radius:inherit; }
   .topbar {
     position:relative;
     flex-direction:column;
@@ -1557,6 +1563,14 @@ html[data-theme="light"] .range {
   .controls, .topbar-tools { gap:6px; }
   .control-group { gap:6px; }
   .controls input[type="range"] { max-width:min(84px, 26vw); }
+}
+@media (max-width:380px) {
+  .controls { gap:4px; }
+  .controls .control-group { gap:4px; }
+  .controls .volume-wrap { gap:6px; }
+  .controls .font-control .range { width:80px; }
+  .controls .range-volume { width:64px; }
+  .controls .range-value { min-width:38px; }
 }
 </style>
 </head>
