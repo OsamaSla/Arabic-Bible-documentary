@@ -10,7 +10,6 @@ import sys
 import argparse
 import json
 import re
-import html
 import hashlib
 import shutil
 import zipfile
@@ -845,12 +844,10 @@ def fonts_tag(prefix=''):
 def create_document_page(title, content, doc_id, author_name, completed, prefix="../", download_rel=None):
     """Create HTML page for a document"""
     author_slug = slugify(author_name)
-    # None keeps the historical default (.docx download); '' means the source
-    # has no downloadable twin (hand-written .html), so no chip is rendered.
-    if download_rel is None:
-        download_url = f'downloads/{author_slug}/{doc_id}.docx'
-    else:
+    if download_rel:
         download_url = download_rel
+    else:
+        download_url = f'downloads/{author_slug}/{doc_id}.docx'
     # Status chip lives inside the article window (top-left corner, floated)
     # instead of the page header — see .doc-status-chip in document.css.
     if completed:
@@ -866,9 +863,6 @@ def create_document_page(title, content, doc_id, author_name, completed, prefix=
     show_author = author_name and (author_name not in plain_body)
     author_line = f'\n                <p class="document-author">المؤلف: {safe_author}</p>' if show_author else ''
     article_body = status_chip + '\n' + (content or '')
-    # An empty download_rel means "no downloadable twin": keep the attribute
-    # empty so ruler.js renders no download chip at all.
-    download_attr = escape_html(prefix + download_url) if download_url else ''
     return f'''<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -921,7 +915,7 @@ def create_document_page(title, content, doc_id, author_name, completed, prefix=
             </div>
             <div class="document-layout">
                 <!-- CHAPTERS_NAV -->
-                <article class="document-content" data-download-url="{download_attr}">
+                <article class="document-content" data-download-url="{escape_html(prefix + download_url)}">
                     {article_body}
                 </article>
                 <!-- RELATED_SIDEBAR -->
@@ -953,125 +947,6 @@ def create_document_page(title, content, doc_id, author_name, completed, prefix=
 HIDDEN_FOLDER_NAMES = {'hidden', 'مخفي'}
 
 
-# ---------------------------------------------------------------------------
-# Hand-written HTML sources (dropped in an author folder, next to the .docx)
-# ---------------------------------------------------------------------------
-# A .html/.htm file found by the scanner is published like a .docx:
-#   * a body fragment is wrapped by create_document_page(), so it gets the
-#     document viewer, the author page entry and the full-text index;
-#   * a complete page (<html>/<head>/<body>) is kept as-is — its own CSS and
-#     scripts survive — and only the site chrome is injected: charset/viewport
-#     when missing, <article class="document-content"> for search, and the
-#     fixed back-link chips (site home + author page).
-
-HTML_EXTENSIONS = ('.html', '.htm')
-
-HTML_CHROME_CSS = """<style>
-.site-back{position:fixed;top:calc(14px + env(safe-area-inset-top));inset-inline-start:14px;z-index:9999;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;max-width:calc(100vw - 28px)}
-.site-back a{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 14px;border-radius:999px;background:rgba(8,21,28,.9);color:#f7efe0 !important;border:1px solid rgba(211,162,84,.55);font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;font-size:13px;line-height:1;text-decoration:none !important;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.28);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background .2s ease,border-color .2s ease,transform .2s ease}
-.site-back a:hover,.site-back a:focus-visible{background:#0f2a36;border-color:#d3a254;transform:translateY(-1px)}
-.site-back a:focus-visible{outline:2px solid #f2d69f;outline-offset:2px}
-@media print{.site-back{display:none}}
-</style>
-</head>"""
-
-
-def is_html_source(path):
-    """True when a corpus file is a hand-written page rather than a .docx."""
-    return str(path).lower().endswith(HTML_EXTENSIONS)
-
-
-def read_html_source(path):
-    """Read a hand-written source: UTF-8 first, then Arabic/Windows fallbacks."""
-    for enc in ('utf-8-sig', 'utf-8', 'cp1256', 'cp1252'):
-        try:
-            with open(path, encoding=enc) as f:
-                return f.read()
-        except UnicodeDecodeError:
-            continue
-    with open(path, encoding='utf-8', errors='replace') as f:
-        return f.read()
-
-
-def _plain_text(fragment):
-    """Tags out, entities in, whitespace collapsed."""
-    text = re.sub(r'<[^>]+>', ' ', fragment or '')
-    return re.sub(r'\s+', ' ', html.unescape(text)).strip()
-
-
-def html_is_standalone(text):
-    """A complete document (own <head>/CSS/JS) vs. a body fragment."""
-    return bool(re.search(r'<html[\s>]|<head[\s>]|<body[\s>]', text or '', re.I))
-
-
-def html_title(text, fallback=''):
-    for pattern in (r'<title[^>]*>(.*?)</title>', r'<h1[^>]*>(.*?)</h1>'):
-        m = re.search(pattern, text or '', re.S | re.I)
-        if m:
-            title = _plain_text(m.group(1))
-            if title:
-                return title
-    return fallback
-
-
-def html_description(text, limit=220):
-    m = re.search(
-        r'<meta[^>]+(?:name|property)=["\'](?:description|og:description)["\']'
-        r'[^>]+content=["\']([^"\']*)["\']', text or '', re.I)
-    if m:
-        return html.unescape(m.group(1)).strip()
-    m = re.search(r'<p[^>]*>(.*?)</p>', text or '', re.S | re.I)
-    if m:
-        return _plain_text(m.group(1))[:limit].strip()
-    return ''
-
-
-def html_chapters(text):
-    """Chapters from <h2> headings, for the document sidebar and the index."""
-    chapters = []
-    for i, m in enumerate(re.finditer(r'<h2[^>]*>(.*?)</h2>', text or '', re.S | re.I), 1):
-        title = _plain_text(m.group(1))
-        if title:
-            chapters.append({'n': i, 'title': title, 'anchor': f'ch-{i}'})
-    return chapters
-
-
-def inject_html_chrome(text, prefix, author_slug):
-    """Keep a complete page intact; add only what the site needs around it."""
-    page = text or ''
-    if not re.search(r'<meta[^>]+charset', page, re.I):
-        page = re.sub(r'(<head[^>]*>)', r'\1\n<meta charset="utf-8">',
-                      page, count=1, flags=re.I)
-    if not re.search(r'name=["\']viewport["\']', page, re.I):
-        m = re.search(r'<meta[^>]+charset[^>]*>', page, re.I)
-        anchor = m.group(0) if m else '<head>'
-        page = page.replace(
-            anchor,
-            anchor + '\n<meta name="viewport" content="width=device-width, initial-scale=1">',
-            1)
-    # Full-text search reads <article class="document-content"> (or <main>).
-    if ('class="document-content"' not in page
-            and not re.search(r'<main[\s>]', page, re.I)):
-        m = re.search(r'<body[^>]*>', page, re.I)
-        close = re.search(r'</body\s*>', page, re.I)
-        if m and close:
-            page = (page[:m.end()] + '\n<article class="document-content">'
-                    + page[m.end():close.start()] + '</article>\n'
-                    + page[close.start():])
-    if 'class="site-back"' not in page and '</head>' in page:
-        page = page.replace('</head>', HTML_CHROME_CSS, 1)
-        close = re.search(r'</body\s*>', page, re.I)
-        if close:
-            links = [f'<a href="{prefix}index.html">↩ الموقع</a>',
-                     f'<a href="{prefix}authors/{author_slug}/index.html">'
-                     '← العودة إلى المؤلف</a>']
-            nav = ('<nav class="site-back" aria-label="روابط الموقع">\n'
-                   + '\n'.join(links) + '\n</nav>\n')
-            page = page[:close.start()] + nav + page[close.start():]
-    return page
-
-
-
 def _is_hidden_folder(name: str) -> bool:
     return name.lower() in HIDDEN_FOLDER_NAMES or name in HIDDEN_FOLDER_NAMES
 
@@ -1092,7 +967,7 @@ def scan_source_directory(input_dir):
 
 
 def _scan_recursive(current_path, author_root, author_name, documents, is_done, is_hidden):
-    """Recursively scan a directory for .docx (Word) and .html/.htm (hand-written).
+    """Recursively scan a directory for .docx files.
     Exact folder 'تم' marks subtree completed; 'hidden'/'مخفي' marks subtree hidden."""
     for item in sorted(os.listdir(current_path)):
         item_path = os.path.join(current_path, item)
@@ -1105,7 +980,7 @@ def _scan_recursive(current_path, author_root, author_name, documents, is_done, 
                 sub_is_done = is_done or ('تم' in item and item != 'تم')
                 sub_is_hidden = is_hidden or _is_hidden_folder(item)
                 _scan_recursive(item_path, author_root, author_name, documents, sub_is_done, sub_is_hidden)
-        elif item.lower().endswith(('.docx',) + HTML_EXTENSIONS) and not item.startswith('~'):
+        elif item.lower().endswith('.docx') and not item.startswith('~'):
             rel_path = os.path.relpath(current_path, author_root)
             if rel_path == '.':
                 rel_path = ''
@@ -1199,15 +1074,9 @@ def _output_path(base_dir, rel):
 
 
 def _outputs_present(base_dir, entry):
-    """True when the generated files for a cached entry still exist.
-
-    Hand-written .html sources have no .docx twin (download_path == ''), so
-    only the page itself is required for them.
-    """
-    if not _output_path(base_dir, entry.get('html_path')):
-        return False
-    download = entry.get('download_path') or ''
-    return not download or bool(_output_path(base_dir, download))
+    """True when both generated files for a cached entry still exist."""
+    return all(_output_path(base_dir, entry.get(field)) for field in
+               ('html_path', 'download_path'))
 
 
 # Filled by main() so build.py can target the steps that touch changed files.
@@ -1379,35 +1248,22 @@ def main(force=False, input_dir=None, allow_empty=False, allow_prune=False):
         if not doc_id:
             doc_id = f'doc_{next_id:04d}'
             next_id += 1
-        html_source = is_html_source(source_doc['filepath'])
-        raw_html = ''
-        standalone = False
-        if html_source:
-            raw_html = read_html_source(source_doc['filepath'])
-            title = html_title(
-                raw_html, os.path.splitext(source_doc['filename'])[0])
-            description = html_description(raw_html)
-            standalone = html_is_standalone(raw_html)
-            chapters = html_chapters(raw_html)
-            # A complete page keeps its own body; a fragment becomes the body.
-            content = '' if standalone else raw_html
-        else:
-            title = get_title_from_docx(source_doc['filepath'])
-            footnotes = extract_footnotes(source_doc['filepath'])
-            _FN_CTX['doc'] = doc_id
-            _FN_CTX['nums'] = {str(fid): n for n, (fid, _html) in enumerate(footnotes, 1)}
-            content, chapters = extract_chapters_from_docx(source_doc['filepath'])
-            fn_html = render_footnotes_section(
-                [(n, html) for n, (_fid, html) in enumerate(footnotes, 1)])
-            if fn_html:
-                content = content + '\n' + fn_html
-            header_notes, footer_notes = extract_header_footer_notes(
-                source_doc['filepath'], title)
-            notes_html = render_notes_section(header_notes, footer_notes)
-            if notes_html:
-                content = content + '\n' + notes_html
-            description = get_description_from_docx(
-                source_doc['filepath'], author=source_doc['author'], title=title)
+        title = get_title_from_docx(source_doc['filepath'])
+        footnotes = extract_footnotes(source_doc['filepath'])
+        _FN_CTX['doc'] = doc_id
+        _FN_CTX['nums'] = {str(fid): n for n, (fid, _html) in enumerate(footnotes, 1)}
+        content, chapters = extract_chapters_from_docx(source_doc['filepath'])
+        fn_html = render_footnotes_section(
+            [(n, html) for n, (_fid, html) in enumerate(footnotes, 1)])
+        if fn_html:
+            content = content + '\n' + fn_html
+        header_notes, footer_notes = extract_header_footer_notes(
+            source_doc['filepath'], title)
+        notes_html = render_notes_section(header_notes, footer_notes)
+        if notes_html:
+            content = content + '\n' + notes_html
+        description = get_description_from_docx(
+            source_doc['filepath'], author=source_doc['author'], title=title)
         author_slug = slugify(source_doc['author'])
         rel_path = source_doc['rel_path']
         is_hidden = bool(source_doc.get('hidden', False))
@@ -1429,6 +1285,7 @@ def main(force=False, input_dir=None, allow_empty=False, allow_prune=False):
             doc_out_dir = docs_root / author_slug
             dl_out_dir = dls_root / author_slug
         doc_out_dir.mkdir(parents=True, exist_ok=True)
+        dl_out_dir.mkdir(parents=True, exist_ok=True)
         doc_filename = f"{doc_id}.html"
         doc_path = doc_out_dir / doc_filename
         rel_to_root = doc_path.relative_to(page_root)
@@ -1441,34 +1298,18 @@ def main(force=False, input_dir=None, allow_empty=False, allow_prune=False):
             prefix = '../' * (depth + 1)
         else:
             prefix = '../' * depth
-        if html_source:
-            # Hand-written page: nothing to copy, no .docx to download.
-            download_path = None
-            download_rel = ''
-            if standalone:
-                doc_html = inject_html_chrome(raw_html, prefix, author_slug)
-            else:
-                doc_html = create_document_page(
-                    title, content, doc_id, source_doc['author'],
-                    source_doc['completed'], prefix, '')
-        else:
-            dl_out_dir.mkdir(parents=True, exist_ok=True)
-            download_path = dl_out_dir / f"{doc_id}.docx"
-            download_rel = str(download_path.relative_to(page_root)).replace(os.sep, '/')
-            doc_html = create_document_page(title, content, doc_id, source_doc['author'], source_doc['completed'], prefix, download_rel)
+        download_path = dl_out_dir / f"{doc_id}.docx"
+        download_rel = str(download_path.relative_to(page_root)).replace(os.sep, '/')
+        doc_html = create_document_page(title, content, doc_id, source_doc['author'], source_doc['completed'], prefix, download_rel)
         with open(doc_path, 'w', encoding='utf-8') as f:
             f.write(doc_html)
-        if download_path is not None:
-            shutil.copy2(source_doc['filepath'], download_path)
+        shutil.copy2(source_doc['filepath'], download_path)
         # Public paths are relative to docs/; hidden paths are served under /local-hidden/
         html_rel = str(doc_path.relative_to(page_root)).replace(os.sep, '/')
-        dl_rel = ''
-        if download_path is not None:
-            dl_rel = str(download_path.relative_to(page_root)).replace(os.sep, '/')
+        dl_rel = str(download_path.relative_to(page_root)).replace(os.sep, '/')
         if is_hidden:
             html_rel = 'local-hidden/' + html_rel
-            if dl_rel:
-                dl_rel = 'local-hidden/' + dl_rel
+            dl_rel = 'local-hidden/' + dl_rel
         # Preserve hidden flag from previous index if manually set (cap.hidden == True)
         # Also check manual_hidden_flags loaded from public index.json (for --full mode)
         # This allows hiding documents without moving them to hidden folders
@@ -1498,8 +1339,7 @@ def main(force=False, input_dir=None, allow_empty=False, allow_prune=False):
             doc['ai_summary'] = cap['ai_summary']
         documents.append(doc)
         changed_paths.add(str(doc_path))
-        if download_path is not None:
-            changed_paths.add(str(download_path))
+        changed_paths.add(str(download_path))
         stats['converted'] += 1
         try:
             status = 'v' if source_doc['completed'] else 'o'
