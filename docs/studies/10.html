@@ -1455,11 +1455,109 @@ html[data-theme="light"] .range {
 </style>
 <style>
 .study-back{position:fixed;top:calc(14px + env(safe-area-inset-top));inset-inline-start:14px;z-index:9999;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;max-width:calc(100vw - 28px)}
-.study-back a{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 14px;border-radius:999px;background:rgba(8,21,28,.9);color:#f7efe0 !important;border:1px solid rgba(211,162,84,.55);font-family:'TajB','Tajawal',system-ui,sans-serif;font-size:13px;line-height:1;text-decoration:none !important;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.28);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background .2s ease,border-color .2s ease,transform .2s ease}
+.study-back a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;background:rgba(8,21,28,.9);color:#f7efe0 !important;border:1px solid rgba(211,162,84,.55);font-family:'TajB','Tajawal',system-ui,sans-serif;font-size:13px;line-height:1;text-decoration:none !important;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.28);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background .2s ease,border-color .2s ease,transform .2s ease}
 .study-back a:hover,.study-back a:focus-visible{background:#0f2a36;border-color:#d3a254;transform:translateY(-1px)}
 .study-back a:focus-visible{outline:2px solid #f2d69f;outline-offset:2px}
 @media print{.study-back{display:none}}
 @media (max-width:720px){.study-back{position:static;justify-content:flex-start;padding:10px 14px 0}}
+</style>
+<style id="published-mobile-toolbar-fix">
+.topbar-tools .topbar-site {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:44px;
+  padding-inline:10px;
+  border:1px solid var(--btn-border);
+  border-radius:12px;
+  background:var(--btn-bg);
+  color:var(--btn-text);
+  font-size:.76rem;
+  line-height:1;
+  text-decoration:none;
+  white-space:nowrap;
+  transition:background .2s ease,border-color .2s ease;
+}
+.topbar-tools .topbar-site:hover { background:var(--btn-bg-hover); border-color:var(--surface-border-strong); }
+.topbar-tools .topbar-site:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+@media (max-width:720px) {
+  .study-back {
+    position:static;
+    justify-content:flex-start;
+    padding:10px 14px 0;
+    max-width:100%;
+  }
+  .study-back a { min-height:44px; }
+  .topbar {
+    position:relative;
+    flex-direction:column;
+    align-items:stretch;
+    gap:12px;
+    min-width:0;
+  }
+  .brand { max-width:calc(100% - 184px); }
+  .topbar #themeToggleBtn, .topbar #autoPlayBtn {
+    position:absolute;
+    top:8px;
+    z-index:2;
+    margin:0;
+  }
+  .topbar #themeToggleBtn { left:8px; }
+  .topbar #autoPlayBtn { left:56px; }
+  .topbar > * { min-width:0; max-width:100%; }
+  .topbar-tools, .controls {
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:flex-start;
+    gap:8px;
+    width:100%;
+    min-width:0;
+    margin-inline-start:0;
+  }
+  .topbar-tools {
+    position:absolute;
+    top:8px;
+    left:104px;
+    z-index:2;
+    width:auto;
+  }
+  .topbar-tools > *, .controls > * { max-width:100%; }
+  .control-group { min-width:0; max-width:100%; }
+  .controls .icon-btn, .controls button, .topbar-tools a {
+    min-width:44px;
+    min-height:44px;
+    touch-action:manipulation;
+  }
+  .controls .icon-btn { width:44px; height:44px; }
+  .topbar-tools .topbar-site {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-height:44px;
+    padding-inline:10px;
+    border:1px solid var(--btn-border);
+    border-radius:12px;
+    background:var(--btn-bg);
+    color:var(--btn-text);
+    font-size:.76rem;
+    line-height:1;
+    text-decoration:none;
+    white-space:nowrap;
+  }
+  .topbar-tools .topbar-site:hover { background:var(--btn-bg-hover); border-color:var(--surface-border-strong); }
+  .topbar-tools .topbar-site:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  .controls input[type="range"] { max-width:min(96px, 28vw); }
+}
+@media (max-width:360px) {
+  .brand { max-width:calc(100% - 174px); }
+  .topbar-tools .topbar-site { padding-inline:8px; font-size:.66rem; }
+}
+@media (max-width:420px) {
+  .controls, .topbar-tools { gap:6px; }
+  .control-group { gap:6px; }
+  .controls input[type="range"] { max-width:min(84px, 26vw); }
+}
 </style>
 </head>
 <body>
