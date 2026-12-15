@@ -111,9 +111,13 @@ Every detected change rebuilds `docs/`, then commits and pushes. The push helper
 1. Open `http://localhost:8000/admin-panel.html` (no password; bound to `127.0.0.1` only)
 2. **Check changes** — source `.docx` + git changes since last build
 3. **Deploy to GitHub** — same as one watch cycle: scan source → rebuild → push → Firebase
+4. **نشر صفحة HTML من مجلد المؤلف** — a `.html` page dropped in
+   `<corpus>/<Author>/تم/` is published through `scripts/import_study.py` with
+   one click (author from the folder, slug from the file name; optional
+   title / description / categories). See `static-pages/README.md`.
 
 > Deploy only works on `http://localhost:8000/...`. Opening the file directly (`file://`) or GitHub Pages cannot run local scripts.
-> API routes (`/api/changes`, `/api/documents`, `/api/rebuild`, `/api/deploy`) require the per-run `X-Serve-Token` header injected into the local admin page.
+> API routes (`/api/changes`, `/api/documents`, `/api/rebuild`, `/api/deploy`, `/api/html-sources`, `/api/publish-html`) require the per-run `X-Serve-Token` header injected into the local admin page.
 
 **Option C — manual:**
 

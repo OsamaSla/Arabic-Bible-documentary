@@ -24,6 +24,8 @@ Features:
   - POST /api/categories     -> save one or more doc category assignments
   - POST /api/rebuild        -> triggers a full rebuild
   - POST /api/deploy         -> rebuild + git add/commit/push
+  - GET  /api/html-sources   -> .html/.htm pages found in the author folders
+  - POST /api/publish-html   -> publish one of them through import_study.py
 """
 
 import sys
@@ -66,6 +68,7 @@ from git_ops import git_add_commit_push
 from weekly_deploy import get_weekly_status, register_weekly_schedule
 from weekly_deploy import log as weekly_log
 from convert import escape_html, resolve_input_dir
+from publish_html import list_html_sources, publish_html as publish_html_page
 
 SOURCE_DIR = resolve_input_dir(base_dir=BASE_DIR)
 
@@ -227,8 +230,10 @@ def _load_assignments():
 
 _DOC_LOOKUP = {'by_html': None, 'by_id': None}
 _BUILD_LOCK = threading.Lock()
+_PUBLISH_LOCK = threading.Lock()
 _BUILD_STATUS = {
     'running': False,
+    'pending': False,
     'last_result': None,
     'last_message': None,
     'started_at': None,
@@ -243,6 +248,9 @@ def _clear_doc_lookup():
 
 def _run_build_async_start():
     if not _BUILD_LOCK.acquire(blocking=False):
+        # A build is in flight: remember that one more pass is wanted, so a
+        # publish/rebuild request is never silently dropped.
+        _BUILD_STATUS['pending'] = True
         return False  # already running
     def _work():
         global _BUILD_STATUS
@@ -280,6 +288,10 @@ def _run_build_async_start():
                 _BUILD_LOCK.release()
             except RuntimeError:
                 pass
+            if _BUILD_STATUS.get('pending'):
+                _BUILD_STATUS['pending'] = False
+                if _run_build_async_start():
+                    print('[SERVER] Queued rebuild started.')
     threading.Thread(target=_work, daemon=True).start()
     return True
 
@@ -544,6 +556,11 @@ class DevHandler(BaseHTTPRequestHandler):
                 self._deny(403, 'Forbidden: missing or invalid token/origin.')
                 return
             self._handle_build_status()
+        elif path == '/api/html-sources':
+            if not self._authorize_api():
+                self._deny(403, 'Forbidden: missing or invalid token/origin.')
+                return
+            self._handle_html_sources()
         elif path == '/admin-panel.html':
             if not self._origin_allowed():
                 self._deny(403, 'Forbidden origin.')
@@ -562,13 +579,15 @@ class DevHandler(BaseHTTPRequestHandler):
                 return
             self._handle_local_open()
             return
-        if path not in ('/api/rebuild', '/api/deploy', '/api/categories', '/api/weekly-schedule', '/api/summaries', '/api/ai-summarize', '/api/update-doc'):
+        if path not in ('/api/rebuild', '/api/deploy', '/api/categories', '/api/weekly-schedule', '/api/summaries', '/api/ai-summarize', '/api/update-doc', '/api/publish-html'):
             self.send_error(404, 'Not found')
             return
         if not self._authorize_api():
             self._deny(403, 'Forbidden: missing or invalid token/origin.')
             return
-        if path == '/api/rebuild':
+        if path == '/api/publish-html':
+            self._handle_publish_html()
+        elif path == '/api/rebuild':
             self._handle_rebuild()
         elif path == '/api/categories':
             self._handle_categories_post()
@@ -1078,10 +1097,61 @@ class DevHandler(BaseHTTPRequestHandler):
             else:
                 self._json_response(500, {'ok': False, 'message': 'Could not start build.'})
 
+    def _handle_html_sources(self):
+        """List .html/.htm files sitting in the corpus author folders."""
+        try:
+            items = list_html_sources(SOURCE_DIR)
+        except Exception as e:                                  # noqa: BLE001
+            self._json_response(500, {'ok': False, 'message': f'scan failed: {e}'})
+            return
+        self._json_response(200, {
+            'ok': True,
+            'sourceDir': str(SOURCE_DIR),
+            'items': items,
+        })
+
+    def _handle_publish_html(self):
+        """Publish one author-folder page through scripts/import_study.py."""
+        body = self._read_json_body()
+        if not isinstance(body, dict):
+            self._json_response(400, {'ok': False, 'message': 'Invalid JSON body.'})
+            return
+        rel = str(body.get('file') or '').strip()
+        if not rel:
+            self._json_response(400, {'ok': False, 'message': 'Missing file.'})
+            return
+        if not _PUBLISH_LOCK.acquire(blocking=False):
+            self._json_response(409, {
+                'ok': False,
+                'message': 'Another page is being published — try again in a moment.',
+            })
+            return
+        categories = body.get('categories')
+        try:
+            result = publish_html_page(
+                SOURCE_DIR, rel,
+                author=(body.get('author') or '').strip() or None,
+                title=(body.get('title') or '').strip() or None,
+                description=(body.get('description') or '').strip() or None,
+                slug=(body.get('slug') or '').strip() or None,
+                categories=categories if isinstance(categories, list) else None,
+                build=False,
+            )
+        finally:
+            _PUBLISH_LOCK.release()
+        if not result.get('ok'):
+            self._json_response(400, result)
+            return
+        result['url'] = '/' + result['html_path']
+        result['build_started'] = bool(_run_build_async_start())
+        weekly_log('publish html: ' + rel)
+        self._json_response(200, result)
+
     def _handle_build_status(self):
         payload = {
             'ok': True,
             'running': _BUILD_STATUS['running'],
+            'pending': _BUILD_STATUS.get('pending', False),
             'last_result': _BUILD_STATUS['last_result'],
             'last_message': _BUILD_STATUS['last_message'],
             'started_at': _BUILD_STATUS['started_at'],
@@ -1120,6 +1190,8 @@ def main():
     print('  POST /api/categories     - Save category assignment(s)')
     print('  POST /api/rebuild        - Trigger rebuild')
     print('  POST /api/deploy         - Rebuild + git push')
+    print('  GET  /api/html-sources   - HTML pages found in the author folders')
+    print('  POST /api/publish-html   - Publish one of them via import_study.py')
     print('[SERVER] Press Ctrl+C to stop.\n')
     sys.stdout.flush()
     sys.stderr.flush()

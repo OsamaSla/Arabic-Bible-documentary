@@ -21,6 +21,13 @@ unique `study_<slug>` entry. Then deploy once:
 python scripts/watch.py --push
 ```
 
+**Equivalent one-click route** (same importer, no command line): put the file in
+`<corpus>\<Author>\تم\page.html`, run `python scripts/serve.py`, open
+`http://localhost:8000/admin-panel.html`, and press **نشر** in the
+«نشر صفحة HTML من مجلد المؤلف» section (`--author` from the folder, `--slug`
+from the file name). This is the only allowed shortcut — it still calls
+`scripts/import_study.py`, never the `.docx` pipeline.
+
 Hard rules:
 
 - **Do not hand-edit `docs/`** (HTML, `docs/documents/index.json`,

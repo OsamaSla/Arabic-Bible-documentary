@@ -390,6 +390,59 @@ border-radius: var(--radius-lg);
         .dark .cat-opt.selected { background: #0b2a4a; border-color: #1a4a7a; color: #9ecbff; }
         .dark .cat-tray-footer, .dark .cat-tray-group-title { background: #161616; }
         .dark .cat-tray-footer { border-top-color: #333; }
+
+        /* Publish an HTML page kept in an author folder */
+        .publish-head { display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; }
+        .publish-hint { margin: 0.35rem 0 0; font-size: 0.88rem; color: var(--text-secondary); max-width: 60ch; }
+        .pub-path { margin: 0.4rem 0 0; font-size: 0.78rem; color: var(--text-muted); word-break: break-all; }
+        .publish-list { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.75rem; min-height: 4.5rem; }
+        .pub-empty { padding: 0.5rem 0; color: var(--text-secondary); font-size: 0.9rem; margin: 0; }
+        .pub-item {
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            background: var(--bg-white);
+            padding: 0.6rem 0.75rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .pub-item.is-published { border-style: dashed; }
+        .pub-main { flex: 1 1 20rem; min-width: 0; }
+        .pub-title { font-weight: 700; display: block; word-break: break-word; }
+        .pub-meta { font-size: 0.82rem; color: var(--text-secondary); word-break: break-all; }
+        .pub-badge {
+            display: inline-block; padding: 1px 7px; margin-inline-start: 0.35rem;
+            border-radius: 999px; font-size: 0.75rem; font-weight: 700;
+        }
+        .pub-badge.done { background: #d4edda; color: #155724; }
+        .pub-badge.draft { background: #fff3cd; color: #856404; }
+        .pub-badge.hidden { background: #e2e3e5; color: #383d41; }
+        .pub-badge.new { background: #cce5ff; color: #004085; }
+        .pub-actions { display: flex; gap: 0.4rem; align-items: center; flex-wrap: wrap; min-height: 36px; }
+        .pub-options { flex: 1 1 100%; }
+        .pub-options summary { cursor: pointer; font-size: 0.85rem; color: var(--text-secondary); }
+        .pub-options summary:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+        .pub-fields { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+        .pub-fields label {
+            display: flex; flex-direction: column; gap: 0.2rem;
+            font-size: 0.8rem; color: var(--text-secondary);
+            flex: 1 1 12rem; min-width: 0;
+        }
+        .pub-fields input {
+            min-height: 34px; padding: 4px 8px; border: 1px solid #ced4da; border-radius: 4px;
+            font-family: inherit; font-size: 0.9rem; color: #212529; background: #fff;
+        }
+        .pub-fields input:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+        .pub-field-wide { flex: 1 1 100%; }
+        .pub-status { margin: 0.5rem 0 0; font-size: 0.88rem; min-height: 1.4em; }
+        .pub-status.ok { color: #28a745; }
+        .pub-status.err { color: #dc3545; }
+        .pub-status.busy { color: #007bff; }
+        .pub-status a { color: inherit; font-weight: 700; }
+        .dark .pub-item { background: #1e1e1e; border-color: #444; }
+        .dark .pub-fields input { background: #161616; border-color: #444; color: #eee; }
     </style>
 </head>
 <body>
@@ -459,6 +512,23 @@ border-radius: var(--radius-lg);
                     </div>
                     <a class="admin-btn admin-btn-primary" href="https://cloud.umami.is/login" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-block;">فتح لوحة Umami</a>
                 </div>
+            </section>
+
+            <section id="htmlPublishPanel" class="publish-panel" aria-labelledby="publishHeading" style="min-height:0;margin:0 0 1rem;padding:0.75rem 1rem;border:1px solid var(--border-light);border-radius:var(--radius-md);background:var(--bg-light);">
+                <div class="publish-head">
+                    <div style="min-width:0;">
+                        <strong id="publishHeading">نشر صفحة HTML من مجلد المؤلف</strong>
+                        <p class="publish-hint">ضع ملف الصفحة في <code>&lt;المؤلف&gt;\تم\</code> ثم اضغط «نشر». تُنشَر عبر <code>import_study.py</code> وحده (تنظيف Cloudflare، إخراج الأصول، شريطا الرجوع) وتظهر في <code>/studies/</code>.</p>
+                        <p id="publishSourcePath" class="pub-path"></p>
+                    </div>
+                    <div class="pub-actions">
+                        <button type="button" class="admin-btn admin-btn-secondary" id="publishRefresh">تحديث القائمة</button>
+                    </div>
+                </div>
+                <div id="publishList" class="publish-list">
+                    <p class="pub-empty">جارٍ البحث عن ملفات HTML في مجلدات المؤلفين…</p>
+                </div>
+                <p id="publishStatus" class="pub-status" role="status" aria-live="polite"></p>
             </section>
 
             <section id="summariesPanel" class="summaries-panel" aria-labelledby="summariesHeading" style="min-height:0;margin:0 0 1rem;padding:0.75rem 1rem;border:1px solid var(--border-light);border-radius:var(--radius-md);background:var(--bg-light);">

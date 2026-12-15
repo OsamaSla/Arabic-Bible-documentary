@@ -232,7 +232,7 @@ def register(entry_id: str, fields: dict) -> str:
     data = load_manifest()
     pages = data['pages']
     order = ['id', 'title', 'description', 'author', 'categories', 'completed',
-             'source', 'html_path']
+             'source', 'origin', 'html_path']
     for page in pages:
         if page.get('id') == entry_id or page.get('source') == fields['source']:
             page.update(fields)
@@ -263,6 +263,9 @@ def main() -> int:
                                    '(default: luke-11-devotional style from --file)')
     ap.add_argument('--title', help='override <title>')
     ap.add_argument('--description', help='card / search description')
+    ap.add_argument('--origin', help='corpus-relative source path (set by the '
+                                     'admin panel so re-publishing updates the '
+                                     'same entry)')
     ap.add_argument('--no-build', action='store_true', help='skip scripts/build.py')
     args = ap.parse_args()
 
@@ -292,17 +295,22 @@ def main() -> int:
           f'{len(html.splitlines())} lines)')
 
     title = args.title or text_title(html)
-    categories = args.category or ([args.book] if args.book else [])
+    # Omitted --category/--book keeps the existing value on update (same rule as
+    # --description); a new page simply has no categories.
+    categories = args.category or ([args.book] if args.book else None)
     fields = {
         'title': title,
         'author': args.author,
-        'categories': categories,
         'completed': True,
         'source': out.name,
         'html_path': f'studies/{out.name}',
     }
+    if categories is not None:
+        fields['categories'] = categories
     if args.description:
         fields['description'] = args.description
+    if args.origin:
+        fields['origin'] = args.origin.replace('\\', '/')
     entry_id = 'study_' + re.sub(r'[^0-9A-Za-z]+', '_', slug).strip('_')
     print(f'[IMPORT] {register(entry_id, fields)} in static_pages.json')
 

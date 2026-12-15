@@ -1446,3 +1446,208 @@
         init();
     }
 })();
+
+// --- Publish HTML pages kept in author folders (author folder -> /studies/) ---
+(function () {
+    var listEl = document.getElementById('publishList');
+    if (!listEl) return;
+
+    var refreshBtn = document.getElementById('publishRefresh');
+    var statusEl = document.getElementById('publishStatus');
+    var sourcePathEl = document.getElementById('publishSourcePath');
+
+    var items = [];
+    var busy = false;
+
+    function escapeHtml(s) {
+        return String(s == null ? '' : s)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function setStatus(html, cls) {
+        if (!statusEl) return;
+        statusEl.innerHTML = html || '';
+        statusEl.className = 'pub-status' + (cls ? ' ' + cls : '');
+    }
+
+    function fmtSize(bytes) {
+        var n = Number(bytes) || 0;
+        if (n < 1024) return n + ' B';
+        if (n < 1024 * 1024) return (n / 1024).toFixed(0) + ' KB';
+        return (n / (1024 * 1024)).toFixed(1) + ' MB';
+    }
+
+    function fmtDate(ts) {
+        try {
+            return new Date(Number(ts) * 1000).toLocaleString('ar', {
+                year: 'numeric', month: 'short', day: 'numeric',
+                hour: '2-digit', minute: '2-digit'
+            });
+        } catch (e) {
+            return '';
+        }
+    }
+
+    function badges(item) {
+        var out = '';
+        if (item.hidden) {
+            out += '<span class="pub-badge hidden">مخفي — لن يُنشر</span>';
+        }
+        out += item.published
+            ? '<span class="pub-badge done">منشورة</span>'
+            : '<span class="pub-badge new">جديدة</span>';
+        out += item.completed
+            ? '<span class="pub-badge done">تم</span>'
+            : '<span class="pub-badge draft">غير مكتمل</span>';
+        return out;
+    }
+
+    function rowHtml(item) {
+        var meta = [item.author, item.folders, item.filename].filter(Boolean).join(' · ');
+        return '' +
+            '<div class="pub-item' + (item.published ? ' is-published' : '') +
+            '" data-rel="' + escapeHtml(item.rel) + '">' +
+                '<div class="pub-main">' +
+                    '<span class="pub-title">' + escapeHtml(item.title || item.filename) + badges(item) + '</span>' +
+                    '<span class="pub-meta">' + escapeHtml(meta) + ' — ' +
+                        escapeHtml(fmtSize(item.size)) + ' — ' + escapeHtml(fmtDate(item.mtime)) + '</span>' +
+                '</div>' +
+                '<div class="pub-actions">' +
+                    '<button type="button" class="admin-btn admin-btn-primary" data-pub-action="publish"' +
+                        (item.hidden ? ' disabled title="ملف داخل مجلد مخفي"' : '') + '>' +
+                        (item.published ? 'تحديث' : 'نشر') + '</button>' +
+                    (item.published && item.published_url
+                        ? '<a class="admin-btn admin-btn-secondary" style="text-decoration:none;display:inline-block;"' +
+                          ' target="_blank" rel="noopener noreferrer" href="/' + escapeHtml(item.published_url) + '">فتح</a>'
+                        : '') +
+                '</div>' +
+                '<details class="pub-options">' +
+                    '<summary>خيارات (العنوان، الوصف، الرابط، التصنيفات)</summary>' +
+                    '<div class="pub-fields">' +
+                        '<label>العنوان<input data-field="title" value="' + escapeHtml(item.title) + '"></label>' +
+                        '<label>الرابط (slug)<input data-field="slug" value="' + escapeHtml(item.slug) + '"></label>' +
+                        '<label>المؤلف<input data-field="author" value="' + escapeHtml(item.author) + '"></label>' +
+                        '<label class="pub-field-wide">التصنيفات (مفصولة بفاصلة)<input data-field="categories" value="' + escapeHtml((item.published_categories || []).join(', ')) + '" placeholder="mazamir, faith-life"></label>' +
+                        '<label class="pub-field-wide">الوصف (حتى ٢٠٠ حرف)<input data-field="description" maxlength="200" value="' + escapeHtml(item.description) + '"></label>' +
+                    '</div>' +
+                '</details>' +
+            '</div>';
+    }
+
+    function render() {
+        if (!items.length) {
+            listEl.innerHTML = '<p class="pub-empty">لا توجد ملفات <code>.html</code> في مجلدات المؤلفين. ' +
+                'ضع الصفحة في مجلد المؤلف (المفضّل داخل <code>تم</code>) ثم اضغط «تحديث القائمة».</p>';
+            return;
+        }
+        listEl.innerHTML = items.map(rowHtml).join('');
+    }
+
+    function visibleItems() {
+        return items.length;
+    }
+
+    function load() {
+        listEl.innerHTML = '<p class="pub-empty">جارٍ البحث عن ملفات HTML…</p>';
+        window.__adminApi.getApi('/api/html-sources').then(function (result) {
+            var data = result.data || {};
+            if (result.status !== 200 || !data.ok) {
+                listEl.innerHTML = '<p class="pub-empty" style="color:#dc3545;">' +
+                    escapeHtml(data.message || 'تعذر قراءة مجلد المصادر.') + '</p>';
+                return;
+            }
+            items = data.items || [];
+            if (sourcePathEl) sourcePathEl.textContent = 'مجلد المصادر: ' + (data.sourceDir || '');
+            render();
+            if (refreshBtn) {
+                refreshBtn.textContent = 'تحديث القائمة (' + visibleItems() + ')';
+            }
+        }).catch(function () {
+            listEl.innerHTML = '<p class="pub-empty" style="color:#dc3545;">' +
+                'تعذر الاتصال بالخادم المحلي.</p>';
+        });
+    }
+
+    function fieldValue(row, name) {
+        var input = row.querySelector('input[data-field="' + name + '"]');
+        return input ? input.value.trim() : '';
+    }
+
+    function publish(row, button) {
+        if (busy) return;
+        busy = true;
+        var rel = row.getAttribute('data-rel');
+        var wasPublished = row.classList.contains('is-published');
+        var label = button.textContent;
+        button.disabled = true;
+        button.textContent = 'جارٍ النشر…';
+        setStatus('جارٍ استيراد الصفحة ونشرها…', 'busy');
+
+        var categories = fieldValue(row, 'categories')
+            .split(',')
+            .map(function (s) { return s.trim(); })
+            .filter(Boolean);
+
+        window.__adminApi.postApi('/api/publish-html', {
+            file: rel,
+            author: fieldValue(row, 'author'),
+            title: fieldValue(row, 'title'),
+            description: fieldValue(row, 'description'),
+            slug: fieldValue(row, 'slug'),
+            categories: categories
+        }).then(function (result) {
+            var data = result.data || {};
+            if (result.status === 200 && data.ok) {
+                var url = data.url || ('/' + (data.html_path || ''));
+                setStatus(
+                    'نُشرت الصفحة ✓ ' +
+                    '<a href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer">افتحها</a>' +
+                    (data.build_started
+                        ? ' — يجري بناء الموقع الآن، ثم اضغط «Deploy to GitHub» للنشر.'
+                        : ' — سيُبنى الموقع بعد انتهاء البناء الجاري، ثم اضغط «Deploy to GitHub».'),
+                    'ok'
+                );
+                load();
+            } else {
+                setStatus(escapeHtml(data.message || 'فشل النشر.'), 'err');
+                button.disabled = false;
+                button.textContent = wasPublished ? 'تحديث' : 'نشر';
+            }
+        }).catch(function () {
+            setStatus('تعذر الاتصال بالخادم المحلي.', 'err');
+            button.disabled = false;
+            button.textContent = wasPublished ? 'تحديث' : 'نشر';
+        }).finally(function () {
+            busy = false;
+            if (button.isConnected) button.textContent = label;
+        });
+    }
+
+    listEl.addEventListener('click', function (e) {
+        var btn = e.target.closest ? e.target.closest('button[data-pub-action="publish"]') : null;
+        if (!btn) return;
+        var row = btn.closest('.pub-item');
+        if (row) publish(row, btn);
+    });
+
+    if (refreshBtn) {
+        refreshBtn.addEventListener('click', function () {
+            if (busy) return;
+            load();
+        });
+    }
+
+    function init() {
+        load();
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+})();

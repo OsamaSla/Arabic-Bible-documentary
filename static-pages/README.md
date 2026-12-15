@@ -29,6 +29,31 @@ python scripts/watch.py --push        REM build + commit + push + firebase deplo
 If `watch.py --push` is already running, the import alone triggers the
 rebuild and deploy — nothing else to click.
 
+## Publish from the admin panel (one button)
+
+For a page you keep next to the `.docx` files (author name and status come from
+the folder), the local panel wraps the command above:
+
+1. Put the file in the author folder of the corpus, preferably `تم/`:
+   `D:\MegaDrive\ترجمات\<Author>\تم\my-page.html`
+2. Run `python scripts/serve.py` and open
+   <http://localhost:8000/admin-panel.html>.
+3. Section **نشر صفحة HTML من مجلد المؤلف** → press **نشر** on that file.
+
+The panel then runs `scripts/import_study.py` with `--author` taken from the
+folder and `--slug` from the file name (same cleaning as the CLI), and starts a
+build. Open the published page with **فتح**; deploy with **Deploy to GitHub**.
+"خيارات" exposes title / description / slug / categories for one row before
+publishing. Files already imported show **منشورة** — pressing **تحديث**
+re-imports them in place.
+
+Only the importer writes anything: the panel never edits `docs/`, and the
+source file stays where it was. The same list is available from the CLI:
+
+```bat
+python scripts/publish_html.py --list
+```
+
 ## Replace a study
 
 Same command, with the file name of the study you are replacing:
@@ -72,7 +97,11 @@ Options worth knowing: `--category` (repeatable, defaults to `--book`),
 3. `python scripts/build.py`.
 
 `static_pages.json` holds the same metadata the importer writes; the build
-reads `pages[]` and needs `html_path` to start with `studies/`.
+reads `pages[]` and needs `html_path` to start with `studies/`. The optional
+`origin` field is the corpus-relative source path written by the panel
+(`<Author>/تم/page.html`) — it lets a re-publish find the entry again even when
+`--slug` differs from the file name. Omitted `--category` / `--description`
+keep the previous values on update.
 
 ## Gotchas
 
