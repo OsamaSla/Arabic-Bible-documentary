@@ -50,6 +50,16 @@
       "completed": true,
       "source": "faith-help-52weeks.html",
       "html_path": "studies/faith-help-52weeks.html"
+    },
+    {
+      "id": "study_10",
+      "title": "الراعي الصالح — تأملات من يوحنا ١٠",
+      "description": "عرض تأملي في إنجيل يوحنا الأصحاح العاشر (ترجمة سميث وفان دايك) — طعام روحي ومسيرة مع الراعي الصالح.",
+      "author": "منوعات",
+      "completed": true,
+      "source": "10.html",
+      "origin": "منوعات/تم/عرض تأملي في يوحنا 10.html",
+      "html_path": "studies/10.html"
     }
   ]
 }

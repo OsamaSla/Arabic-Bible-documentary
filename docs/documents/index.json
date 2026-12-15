@@ -18440,10 +18440,10 @@
         }
       ],
       "page_count": null,
-      "mtime": 1796564177,
-      "mtime_ns": 1796564177931074400,
-      "size": 58065,
-      "file_hash": "34fc85c2",
+      "mtime": 1797327957,
+      "mtime_ns": 1797327957000000000,
+      "size": 64207,
+      "file_hash": "71a9104e",
       "refs": []
     },
     {
@@ -24431,8 +24431,8 @@
       "download_path": "",
       "chapters": [],
       "page_count": null,
-      "mtime": 1797316672,
-      "mtime_ns": 1797316672000000000,
+      "mtime": 1797336434,
+      "mtime_ns": 1797336434000000000,
       "size": 37558,
       "file_hash": "",
       "static_page": true,
@@ -24461,8 +24461,8 @@
       "download_path": "",
       "chapters": [],
       "page_count": null,
-      "mtime": 1797316672,
-      "mtime_ns": 1797316672000000000,
+      "mtime": 1797336434,
+      "mtime_ns": 1797336434000000000,
       "size": 51800,
       "file_hash": "",
       "static_page": true,
@@ -24491,8 +24491,8 @@
       "download_path": "",
       "chapters": [],
       "page_count": null,
-      "mtime": 1797316672,
-      "mtime_ns": 1797316672000000000,
+      "mtime": 1797336434,
+      "mtime_ns": 1797336434000000000,
       "size": 46992,
       "file_hash": "",
       "static_page": true,
@@ -24521,8 +24521,8 @@
       "download_path": "",
       "chapters": [],
       "page_count": null,
-      "mtime": 1797316672,
-      "mtime_ns": 1797316672000000000,
+      "mtime": 1797336434,
+      "mtime_ns": 1797336434000000000,
       "size": 50452,
       "file_hash": "",
       "static_page": true,
@@ -24551,16 +24551,44 @@
       "download_path": "",
       "chapters": [],
       "page_count": null,
-      "mtime": 1797316672,
-      "mtime_ns": 1797316672000000000,
+      "mtime": 1797336434,
+      "mtime_ns": 1797336434000000000,
       "size": 277950,
       "file_hash": "",
       "static_page": true,
       "refs": []
+    },
+    {
+      "id": "study_10",
+      "title": "الراعي الصالح — تأملات من يوحنا ١٠",
+      "description": "عرض تأملي في إنجيل يوحنا الأصحاح العاشر (ترجمة سميث وفان دايك) — طعام روحي ومسيرة مع الراعي الصالح.",
+      "author": "منوعات",
+      "author_slug": "منوعات",
+      "completed": true,
+      "hidden": false,
+      "categories": [],
+      "category": "uncategorized",
+      "filename": "10.html",
+      "rel_path": "",
+      "html_path": "studies/10.html",
+      "download_path": "",
+      "chapters": [],
+      "page_count": null,
+      "mtime": 1797336434,
+      "mtime_ns": 1797336434000000000,
+      "size": 8390212,
+      "file_hash": "",
+      "static_page": true,
+      "refs": [
+        {
+          "b": "yuanna",
+          "c": 10
+        }
+      ]
     }
   ],
-  "total_count": 763,
-  "completed_count": 346,
+  "total_count": 764,
+  "completed_count": 347,
   "authors": {
     "Achim Zöfelt": {
       "slug": "achim-zöfelt",
@@ -25094,8 +25122,8 @@
     },
     "منوعات": {
       "slug": "منوعات",
-      "total": 103,
-      "completed": 45
+      "total": 104,
+      "completed": 46
     },
     "Roland Garburg": {
       "slug": "roland-garburg",
