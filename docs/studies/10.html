@@ -1309,6 +1309,9 @@ html[data-theme="light"] .range {
     justify-content: flex-start;
   }
   .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
     width: 100%;
     gap: 10px;
   }
@@ -1456,6 +1459,7 @@ html[data-theme="light"] .range {
 .study-back a:hover,.study-back a:focus-visible{background:#0f2a36;border-color:#d3a254;transform:translateY(-1px)}
 .study-back a:focus-visible{outline:2px solid #f2d69f;outline-offset:2px}
 @media print{.study-back{display:none}}
+@media (max-width:720px){.study-back{position:static;justify-content:flex-start;padding:10px 14px 0}}
 </style>
 </head>
 <body>
