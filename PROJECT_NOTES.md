@@ -1,6 +1,6 @@
 # PROJECT NOTES — Arabic Bible documentary
 
-Last verified: 2026-12-15, commit 5dbfd14
+Last verified: 2026-12-15, commit fb3fae758
 
 ## 1. What this is
 Static site (docs/) of Arabic Christian translations + Bible indexes. Source docs under D:\MegaDrive\ترجمات (.docx) (resolved via .build-input or env); public site at docs/.
@@ -23,6 +23,7 @@ Static site (docs/) of Arabic Christian translations + Bible indexes. Source doc
 - `python scripts/build.py --full` — rebuild everything from scratch
 - `python scripts/watch.py --push` — build + git commit + push + Firebase deploy
 - `python scripts/import_study.py FILE.html --author "Name" [...]` — add a hand-authored HTML page (procedure: repo `AGENTS.md` + `static-pages/README.md`)
+- `python scripts/publish_html.py --list` — list `.html`/`.htm` pages found in the corpus author folders (`--publish REL` does the import)
 - `python fix_hidden.py` — repair hidden:true flags in index.json (overwritten by build)
 
 ## 5. Data model, cloud resources, deploy pipeline
@@ -54,6 +55,8 @@ Static site (docs/) of Arabic Christian translations + Bible indexes. Source doc
   These violate CSP, break local preview, and must be removed. The export also drops the `site-foot` footer and top-bar «↩ الموقع» link — both must be restored manually. Always verify `grep -r cloudflare static-pages/` returns nothing after merge.
 - **cp862 mojibake (this machine)**: Python's default text encoding here is **cp862** (Windows Hebrew locale), not UTF-8. Any script that does `open(path)` / `print()` without `encoding='utf-8'` on a UTF-8 HTML file silently re-encodes Arabic into cp862 mojibake (`أ`→`╪ú`, `٪`→`┘¬`, `☀`→`Γרא`, `…`→`Γאª`, `—`→`Γאפ`, `«`→`┬½`). Evidence 2026-12-15: `static-pages/faith-help-52weeks.html` shipped with 15 corrupted lines in `<title>`, a CSS comment, the `toTop` button, and the whole `<script>` block (theme label, `norm()`/`looseRe()` Arabic regexes, search result strings) — visible on the live page as a garbled theme chip and `139┘¬` in the font-size pill. Recovery: `text.encode('cp862').decode('utf-8')` per affected line (cp437/cp850 fail — `╪` only exists in cp862/cp850's 0xD8). **Always pass `encoding='utf-8'` explicitly** in scripts that read/write site HTML.
 - **Hand-written HTML has exactly one route** (2026-12-15): `scripts/import_study.py` → `static-pages/` + `static_pages.json` → `/studies/<slug>.html`. `convert.py` scans **`.docx` only by design** (line ~983); a `.html` dropped in `Authors/<name>/تم/` is ignored. A corpus-HTML path was prototyped and reverted the same day — do not reintroduce it: it bypasses Cloudflare stripping, asset externalisation and the booklet fixes that `import_study.py` performs.
+- **Admin panel publish button** (2026-12-15): `GET /api/html-sources` + `POST /api/publish-html` in `scripts/serve.py` (logic in `scripts/publish_html.py`, tests in `tests/test_publish_html.py`). It only shells out to `import_study.py` (with `--no-build`) and then starts a build — it never writes `docs/`. `import_study.py` resolves its own repo root, so the tests copy it into a throwaway repo and monkeypatch `publish_html.BASE_DIR/SCRIPT_DIR/STATIC_DIR/MANIFEST` to stay isolated.
+- **serve.py rebuilds on its own loop** (2026-12-15): the `_watcher_loop` thread recomputes `max(docx mtime)` every 2 s and triggers `_run_build_async_start()` each time the value has been "stable for 10 s" — after a build resets `last_change_time`, the next 10 s of stability fires again, so a `serve.py` instance keeps kicking builds roughly every 12 s while the corpus is idle. Consequence: `_BUILD_STATUS['running']` is often True, so a publish/rebuild must NOT be rejected on that — a `pending` flag now re-runs the build once the current pass ends (same edit added `_PUBLISH_LOCK` to serialise imports).
 - **git show encoding**: `git show HEAD:static-pages/faith-help-52weeks.html` outputs UTF-16 (file was committed as UTF-16LE with BOM). Reading via `git show` in PowerShell or Python without explicit encoding corrupts Arabic (mojibake). Use `git show HEAD:... | iconv -f utf-16le -t utf-8` or Python `open(..., encoding='utf-16')` when extracting old versions for diff/merge.
 
 ## 8. Known issues / cleanup candidates
