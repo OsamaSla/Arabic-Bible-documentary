@@ -2525,54 +2525,7 @@ html[data-theme="light"] .range {
           // Inline CSS if we have it
           if (cssText) {
             html = html.replace(/<link\s+rel="stylesheet"\s+href="styles\.css"\s*\/?>/i,
-              '<style>\n' + cssText + '\n
-
-/* ---------- Topbar tools ---------- */
-.topbar-tools {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.topbar-site {
-  font-family: var(--font-ui);
-  font-size: 0.82rem;
-  color: var(--text-soft);
-  padding: 6px 10px;
-  border-radius: 999px;
-  background: rgba(255,255,255,0.06);
-  border: 1px solid rgba(255,255,255,0.08);
-}
-.topbar-site:hover, .topbar-site:focus-visible {
-  color: var(--accent);
-  border-color: var(--accent);
-}
-
-/* ---------- Site footer ---------- */
-.site-foot {
-  margin-top: 40px;
-  padding: 26px 18px 40px;
-  text-align: center;
-  color: var(--text-muted);
-  font-size: 0.9rem;
-  border-top: 1px solid var(--surface-border);
-}
-.site-foot a {
-  color: var(--accent);
-  text-decoration: none;
-  font-weight: 700;
-}
-.site-foot a:hover {
-  text-decoration: underline;
-}
-.site-foot .sep {
-  margin: 0 .6em;
-  opacity: .5;
-}
-
-
-
-
-</style>');
+              '<style>\n' + cssText + '\n</style>');
           }
 
           const cssWasInlined = !!cssText;
@@ -2588,6 +2541,56 @@ html[data-theme="light"] .range {
           // Keep external audio reference — no re-embedding on save
           // (audio is loaded from assets/audio/john-10-ra3i-saleh.mp3)
 
+          const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+          downloadBlob('john10-ra3i-saleh-with-music.html', blob);
+          if (cssWasInlined) {
+            setNotice('تم حفظ نسخة HTML واحدة تتضمن الموسيقى والتنسيق. يمكنك فتحها كملف مستقل.', 'ready');
+          } else {
+            setNotice('تم حفظ نسخة HTML تتضمن الموسيقى، لكن لم يُضمَّن ملف CSS تلقائيًا. احتفظ بالملف المحفوظ بجانب styles.css أو افتح العرض من مجلد المشروع ثم أعد الحفظ.', 'warn');
+          }
+        } catch (err) {
+          console.error(err);
+          setNotice('حدث خطأ أثناء تجهيز الملف. جرّب مرة أخرى، أو استخدم المجلد مع ملف music.mp3 بجانبه.', 'error');
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = originalHtml;
+        }
+      }
+
+      if (exportHtmlBtn) exportHtmlBtn.addEventListener('click', exportHtmlWithMusic);
+
+      // ---------- Init ----------
+      async function init() {
+        initTheme();
+        initFontSize();
+
+        DATA = await loadData();
+        if (!DATA || !Array.isArray(DATA.slides) || !DATA.slides.length) {
+          slideTitle.textContent = 'تعذر تحميل المحتوى';
+          slideBody.innerHTML = '<p>تأكد من وجود ملف <strong>slides.json</strong> بجانب <strong>index.html</strong>.</p>';
+          verseBlock.style.display = 'block';
+          reflectionBlock.style.display = 'none';
+          return;
+        }
+
+        meta = DATA.meta || {};
+        slides = DATA.slides;
+
+        if (meta.title) {
+          document.title = meta.title + ' — تأملات من يوحنا ١٠';
+        }
+
+        buildDots();
+        renderLyrics();
+        initMusic();
+        renderSlide(0, false);
+        updateMusicIcons();
+
+        setTimeout(function () {
+          if (bgAudio.readyState === 0 && !bgAudio.error) {
+          }
+        }, 1200);
+      }
 
       if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', init);
@@ -2597,16 +2600,7 @@ html[data-theme="light"] .range {
     })();
   </script>
 
-  <article class="slide-card" id="slideCard" aria-live="polite">
-    <div class="slide-top">
-      <p class="slide-eyebrow" id="slideEyebrow">إنجيل يوحنا ١٠</p>
-      <div class="slide-ornament" aria-hidden="true">
-        <span class="orn-line"></span>
-      </div>
-    </div>
-  </article>
-
- </article>
+</article>
     <footer class="site-foot">
       <a href="../index.html">الرئيسية</a><span class="sep">·</span>
       <a href="../authors/john-nelson-darby/index.html">جون نيلسون داربي</a><span class="sep">·</span>
