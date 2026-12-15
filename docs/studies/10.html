@@ -1797,6 +1797,7 @@ html[data-theme="light"] .range {
   ]
 }
   </script>
+
   <script>
     (function () {
       'use strict';
@@ -2587,7 +2588,25 @@ html[data-theme="light"] .range {
           // Keep external audio reference — no re-embedding on save
           // (audio is loaded from assets/audio/john-10-ra3i-saleh.mp3)
 
-</article>
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+
+  <article class="slide-card" id="slideCard" aria-live="polite">
+    <div class="slide-top">
+      <p class="slide-eyebrow" id="slideEyebrow">إنجيل يوحنا ١٠</p>
+      <div class="slide-ornament" aria-hidden="true">
+        <span class="orn-line"></span>
+      </div>
+    </div>
+  </article>
+
+ </article>
     <footer class="site-foot">
       <a href="../index.html">الرئيسية</a><span class="sep">·</span>
       <a href="../authors/john-nelson-darby/index.html">جون نيلسون داربي</a><span class="sep">·</span>
