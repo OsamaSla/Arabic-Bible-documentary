@@ -1,6 +1,6 @@
 # PROJECT NOTES — Arabic Bible documentary
 
-Last verified: 2026-12-15, commit fb3fae758
+Last verified: 2026-12-15, commit (study_10 fix)
 
 ## 1. What this is
 Static site (docs/) of Arabic Christian translations + Bible indexes. Source docs under D:\MegaDrive\ترجمات (.docx) (resolved via .build-input or env); public site at docs/.
@@ -88,3 +88,19 @@ Static site (docs/) of Arabic Christian translations + Bible indexes. Source doc
 - Deleted orphan folder `docs/documents/john-nelson-darby/معونة-لطريق-الإيمان/` (contained previous version `doc_0427.html`, now unreachable; `doc_0427` in index.json now maps to «مجيء الرب»)
 - Build verified: no Cloudflare refs in `docs/`, back-links resolve, search-index.json updated, TOC/drawer/search work, 52 chapters present
 - Commits: (A) asset stamp rebuild 1,377 files (`?v=cf8f4ddc`), (B) article replacement + orphan deletion
+
+## 12. Hand-authored study fix: عرض تأملي في يوحنا 10 (2026-12-15)
+- Source: `D:\MegaDrive\ترجمات\منوعات\تم\عرض تأملي في يوحنا 10.html` (8.39 MB — base64-embedded MP3)
+- Registered as `study_10` in `static-pages/static_pages.json` (author: جون نيلسون داربي, book: yuanna, chapter: 10, category: studies)
+- Root cause of 8 MB size: MP3 embedded as base64 in `<script id="embedded-music" type="text/plain">` (8.27 MB / 6,208,523 bytes decoded)
+- Fixes applied to `static-pages/10.html`:
+  1. Extracted MP3 to `static-pages/assets/audio/john-10-ra3i-saleh.mp3` (5.92 MB); page now references via `<audio id="bgAudio" preload="metadata" loop src="assets/audio/john-10-ra3i-saleh.mp3">`
+  2. Removed `embedded-music` + `embedded-music-boot` script blocks (build's `import_study.py` strips Cloudflare beacon/challenge scripts automatically)
+  3. Cleaned stale JS references to `embeddedMusic` var in `initMusic()` and error handler (no-op now; HTML src is authoritative)
+  4. Added missing top-bar «↩ الموقع» link: `<a class="topbar-site" href="../index.html">&#8592; الموقع</a>` inside new `.topbar-tools` div
+  5. Added missing `.site-foot` footer before `.study-back` nav: links to الرئيسية · جون نيلسون داربي · الدراسات
+  6. Mobile topbar layout fix in `@media (max-width: 720px)`: `.topbar { flex-direction: column; align-items: stretch; }`, `.brand` nowrap + min-width 0, `.brand-title` ellipsis, `.controls { width: 100%; }`, `.topbar-tools` full width
+  7. Extended `@media (max-width: 420px)` with `.brand-title { font-size: 1.1rem; }`, `.brand-sub { font-size: 0.72rem; }`
+  8. Deduplicated duplicate 720px/420px media-query blocks (had been added twice)
+- Result: published page `docs/studies/10.html` = **91.4 KB** (down from 8.39 MB), audio file copied to `docs/studies/assets/audio/`, no Cloudflare scripts, site chrome present, mobile layout clean.
+- Build command: `python scripts/build.py --full` (completed successfully); deploy with `python scripts/watch.py --push` (single push, never per-commit)
