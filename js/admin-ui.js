@@ -378,15 +378,52 @@
         }
 
         panel.innerHTML = html;
-        panel.hidden = false;
+        panel.hidden = location.hash !== '#changesPanel';
+    }
+
+    function setupAdminTasks() {
+        var nav = document.querySelector('.admin-task-nav');
+        if (!nav) return;
+        var intro = document.querySelector('.admin-task-intro');
+        var status = document.getElementById('deployStatus');
+        status.before(nav, intro);
+        var tasks = Array.from(nav.querySelectorAll('a')).map(function (link) {
+            var target = document.getElementById(link.hash.slice(1));
+            return { link: link, target: target, panel: target.closest('section') || target };
+        });
+        function showTask(focus) {
+            var selected = tasks.find(function (task) { return task.link.hash === location.hash; }) ||
+                tasks.find(function (task) { return task.link.hash === '#documentLibrary'; });
+            tasks.forEach(function (task) {
+                task.panel.hidden = task !== selected;
+                if (task === selected) task.link.setAttribute('aria-current', 'page');
+                else task.link.removeAttribute('aria-current');
+            });
+            selected.target.tabIndex = -1;
+            if (focus) selected.target.focus({ preventScroll: true });
+        }
+        window.addEventListener('hashchange', function () { showTask(true); });
+        document.getElementById('changesBtn').addEventListener('click', function () {
+            location.hash = 'changesPanel';
+            showTask(false);
+        });
+        nav.querySelector('a[href="#changesPanel"]').addEventListener('click', function () {
+            document.getElementById('changesBtn').click();
+        });
+        showTask(false);
     }
 
     function setupDeployButton() {
         var btn = document.getElementById('deployBtn');
         if (!btn || btn._listenerAdded) return;
         btn._listenerAdded = true;
-        btn.addEventListener('click', function () {
+        btn.addEventListener('click', async function () {
             if (btn.disabled) return;
+            if (window.__adminHasUnsavedSummaries && window.__adminHasUnsavedSummaries()) {
+                setDeployStatus('Save your summary edits before deploying.', 'is-err');
+                location.hash = 'summariesHeading';
+                return;
+            }
 
             var originErr = getLocalApiError();
             if (originErr) {
@@ -396,6 +433,36 @@
 
             btn.disabled = true;
             var prevLabel = btn.textContent;
+            btn.textContent = 'Reviewing changes…';
+            try {
+                var review = await getApi('/api/changes');
+                if (review.status !== 200 || !review.data || !review.data.ok) throw new Error('Could not load changes.');
+                renderChanges(review.data);
+                var approved = await new Promise(function (resolve) {
+                    var dialog = document.createElement('dialog');
+                    dialog.className = 'ui-deploy-review';
+                    dialog.setAttribute('aria-labelledby', 'deployReviewTitle');
+                    dialog.innerHTML = '<h2 id="deployReviewTitle">Review deployment</h2><p>This will rebuild the site, commit changes and push to GitHub.</p>' +
+                        document.getElementById('changesPanel').innerHTML +
+                        '<form method="dialog" class="ui-actions"><button class="ui-button ui-button-secondary" value="cancel" autofocus>Cancel</button><button class="ui-button" value="deploy">Confirm deployment</button></form>';
+                    document.body.appendChild(dialog);
+                    dialog.addEventListener('close', function () {
+                        var confirmed = dialog.returnValue === 'deploy';
+                        dialog.remove(); resolve(confirmed);
+                    }, { once: true });
+                    dialog.showModal();
+                });
+                if (!approved) {
+                    btn.disabled = false; btn.textContent = prevLabel;
+                    setDeployStatus('Deployment cancelled.', '');
+                    btn.focus();
+                    return;
+                }
+            } catch (error) {
+                btn.disabled = false; btn.textContent = prevLabel;
+                setDeployStatus(error.message || 'Could not review changes.', 'is-err');
+                return;
+            }
             btn.textContent = 'Deploying…';
             setDeployStatus('Scanning source, rebuilding, then pushing…', 'is-busy');
 
@@ -1064,6 +1131,7 @@
     }
 
     document.addEventListener('DOMContentLoaded', function () {
+        setupAdminTasks();
         pinAdminToolbar();
         document.getElementById('adminContent').style.display = 'block';
         setupDeployButton();
@@ -1088,6 +1156,29 @@
     if (!summariesContainer) return;
 
     var allSummaries = [];
+
+    function setStatus(element, message, state) {
+        if (!element) return;
+        element.textContent = message;
+        element.className = 'save-status' + (state ? ' ' + state : '');
+        element.setAttribute('role', 'status');
+    }
+
+    function isEdited(card) {
+        var doc = allSummaries.find(function (item) { return String(item.id) === card.dataset.docId; });
+        if (!doc) return false;
+        return card.querySelector('.desc-textarea').value.trim() !== (doc.description || '').trim() ||
+            card.querySelector('.ai-textarea').value.trim() !== (doc.ai_summary || '').trim();
+    }
+
+    window.__adminHasUnsavedSummaries = function () {
+        return Array.from(summariesContainer.querySelectorAll('.summaries-card')).some(isEdited);
+    };
+    window.addEventListener('beforeunload', function (event) {
+        if (!window.__adminHasUnsavedSummaries()) return;
+        event.preventDefault();
+        event.returnValue = '';
+    });
 
     function escapeHtml(s) {
         return String(s == null ? '' : s)
@@ -1151,6 +1242,10 @@
 
         var descTa = card.querySelector('.desc-textarea');
         var aiTa = card.querySelector('.ai-textarea');
+        if (descTa) descTa.setAttribute('aria-label', 'وصف المقال: ' + (doc.title || doc.id));
+        if (aiTa) aiTa.setAttribute('aria-label', 'ملخص المقال: ' + (doc.title || doc.id));
+        var announcement = card.querySelector('.save-status');
+        if (announcement) announcement.setAttribute('role', 'status');
         var saveBtn = card.querySelector('.btn-save');
         var regenBtn = card.querySelector('.btn-regen');
         var clearBtn = card.querySelector('.btn-clear');
@@ -1243,15 +1338,14 @@
 
     function filterSummaries() {
         var q = (filterInput ? filterInput.value : '').trim().toLowerCase();
-        if (!q) {
-            renderSummaries(allSummaries);
-            return;
-        }
-        var filtered = allSummaries.filter(function (doc) {
-            return (doc.title || '').toLowerCase().indexOf(q) !== -1 ||
-                   (doc.author || '').toLowerCase().indexOf(q) !== -1;
+        var visible = 0;
+        summariesContainer.querySelectorAll('.summaries-card').forEach(function (card) {
+            var title = card.querySelector('.card-title').textContent;
+            var author = card.querySelector('.card-author').textContent;
+            card.hidden = (title + ' ' + author).toLowerCase().indexOf(q) === -1;
+            if (!card.hidden) visible++;
         });
-        renderSummaries(filtered);
+        if (countEl) countEl.textContent = visible + ' مستند';
     }
 
     function saveSummary(docId, description, aiSummary, statusEl, saveBtn) {
@@ -1263,7 +1357,7 @@
                 if (statusEl) { statusEl.textContent = 'تم الحفظ ✓'; statusEl.className = 'save-status ok'; }
                 var doc = allSummaries.find(function (d) { return String(d.id) === String(docId); });
                 if (doc) {
-                    if (description) doc.description = description;
+                    doc.description = description;
                     if (aiSummary) doc.ai_summary = aiSummary;
                     else if ('ai_summary' in doc) doc.ai_summary = '';
                 }
@@ -1328,7 +1422,6 @@
                 if (i >= missing.length) {
                     regenAllBtn.disabled = false;
                     regenAllBtn.textContent = 'توليد كل الناقص';
-                    loadSummaries();
                     return;
                 }
                 regenAllBtn.textContent = 'توليد ' + (i + 1) + '/' + missing.length;
@@ -1356,6 +1449,7 @@
             if (summariesContainer) {
                 var cards = summariesContainer.querySelectorAll('.summaries-card');
                 cards.forEach(function (card) {
+                    if (!isEdited(card)) return;
                     var docId = card.getAttribute('data-doc-id');
                     var descTa = card.querySelector('.desc-textarea');
                     var aiTa = card.querySelector('.ai-textarea');
@@ -1367,7 +1461,10 @@
                     var descOk = description.match(/[.?!…]$/) !== null || description === '';
                     var aiOk = aiSummary.match(/[.?!…]$/) !== null || aiSummary === '';
 
-                    if (!descOk || !aiOk) return;
+                    if (!descOk || !aiOk) {
+                        setStatus(card.querySelector('.save-status'), 'أكمل الجملة بعلامة ترقيم قبل الحفظ.', 'err');
+                        return;
+                    }
 
                     var statusEl = card.querySelector('.save-status');
                     var saveBtn = card.querySelector('.btn-save');
@@ -1407,7 +1504,7 @@
                         setStatus(statusEl, 'تم الحفظ ✓', 'ok');
                         var doc = allSummaries.find(function (d) { return String(d.id) === String(item.docId); });
                         if (doc) {
-                            if (item.description) doc.description = item.description;
+                            doc.description = item.description;
                             if (item.aiSummary) doc.ai_summary = item.aiSummary;
                             else if ('ai_summary' in doc) doc.ai_summary = '';
                         }

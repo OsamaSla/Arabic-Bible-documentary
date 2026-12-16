@@ -444,6 +444,7 @@ border-radius: var(--radius-lg);
         .dark .pub-item { background: #1e1e1e; border-color: #444; }
         .dark .pub-fields input { background: #161616; border-color: #444; color: #eee; }
     </style>
+    <link rel="stylesheet" href="css/interface.css">
 </head>
 <body>
     <a class="skip-link" href="#main-content">تخطي إلى المحتوى الرئيسي</a>
@@ -477,7 +478,7 @@ border-radius: var(--radius-lg);
             <button type="button" class="admin-btn admin-btn-secondary" id="liveLogToggle" aria-expanded="false" aria-controls="liveLogPanel">Live log</button>
         </div>
         <section id="liveLogPanel" class="changes-panel" hidden aria-live="polite" aria-label="Build status log" style="margin-top:0.5rem;"></section>
-        <section class="schedule-panel" aria-labelledby="schedHeading">
+        <section class="schedule-panel" id="schedulePanel" aria-labelledby="schedHeading">
             <h3 id="schedHeading">Weekly auto-deploy</h3>
             <p class="sched-lines">Last deploy: <strong id="lastDeploy">…</strong><br>
             Next auto-deploy: <strong id="nextDeploy">…</strong></p>
@@ -503,10 +504,20 @@ border-radius: var(--radius-lg);
         <div id="adminContent">
             <p class="local-note">Local-only panel: double-click <code>Open Admin.bat</code>, or run <code>python scripts/serve.py</code> (auto-opens this page on 127.0.0.1). Never published to the live site. Status comes from source folders: <strong>تم</strong> = completed, <strong>hidden</strong> / <strong>مخفي</strong> = hidden.</p>
 
+            <nav class="admin-task-nav" aria-label="مهام لوحة الإدارة">
+                <a href="#visitsHeading">الزيارات</a>
+                <a href="#publishHeading">نشر صفحة</a>
+                <a href="#summariesHeading">الملخصات</a>
+                <a href="#documentLibrary">إدارة المستندات</a>
+                <a href="#schedulePanel">جدولة النشر</a>
+                <a href="#changesPanel">سجل التغييرات</a>
+            </nav>
+            <p class="admin-task-intro">اختر المهمة من الأعلى. احفظ تغييرات الملخصات قبل النشر، وراجع قائمة التغييرات قبل تأكيد النشر.</p>
+
             <section class="visits-panel" aria-labelledby="visitsHeading" style="min-height:0;margin:0 0 1rem;padding:0.75rem 1rem;border:1px solid var(--border-light);border-radius:var(--radius-md);background:var(--bg-light);">
                 <div style="display:flex;gap:0.75rem;flex-wrap:wrap;align-items:center;justify-content:space-between;">
                     <div style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;">
-                        <strong id="visitsHeading" style="margin:0;">الزيارات</strong>
+                        <h2 id="visitsHeading" style="margin:0;">الزيارات</h2>
                         <span class="muted" style="color:var(--text-muted);font-size:0.9rem;">Umami Cloud (free Hobby)</span>
                         <span class="muted" style="color:var(--text-muted);font-size:0.9rem;">الموقع: osamasla.github.io</span>
                     </div>
@@ -517,7 +528,7 @@ border-radius: var(--radius-lg);
             <section id="htmlPublishPanel" class="publish-panel" aria-labelledby="publishHeading" style="min-height:0;margin:0 0 1rem;padding:0.75rem 1rem;border:1px solid var(--border-light);border-radius:var(--radius-md);background:var(--bg-light);">
                 <div class="publish-head">
                     <div style="min-width:0;">
-                        <strong id="publishHeading">نشر صفحة HTML من مجلد المؤلف</strong>
+                        <h2 id="publishHeading">نشر صفحة HTML من مجلد المؤلف</h2>
                         <p class="publish-hint">ضع ملف الصفحة في <code>&lt;المؤلف&gt;\تم\</code> ثم اضغط «نشر». تُنشَر عبر <code>import_study.py</code> وحده (تنظيف Cloudflare، إخراج الأصول، شريطا الرجوع) وتظهر في <code>/studies/</code>.</p>
                         <p id="publishSourcePath" class="pub-path"></p>
                     </div>
@@ -534,7 +545,7 @@ border-radius: var(--radius-lg);
             <section id="summariesPanel" class="summaries-panel" aria-labelledby="summariesHeading" style="min-height:0;margin:0 0 1rem;padding:0.75rem 1rem;border:1px solid var(--border-light);border-radius:var(--radius-md);background:var(--bg-light);">
                 <div style="display:flex;gap:0.75rem;flex-wrap:wrap;align-items:center;justify-content:space-between;">
                     <div style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;">
-                        <strong id="summariesHeading" style="margin:0;">الملخصات (AI Summaries)</strong>
+                        <h2 id="summariesHeading" style="margin:0;">الملخصات (AI Summaries)</h2>
                         <span class="muted" style="color:var(--text-muted);font-size:0.9rem;">الوصف الأول + ملخص الذكاء الاصطناعي</span>
                     </div>
                     <button type="button" class="admin-btn admin-btn-secondary" id="regenerateAllBtn" style="display:none;">توليد كل الناقص</button>
@@ -548,6 +559,8 @@ border-radius: var(--radius-lg);
                 <div id="summariesList" style="margin-top:1rem;display:flex;flex-direction:column;gap:0.75rem;"></div>
             </section>
 
+            <section id="documentLibrary" aria-labelledby="documentLibraryHeading">
+            <h2 id="documentLibraryHeading">إدارة المستندات</h2>
             <div class="admin-toolbar">
             <label class="tb-label" for="filterBox">Titles</label>
             <input type="text" id="filterBox" placeholder="Search titles..." style="width:100%; padding:8px; margin-bottom:10px; border:1px solid #ddd; border-radius:4px;">
@@ -574,6 +587,7 @@ border-radius: var(--radius-lg);
             <div id="docsContainer">
                 <p style="min-height:72px;">Loading documents...</p>
             </div>
+            </section>
         </div>
     </main>
 
@@ -581,5 +595,6 @@ border-radius: var(--radius-lg);
     <script src="js/dom.js"></script>
     <script src="js/search.js"></script>
     <script src="js/admin-ui.js"></script>
+    <script src="js/interface.js"></script>
 </body>
 </html>
