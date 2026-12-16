@@ -33,6 +33,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         function setExpanded(expanded) {
             toggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+            navBar.inert = !expanded && isMobile();
             if (expanded || !isMobile()) {
                 navBar.removeAttribute('aria-hidden');
             } else {
@@ -104,6 +105,12 @@ document.addEventListener('DOMContentLoaded', function () {
             if (event.key === 'Escape' && navBar.classList.contains('open')) {
                 closeDrawer();
             }
+            if (event.key === 'Tab' && isMobile() && navBar.classList.contains('open')) {
+                var controls = Array.from(navBar.querySelectorAll('a[href], button:not(:disabled)')).filter(function (el) { return el.getClientRects().length; });
+                var first = controls[0], last = controls[controls.length - 1];
+                if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+                else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+            }
         });
 
         window.addEventListener('resize', function () {
@@ -112,6 +119,9 @@ document.addEventListener('DOMContentLoaded', function () {
                     closeDrawer(false);
                 }
                 navBar.removeAttribute('aria-hidden');
+                navBar.inert = false;
+            } else {
+                setExpanded(navBar.classList.contains('open'));
             }
         });
     }

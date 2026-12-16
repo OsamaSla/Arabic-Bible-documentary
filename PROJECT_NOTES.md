@@ -1,6 +1,6 @@
 # PROJECT NOTES — Arabic Bible documentary
 
-Last verified: 2026-12-16, commit 0dbfdaac5
+Last verified: 2026-12-16, commit 23074ef8f (interface source verified; local build and browser preview)
 
 ## 1. What this is
 Static site (docs/) of Arabic Christian translations + Bible indexes. Source docs under D:\MegaDrive\ترجمات (.docx) (resolved via .build-input or env); public site at docs/.
@@ -60,7 +60,29 @@ Static site (docs/) of Arabic Christian translations + Bible indexes. Source doc
 - **git show encoding**: `git show HEAD:static-pages/faith-help-52weeks.html` outputs UTF-16 (file was committed as UTF-16LE with BOM). Reading via `git show` in PowerShell or Python without explicit encoding corrupts Arabic (mojibake). Use `git show HEAD:... | iconv -f utf-16le -t utf-8` or Python `open(..., encoding='utf-16')` when extracting old versions for diff/merge.
 
 ## 8. Known issues / cleanup candidates
-- None
+- Interface verification does not exercise real deployment, publishing, or summary-save API writes; the local preview uses real read-only data.
+
+## 13. Shared interface and admin workflow (2026-12-16)
+- Implemented the public-site and local-admin improvements and built a local preview. Deployment has not been requested or performed.
+- Preserve untracked `verify_push.py`; it predates this work and has not been modified.
+- Public source changes: navigation links and Arabic search labels in `templates/*.html`; homepage introduction and replacement of the unconnected newsletter signup with library/latest-article links.
+- Shared chrome: new `templates/partials/header.html`, `templates/partials/footer.html`, `scripts/site_chrome.py`; called from `scripts/build.py` before mega-navigation injection and asset stamping. Computes relative paths from output depth; skips `studies/` pages.
+- Shared styles/interactions: `css/interface.css`, `js/interface.js`; mobile menu focus/inert behavior in `js/nav.js`; article modal scroll locking in `js/ui.js`; reading progress and filter pressed states.
+- Search: `templates/search.html`, `js/search-page.js` add author/status URL filters, 20-result pagination, empty/error states; match full-text hits to metadata by document ID. Exact-phrase candidate verification now processes all candidates with a six-fetch concurrency limit.
+- Translation status persists in URL in `js/translations.js`; hides expanded panels when no documents match.
+- Admin: `admin-panel.html` and `js/admin-ui.js` provide hash-linked task panels (documents, summaries, HTML publishing, visits, schedule, changes), defaulting to documents. Panels remain in the DOM so switching tasks preserves drafts. A native dialog shows read-only changes before deployment; cancellation returns focus to the deployment button. Filtering preserves edited text; failed bulk saves no longer trigger a destructive refresh.
+- Admin follow-up fixes: added the summaries editor's missing local `setStatus` helper (existing bulk save referenced an out-of-scope function); saves only edited cards; reports invalid sentence endings; detects unsaved summaries before unload/deploy.
+- Verification: `python -m pytest tests/ -q` — 19 passed, one existing pytest deprecation warning. `tests/test_site_chrome.py` covers nested paths, preserved article content, repeat rendering and custom-study exclusions. Fixed trailing partial newlines after its repeat-rendering test initially failed.
+- `node --check` passed for admin-ui/search-page/interface/nav/translations/ui; `git diff --check` passed. Final `python scripts/build.py` succeeded with asset stamp `f316d92a`.
+- Generated HTML audit: 2,764 non-study pages checked with HTMLParser; each has exactly one search/menu/theme control ID and all local header links and CSS/JS assets resolve. Zero errors; no generated files deleted.
+- Browser checks: desktop and 390px iframe viewports have no horizontal overflow on home/admin; menu opens, close button is pointer-reachable, focus moves inside and Escape restores the toggle. Article preview opens via keyboard, focuses inside, closes with Escape and releases scroll lock. Nested article search/home URLs resolve to the site root and reading progress is present.
+- Search evidence: `الإيمان` returns 383 results with 20 on each page; page 2 shows correct pagination. `(معونة لطريق الإيمان)` returns one result. Completed + John Nelson Darby filters yield 45 matches and all rendered results satisfy both filters. `zzzznonexistenttoken` shows the empty-state guidance.
+- Admin evidence: edited a draft in browser memory, filtered it out, and verified the same textarea/value survived; restored original value and dirty state cleared. Opened deployment review and cancelled with Escape; button re-enabled, focus restored, and status reads `Deployment cancelled.` No deployment POST sent.
+- Accessibility follow-ups: source summaries have article-specific accessible names and live save status; admin filter buttons expose pressed states; shared focus styles and admin button colors work in dark mode.
+- Removed a blocked Google Fonts import from `css/fonts.css` (existing CSP allows self-hosted styles). Fixed inherited mobile header colors, placeholder contrast and search-form padding. Browser error consoles on home/admin were clean after removal.
+- Browser and Web Design Guidelines skills were used for the review. Mobile checks used a real 390px iframe viewport, not device emulation.
+- Preview: `http://127.0.0.1:8000/index.html` and `/admin-panel.html`; one server imported `scripts/serve.py` and ran `HTTPServer`/`DevHandler` directly without its watcher. Shell ID `sh_27e313e05001HuaoZWzquQXl4E` has a one-hour timeout. To recreate: `python -u -c "import sys; sys.path.insert(0, 'scripts'); import serve; serve.SERVER_PORT=8000; serve.HTTPServer(('127.0.0.1',8000), serve.DevHandler).serve_forever()"`.
+- Local source commits: `e6f5bb822` public interface; `23074ef8f` admin workflow. Generated output and notes are committed separately. No push was performed.
 
 ## 9. Definition of done — 4 issues fixed (2026-12-13)
 - [x] doc_0427 (now study_faith_help_52weeks at /studies/faith-help-52weeks.html) searchable by title "معونة لطريق الإيمان" — registered in static-pages/static_pages.json with unique ID

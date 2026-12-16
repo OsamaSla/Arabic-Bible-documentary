@@ -254,6 +254,11 @@ async function loadAllData() {
             this.classList.add('active');
             
             const filter = this.dataset.filter;
+            const url = new URL(window.location.href);
+            if (filter === 'all') url.searchParams.delete('status');
+            else url.searchParams.set('status', filter);
+            history.replaceState(null, '', url);
+            filterBtns.forEach(b => b.setAttribute('aria-pressed', String(b === this)));
             
             bookItems.forEach(item => {
                 const docsDiv = item.nextElementSibling;
@@ -307,7 +312,15 @@ async function loadAllData() {
                 }
                 
                 item.style.display = visibleCount > 0 ? '' : 'none';
+                if (!visibleCount) {
+                    docsDiv.classList.remove('open');
+                    item.classList.remove('expanded');
+                    item.setAttribute('aria-expanded', 'false');
+                }
             });
         });
     });
+    const initialStatus = new URLSearchParams(window.location.search).get('status') || 'all';
+    const initialButton = Array.from(filterBtns).find(btn => btn.dataset.filter === initialStatus);
+    if (initialButton) initialButton.click();
 }

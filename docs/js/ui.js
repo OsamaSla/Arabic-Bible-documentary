@@ -220,16 +220,6 @@ document.addEventListener('click', function (e) {
     setTimeout(fire, 8000);
 })();
 
-document.addEventListener('submit', function (e) {
-    if (e.target && e.target.id === 'newsletterForm') {
-        e.preventDefault();
-        // Toast + reset only exist on the redesign page (originals untouched)
-        if (document.getElementById('rxToast')) {
-            e.target.reset();
-            window.rxShowToast('شكراً لاشتراكك في النشرة البريدية بنجاح!');
-        }
-    }
-});
 
 /* ============================================================
    REDESIGN extras (homepage) — every block is guarded, so the
@@ -257,6 +247,7 @@ document.addEventListener('submit', function (e) {
         modalBody.appendChild(p);
         modalOpen.setAttribute('href', safePath(btn.getAttribute('data-rx-path') || '#'));
         modal.classList.add('is-open');
+        document.body.classList.add('ui-modal-open');
         modal.setAttribute('aria-hidden', 'false');
         lastOpener = btn;
         var closeBtn = modal.querySelector('.rx-modal-close');
@@ -265,6 +256,7 @@ document.addEventListener('submit', function (e) {
 
     function closeModal() {
         modal.classList.remove('is-open');
+        document.body.classList.remove('ui-modal-open');
         modal.setAttribute('aria-hidden', 'true');
         if (lastOpener && document.contains(lastOpener)) {
             lastOpener.focus();
