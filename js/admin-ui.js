@@ -386,7 +386,7 @@
         if (!nav) return;
         var intro = document.querySelector('.admin-task-intro');
         var status = document.getElementById('deployStatus');
-        status.before(nav, intro);
+        status.before(intro);
         var tasks = Array.from(nav.querySelectorAll('a')).map(function (link) {
             var target = document.getElementById(link.hash.slice(1));
             return { link: link, target: target, panel: target.closest('section') || target };

@@ -445,8 +445,9 @@ border-radius: var(--radius-lg);
         .dark .pub-fields input { background: #161616; border-color: #444; color: #eee; }
     </style>
     <link rel="stylesheet" href="css/interface.css">
+    <link rel="stylesheet" href="css/admin-workspace.css">
 </head>
-<body>
+<body class="admin-workbench">
     <a class="skip-link" href="#main-content">تخطي إلى المحتوى الرئيسي</a>
     <header class="site-header">
         <div class="header-top"><div class="container">
@@ -464,8 +465,22 @@ border-radius: var(--radius-lg);
     </header>
 
     <main id="main-content" class="admin-container">
+        <aside class="admin-sidebar" aria-label="مساحة العمل">
+            <a class="admin-sidebar-brand" href="index.html"><span aria-hidden="true">✦</span> إدارة المكتبة</a>
+            <p class="admin-sidebar-label">مساحة العمل</p>
+            <nav class="admin-task-nav" aria-label="مهام لوحة الإدارة">
+                <a href="#documentLibrary"><span aria-hidden="true">▤</span> إدارة المستندات</a>
+                <a href="#summariesHeading"><span aria-hidden="true">≡</span> الملخصات</a>
+                <a href="#publishHeading"><span aria-hidden="true">↥</span> نشر صفحة</a>
+                <a href="#schedulePanel"><span aria-hidden="true">◷</span> جدولة النشر</a>
+                <a href="#changesPanel"><span aria-hidden="true">↻</span> سجل التغييرات</a>
+                <a href="#visitsHeading"><span aria-hidden="true">↗</span> الزيارات</a>
+            </nav>
+            <div class="admin-sidebar-help"><strong>من التعديل إلى النشر</strong><p>احفظ تعديلاتك، راجع التغييرات، ثم أكّد النشر عندما تكون جاهزاً.</p><a href="index.html">العودة إلى المكتبة ←</a></div>
+        </aside>
+        <div class="admin-workspace">
         <div class="admin-header">
-            <h1>Admin Panel</h1>
+            <div><p class="admin-workspace-kicker">المكتبة / مساحة العمل</p><h1>لوحة إدارة المكتبة</h1></div>
             <div class="admin-header-actions">
                 <button type="button" class="admin-btn admin-btn-secondary" id="changesBtn" aria-describedby="deployStatus">Check changes</button>
                 <button type="button" class="admin-btn admin-btn-primary" id="deployBtn" aria-describedby="deployStatus">Deploy to GitHub</button>
@@ -502,17 +517,8 @@ border-radius: var(--radius-lg);
         <div id="changesPanel" class="changes-panel" hidden></div>
 
         <div id="adminContent">
-            <p class="local-note">Local-only panel: double-click <code>Open Admin.bat</code>, or run <code>python scripts/serve.py</code> (auto-opens this page on 127.0.0.1). Never published to the live site. Status comes from source folders: <strong>تم</strong> = completed, <strong>hidden</strong> / <strong>مخفي</strong> = hidden.</p>
-
-            <nav class="admin-task-nav" aria-label="مهام لوحة الإدارة">
-                <a href="#visitsHeading">الزيارات</a>
-                <a href="#publishHeading">نشر صفحة</a>
-                <a href="#summariesHeading">الملخصات</a>
-                <a href="#documentLibrary">إدارة المستندات</a>
-                <a href="#schedulePanel">جدولة النشر</a>
-                <a href="#changesPanel">سجل التغييرات</a>
-            </nav>
-            <p class="admin-task-intro">اختر المهمة من الأعلى. احفظ تغييرات الملخصات قبل النشر، وراجع قائمة التغييرات قبل تأكيد النشر.</p>
+            <details class="local-note"><summary>معلومات التشغيل المحلي ومصادر المستندات</summary><p>Local-only panel: double-click <code>Open Admin.bat</code>, or run <code>python scripts/serve.py</code> (auto-opens this page on 127.0.0.1). Never published to the live site. Status comes from source folders: <strong>تم</strong> = completed, <strong>hidden</strong> / <strong>مخفي</strong> = hidden.</p></details>
+            <p class="admin-task-intro">مساحة واحدة لتنظيم المستندات، تحرير الملخصات، وتجهيز المحتوى للنشر.</p>
 
             <section class="visits-panel" aria-labelledby="visitsHeading" style="min-height:0;margin:0 0 1rem;padding:0.75rem 1rem;border:1px solid var(--border-light);border-radius:var(--radius-md);background:var(--bg-light);">
                 <div style="display:flex;gap:0.75rem;flex-wrap:wrap;align-items:center;justify-content:space-between;">
@@ -560,12 +566,15 @@ border-radius: var(--radius-lg);
             </section>
 
             <section id="documentLibrary" aria-labelledby="documentLibraryHeading">
-            <h2 id="documentLibraryHeading">إدارة المستندات</h2>
+            <div class="admin-section-heading"><div><p class="admin-workspace-kicker">تنظيم المحتوى</p><h2 id="documentLibraryHeading">مستندات المكتبة</h2></div><a href="#summariesHeading">تحرير الملخصات ←</a></div>
             <div class="admin-toolbar">
-            <label class="tb-label" for="filterBox">Titles</label>
+            <div class="admin-search-fields"><div>
+            <label class="tb-label" for="filterBox">بحث بالعنوان</label>
             <input type="text" id="filterBox" placeholder="Search titles..." style="width:100%; padding:8px; margin-bottom:10px; border:1px solid #ddd; border-radius:4px;">
-            <label class="tb-label" for="contentBox">Full search</label>
+            </div><div>
+            <label class="tb-label" for="contentBox">بحث في المحتوى والمؤلفين</label>
             <input type="text" id="contentBox" placeholder="Search titles, authors and full text..." style="width:100%; padding:8px; margin-bottom:10px; border:1px solid #ddd; border-radius:4px;">
+            </div></div>
 
             <div class="filter-buttons">
                 <button class="filter-btn active" data-filter="all" id="btnAll">الكل (All)</button>
@@ -588,6 +597,7 @@ border-radius: var(--radius-lg);
                 <p style="min-height:72px;">Loading documents...</p>
             </div>
             </section>
+        </div>
         </div>
     </main>
 
