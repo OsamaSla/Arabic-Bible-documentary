@@ -1,6 +1,6 @@
 # PROJECT NOTES — Arabic Bible documentary
 
-Last verified: 2026-12-15, commit d4d17819b
+Last verified: 2026-12-16, commit 0dbfdaac5
 
 ## 1. What this is
 Static site (docs/) of Arabic Christian translations + Bible indexes. Source docs under D:\MegaDrive\ترجمات (.docx) (resolved via .build-input or env); public site at docs/.
@@ -104,3 +104,4 @@ Static site (docs/) of Arabic Christian translations + Bible indexes. Source doc
   8. Deduplicated duplicate 720px/420px media-query blocks (had been added twice)
 - Result: published page `docs/studies/10.html` = **91.4 KB** (down from 8.39 MB), audio file copied to `docs/studies/assets/audio/`, no Cloudflare scripts, site chrome present, mobile layout clean.
 - Build command: `python scripts/build.py --full` (completed successfully); deploy with `python scripts/watch.py --push` (single push, never per-commit)
+- **Post-deploy repair rounds (same day, commits 9eff31ecd → 02d955937 → e3f529a96):** the first two fixes silently removed the main script's closing `</script>` **and** the `async function init()` bootstrap, then left a raw-CSS multi-line JS string (`SyntaxError`, line 2528). Symptom: slides rendered from static HTML but prev/next, music toggle and theme were dead. Lessons: (a) after editing a large hand-authored page, always `node --check` the extracted main script block; (b) count `<script>` opens vs `</script>` closes excluding string-literal occurrences (`'<script id=...'` inside JS template code); (c) grep that `async function init()`, `DOMContentLoaded`, `initMusic()`, `renderSlide(0` all exist before building. Mobile follow-up: the injected `.study-back` chip is `position:fixed` top-inline-start → overlapped the topbar brand and the theme/autoplay buttons on ≤720px; fixed by making it `position:static` on mobile and `flex-wrap:wrap` on `.controls`.
