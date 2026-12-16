@@ -22,22 +22,22 @@
   --user-font-scale: 1;
 
   /* Dark theme (default) */
-  --bg-top: #0f1a1a;
-  --bg-mid: #162625;
-  --bg-bot: #1a2e2a;
+  --bg-top: #202833;
+  --bg-mid: #242c37;
+  --bg-bot: #303a48;
   --bg-glow-a: rgba(215, 180, 106, 0.10);
-  --bg-glow-b: rgba(120, 170, 150, 0.08);
+  --bg-glow-b: rgba(128, 153, 162, 0.12);
 
-  --surface: rgba(20, 35, 34, 0.62);
-  --surface-solid: #182827;
+  --surface: rgba(48, 58, 72, 0.62);
+  --surface-solid: #303a48;
   --surface-border: rgba(215, 180, 106, 0.18);
   --surface-border-strong: rgba(215, 180, 106, 0.35);
 
   --text: #f3ede3;
   --text-soft: #d9d2c6;
-  --text-muted: #aab8ae;
+  --text-muted: #bbc4c8;
 
-  --accent: #d7b46a;
+  --accent: #d7a77c;
   --accent-soft: rgba(215, 180, 106, 0.14);
   --accent-glow: rgba(215, 180, 106, 0.25);
 
@@ -59,40 +59,40 @@
   --progress-track: rgba(255, 255, 255, 0.10);
   --progress-fill: linear-gradient(90deg, #b8924a, #e3c985);
 
-  --modal-bg: #162625;
-  --modal-overlay: rgba(8, 14, 14, 0.62);
+  --modal-bg: #303a48;
+  --modal-overlay: rgba(32, 40, 51, 0.62);
 
   --notice-bg: rgba(255, 255, 255, 0.04);
   --notice-border: rgba(255, 255, 255, 0.08);
 
   /* Hills */
-  --hill1-top: #243a36;
-  --hill1-bot: #182a28;
-  --hill2-top: #1c302d;
-  --hill2-bot: #142322;
-  --hill3-top: #152523;
-  --hill3-bot: #101c1b;
-  --silhouette: #0d1918;
+  --hill1-top: #526f7a;
+  --hill1-bot: #445866;
+  --hill2-top: #445866;
+  --hill2-bot: #303a48;
+  --hill3-top: #303a48;
+  --hill3-bot: #242c37;
+  --silhouette: #202833;
   --star-color: rgba(255, 245, 220, 0.85);
 }
 
 html[data-theme="light"] {
-  --bg-top: #f7f2e9;
-  --bg-mid: #efe8da;
-  --bg-bot: #e7ddd0;
+  --bg-top: #f2f1ee;
+  --bg-mid: #e5e9e9;
+  --bg-bot: #d6dfe2;
   --bg-glow-a: rgba(180, 130, 60, 0.10);
-  --bg-glow-b: rgba(120, 150, 120, 0.08);
+  --bg-glow-b: rgba(128, 153, 162, 0.12);
 
   --surface: rgba(255, 252, 246, 0.78);
-  --surface-solid: #fffaf2;
+  --surface-solid: #fcfbf8;
   --surface-border: rgba(138, 106, 47, 0.20);
   --surface-border-strong: rgba(138, 106, 47, 0.38);
 
-  --text: #2b2a26;
-  --text-soft: #4a463f;
-  --text-muted: #6f6a60;
+  --text: #303a48;
+  --text-soft: #57636b;
+  --text-muted: #616a70;
 
-  --accent: #9a6f2f;
+  --accent: #87440b;
   --accent-soft: rgba(154, 111, 47, 0.10);
   --accent-glow: rgba(154, 111, 47, 0.18);
 
@@ -120,13 +120,13 @@ html[data-theme="light"] {
   --notice-bg: rgba(60, 45, 20, 0.04);
   --notice-border: rgba(60, 45, 20, 0.10);
 
-  --hill1-top: #d8dace;
-  --hill1-bot: #c9d0c0;
-  --hill2-top: #ccd4c3;
-  --hill2-bot: #b9c4b0;
-  --hill3-top: #bfcab6;
-  --hill3-bot: #aebaa4;
-  --silhouette: #8a9a86;
+  --hill1-top: #d6dfe2;
+  --hill1-bot: #bacbd1;
+  --hill2-top: #bacbd1;
+  --hill2-bot: #9db3bb;
+  --hill3-top: #9db3bb;
+  --hill3-bot: #8099a2;
+  --silhouette: #526f7a;
   --star-color: rgba(180, 130, 50, 0.0); /* hide stars in light mode */
 }
 
@@ -1456,7 +1456,7 @@ html[data-theme="light"] .range {
 <style>
 .study-back{position:fixed;top:calc(14px + env(safe-area-inset-top));inset-inline-start:14px;z-index:9999;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;max-width:calc(100vw - 28px)}
 .study-back a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;background:rgba(8,21,28,.9);color:#f7efe0 !important;border:1px solid rgba(211,162,84,.55);font-family:'TajB','Tajawal',system-ui,sans-serif;font-size:13px;line-height:1;text-decoration:none !important;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.28);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background .2s ease,border-color .2s ease,transform .2s ease}
-.study-back a:hover,.study-back a:focus-visible{background:#304e40;border-color:#d3a254;transform:translateY(-1px)}
+.study-back a:hover,.study-back a:focus-visible{background:#445866;border-color:#a3908e;transform:translateY(-1px)}
 .study-back a:focus-visible{outline:2px solid #f2d69f;outline-offset:2px}
 @media print{.study-back{display:none}}
 @media (max-width:720px){.study-back{position:static;justify-content:flex-start;padding:10px 14px 0}}

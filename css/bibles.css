@@ -458,13 +458,13 @@
     margin: 0 0 1rem;
     max-width: 60ch;
 }
-.index-promo-link {
+.bibles-index-promo .index-promo-link {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
     padding: 0.6rem 1.5rem;
     background: var(--gradient-gold);
-    color: #0d1f33;
+    color: #fff;
     border-radius: 999px;
     font-weight: 700;
     text-decoration: none;

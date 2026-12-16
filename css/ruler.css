@@ -6,13 +6,13 @@
 
 :root {
     --ruler-h: 34px;          /* base bar height; JS updates when panels open */
-    --ruler-bg: #243c32;
-    --ruler-bg-soft: #304e40;
-    --ruler-fg: #f2f0ea;
-    --ruler-fg-dim: #b9b6ad;
-    --ruler-accent: #c9a227;
-    --ruler-active: #4caf7d;
-    --ruler-border: #50634f;
+    --ruler-bg: #303a48;
+    --ruler-bg-soft: #445866;
+    --ruler-fg: #f2f1ee;
+    --ruler-fg-dim: #c6c4bf;
+    --ruler-accent: #d7a77c;
+    --ruler-active: #b2ccd5;
+    --ruler-border: #687b87;
     --ruler-radius: 10px;
 }
 
