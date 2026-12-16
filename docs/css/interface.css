@@ -1,13 +1,13 @@
 /* Shared interface tokens and layouts. Loaded after page-specific styles. */
 :root {
-    --ui-accent: #214e52;
+    --ui-accent: #304e40;
     --ui-accent-text: #fff;
     --ui-surface: var(--bg-white, #fff);
     --ui-border: var(--border-light, #dce2e4);
     --ui-muted: var(--text-muted, #53636b);
     --ui-radius: 16px;
 }
-[data-theme="dark"] { --ui-accent: #99d5cd; --ui-accent-text: #142b2b; }
+[data-theme="dark"] { --ui-accent: #add1b4; --ui-accent-text: #18281e; }
 html { scroll-padding-top: 10rem; }
 body { overflow-wrap: break-word; }
 [hidden] { display: none !important; }
@@ -20,8 +20,9 @@ body { overflow-wrap: break-word; }
 :where(button:disabled, [aria-disabled="true"]) { opacity: .55; cursor: not-allowed; }
 :where(h1, h2, h3) { text-wrap: balance; }
 :where(section[id], article[id], h2[id], h3[id]) { scroll-margin-top: 10rem; }
-.ui-shell-header { position: relative; z-index: 80; }
-.ui-shell-header .header-top { padding: 12px 0; }
+.ui-shell-header { position: relative; z-index: 80; background: #243c32; box-shadow: none; border-bottom: 1px solid #ffffff24; }
+.ui-shell-header .header-top { padding: 12px 0; background: transparent; }
+.ui-shell-header .nav-bar { background: #243c32; border-top: 1px solid #ffffff1a; }
 .ui-shell-header .ui-header-row { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; }
 .ui-shell-header .logo { flex: 1; min-width: 0; }
 body .ui-shell-header .logo, body .ui-shell-header .logo-text { color: #fff; }
@@ -29,15 +30,16 @@ body .ui-shell-header .logo, body .ui-shell-header .logo-text { color: #fff; }
 .ui-shell-header .logo-text small { display: block; font-size: .78rem; font-weight: 400; opacity: .8; }
 .ui-shell-header .header-actions { display: flex; gap: 8px; margin: 0; }
 .ui-shell-header .header-search { display: block; position: relative; width: min(380px, 38vw); max-width: none; margin: 0; padding: 0; border: 0; background: transparent; box-shadow: none; }
-.ui-shell-header .header-search input { width: 100%; min-height: 46px; border-radius: 12px; padding-inline: 14px 48px; background: var(--bg-white); color: var(--text-primary); }
-.ui-shell-header .header-search input::placeholder { color: var(--text-muted); opacity: 1; }
+.ui-shell-header .header-search input { width: 100%; min-height: 46px; border-radius: 12px; padding-inline: 14px 48px; background: #ffffff12; border: 1px solid #ffffff40; color: #fff; }
+.ui-shell-header .header-search input::placeholder { color: #d6ded8; opacity: 1; }
+.ui-shell-header .ui-search-submit { background: #d4b77a; color: #243c32; }
 .ui-search-submit { position: absolute; inset-inline-end: 4px; top: 3px; width: 40px; height: 40px; border: 0; border-radius: 9px; background: var(--ui-accent); color: var(--ui-accent-text); cursor: pointer; }
 .ui-search-submit:hover { filter: brightness(1.15); }
 .ui-shell-header .theme-toggle, .ui-shell-header .nav-toggle { min-width: 44px; min-height: 44px; border: 1px solid #ffffff66; border-radius: 10px; color: #fff; background: transparent; padding: 6px; }
 .ui-shell-header .nav-bar .nav-link, .ui-shell-header .nav-bar .nav-link:hover { color: #fff; }
 .ui-shell-header .nav-link[aria-current="page"] { text-decoration: underline; text-underline-offset: 8px; text-decoration-thickness: 3px; }
 .ui-shell-header .nav-bar > .container { justify-content: center; }
-.ui-shell-footer { margin-top: 3rem; padding: 2rem 0; }
+.ui-shell-footer { margin-top: 3rem; padding: 2rem 0; background: #243c32; color: #f5f1e6; }
 .ui-footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
 .ui-footer-row p { font-size: .9rem; opacity: .8; margin: .5rem 0 0; }
 .ui-footer-row nav { display: flex; flex-wrap: wrap; gap: 12px 24px; }
@@ -94,7 +96,7 @@ body.ui-modal-open { overflow: hidden; }
 .admin-container .save-status { display: inline-block; min-height: 1.8em; }
 .admin-container .local-note { overflow-wrap: anywhere; }
 .ui-deploy-review { max-width: 640px; width: calc(100% - 32px); max-height: 85vh; padding: 28px; border: 1px solid var(--ui-border); border-radius: var(--ui-radius); background: var(--ui-surface); color: var(--text-primary); }
-.ui-deploy-review::backdrop { background: #10252bcc; }
+.ui-deploy-review::backdrop { background: #14231bcc; }
 .ui-deploy-review ul { max-height: 35vh; overflow: auto; padding-inline-start: 24px; }
 .ui-deploy-review code { overflow-wrap: anywhere; }
 @media (max-width: 768px) {

@@ -6,12 +6,12 @@
 /* CSS Custom Properties */
 :root {
     /* Colors */
-    --color-primary: #1a3a5c;
-    --color-primary-light: #2a5a8c;
-    --color-primary-dark: #0d1f33;
-    --gradient-primary: linear-gradient(135deg, #2a5a8c 0%, #1a3a5c 55%, #0d1f33 100%);
+    --color-primary: #304e40;
+    --color-primary-light: #416650;
+    --color-primary-dark: #243c32;
+    --gradient-primary: linear-gradient(135deg, #304e40 0%, #243c32 100%);
     --gradient-gold: linear-gradient(135deg, #d4b76a 0%, #c5a03f 55%, #a8872f 100%);
-    --gradient-hero: linear-gradient(135deg, #1a3a5c 0%, #234e7a 45%, #c5a03f 130%);
+    --gradient-hero: linear-gradient(135deg, #243c32 0%, #304e40 65%, #8b9c7d 130%);
     --color-secondary: #c5a03f;
     --color-secondary-light: #d4b76a;
     --color-accent: #6b1d2a;
@@ -21,27 +21,27 @@
     --color-error: #dc3545;
     --heading-color: var(--color-primary);
     --link-color: var(--color-primary);
-    --surface: #ffffff;
+    --surface: #fffdf8;
     --surface-raised: var(--surface);
-    --surface-sunken: #f5f1e9;
+    --surface-sunken: #eceee5;
     --focus-ring: var(--color-primary-light);
     color-scheme: light;
 
     /* Backgrounds */
-    --bg-cream: #faf6ee;
+    --bg-cream: #f5f2eb;
     --bg-white: var(--surface);
     --bg-light: var(--surface-sunken);
-    --bg-dark: #1a1a2e;
+    --bg-dark: #243c32;
     
     /* Text */
-    --text-primary: #2c2c2c;
-    --text-secondary: #5a5a5a;
+    --text-primary: #292b27;
+    --text-secondary: #5f665c;
     --text-light: #ffffff;
-    --text-muted: #6b6b6b;
+    --text-muted: #66675e;
     
     /* Borders */
-    --border-light: #e8e4dc;
-    --border-medium: #d4d0c8;
+    --border-light: #dcdcd0;
+    --border-medium: #c4ccbc;
     
     /* Shadows */
     --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
@@ -219,7 +219,7 @@ a:hover {
    ======================================== */
 
 .hero {
-    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+    background: var(--gradient-hero);
     color: var(--text-light);
     padding: var(--spacing-2xl) 0;
     text-align: center;
@@ -313,7 +313,7 @@ a:hover {
 .search-input:focus {
     outline: none;
     border-color: var(--color-primary);
-    box-shadow: 0 0 0 3px rgba(26, 58, 92, 0.1);
+    box-shadow: 0 0 0 3px rgba(48, 78, 64, 0.1);
 }
 
 .search-icon {
@@ -1507,7 +1507,7 @@ a:hover {
 
 .search-form button {
     padding: 10px 18px;
-    background: var(--color-primary);
+    background: var(--color-primary-dark);
     color: var(--text-light);
     border: none;
     font-family: var(--font-arabic);
@@ -1517,7 +1517,8 @@ a:hover {
 }
 
 .search-form button:hover {
-    background: var(--color-primary-light);
+    background: var(--color-primary-dark);
+    filter: brightness(1.15);
 }
 
 /* Recent Updates */
@@ -3085,29 +3086,29 @@ body {
 [data-theme="dark"] {
     color-scheme: dark;
 
-    --bg-cream: #12151c;
-    --bg-white: #1a1f29;
-    --bg-light: #222834;
-    --bg-dark: #0d1117;
+    --bg-cream: #171d1b;
+    --bg-white: #202923;
+    --bg-light: #29372e;
+    --bg-dark: #14231b;
 
-    --text-primary: #e6e8ec;
-    --text-secondary: #b4bac4;
-    --text-muted: #8a919d;
-    --text-light: #f5f6f8;
+    --text-primary: #f0eee5;
+    --text-secondary: #c6cdbf;
+    --text-muted: #b8beb2;
+    --text-light: #f5f1e6;
 
-    --border-light: #2e3542;
-    --border-medium: #3a4252;
+    --border-light: #3a453e;
+    --border-medium: #50634f;
 
-    --heading-color: #7eb3e0;
-    --link-color: #7eb3e0;
-    --surface: #1a1f29;
-    --surface-raised: #1f2530;
-    --surface-sunken: #151920;
-    --focus-ring: #7eb3e0;
+    --heading-color: #d6e2ca;
+    --link-color: #add1b4;
+    --surface: #202923;
+    --surface-raised: #29372e;
+    --surface-sunken: #1b241e;
+    --focus-ring: #add1b4;
 
-    --color-primary: #5b93c7;
-    --color-primary-light: #7eb3e0;
-    --color-primary-dark: #2a4a6a;
+    --color-primary: #add1b4;
+    --color-primary-light: #d6e2ca;
+    --color-primary-dark: #304e40;
     --color-secondary: #d4b76a;
     --color-secondary-light: #e3c87e;
     --color-accent: #a04a58;
@@ -3130,42 +3131,42 @@ body {
 [data-theme="dark"] .btn-download:hover,
 [data-theme="dark"] .author-page .doc-download,
 [data-theme="dark"] .author-page .doc-download:hover {
-    color: #0a1628;
+    color: #14231b;
 }
 
 [data-theme="dark"] .site-header {
-    background: linear-gradient(135deg, #16283d 0%, #0d1f33 60%, #060d16 100%);
+    background: var(--gradient-primary);
 }
 
 [data-theme="dark"] .header-top {
-    background: #0a1018;
+    background: #243c32;
 }
 
 [data-theme="dark"] .nav-bar {
-    background: #132033;
+    background: #243c32;
 }
 
 [data-theme="dark"] .mega-count {
-    color: #0d1f33;
+    color: #243c32;
 }
 
 [data-theme="dark"] .nav-link {
-    color: #d7e4f2;
+    color: #dbe5d7;
 }
 
 [data-theme="dark"] .nav-link.active,
 [data-theme="dark"] .nav-link:hover {
-    background: rgba(126, 179, 224, 0.18);
-    color: #9ec8ea;
+    background: rgba(173, 209, 180, 0.18);
+    color: #d6e2ca;
 }
 
 [data-theme="dark"] .site-footer {
-    background: #0d1117;
+    background: #243c32;
     color: var(--text-secondary);
 }
 
 [data-theme="dark"] .site-footer a {
-    color: #9ec8ea;
+    color: #add1b4;
 }
 
 [data-theme="dark"] .site-footer a:hover {
@@ -3240,7 +3241,7 @@ body {
 
 [data-theme="dark"] .stats-bar,
 [data-theme="dark"] .bible-search-section {
-    background: #132033;
+    background: #243c32;
 }
 
 [data-theme="dark"] input::placeholder,
@@ -3279,7 +3280,7 @@ body {
 }
 
 [data-theme="dark"] .about-strip {
-    background: #1c2836;
+    background: #29372e;
     color: var(--text-primary);
 }
 
@@ -3806,10 +3807,9 @@ body.page-redesign .search-result-more {
     border-bottom: 4px solid var(--rx-accent-bright);
 }
 
-/* Keep the hero band deep navy in dark mode: the theme-swapped gradient
-   turns medium-blue and washes out the white/gold hero text. */
+/* Keep a deep forest background behind the white/gold hero text. */
 [data-theme="dark"] .rx-welcome {
-    background: linear-gradient(135deg, #24425f 0%, #101f33 100%);
+    background: var(--gradient-primary);
 }
 
 .rx-welcome-inner {

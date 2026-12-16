@@ -11,16 +11,16 @@
 @font-face{font-family:'TajB';src:url(assets/fonts/tajawal-bold.ttf) format('truetype');font-weight:700;}
 @font-face{font-family:'TajR';src:url(assets/fonts/tajawal-regular.ttf) format('truetype');font-weight:400;}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
-:root{--gold:#d3a254;--gold2:#f2d69f;--ink:#061219;--cream:#f7efe0;--mute:#9db4b8;
+:root{--gold:#d3a254;--gold2:#f2d69f;--ink:#171d1b;--cream:#f7efe0;--mute:#b8beb2;
       --line:rgba(211,162,84,.26);--fs:1;}
 html,body{height:100%;}
-body{background:radial-gradient(120% 90% at 50% 0%,#0e2530 0%,#061219 55%,#040d12 100%);
+body{background:radial-gradient(120% 90% at 50% 0%,#304e40 0%,#171d1b 55%,#14231b 100%);
   font-family:'TajR';color:#e6efec;overflow:hidden;}
 
 /* ---------- shell ---------- */
 #book{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
   padding:16px 16px 96px;}
-.page{display:none;width:min(940px,100%);height:100%;max-height:100%;background:linear-gradient(170deg,#08161e,#050f15);
+.page{display:none;width:min(940px,100%);height:100%;max-height:100%;background:linear-gradient(170deg,#243c32,#202923);
   border:1px solid var(--line);border-radius:20px;position:relative;overflow:hidden;
   box-shadow:0 40px 110px rgba(0,0,0,.6);flex-direction:column;}
 .page.on{display:flex;animation:fade .45s ease both;}
@@ -89,7 +89,7 @@ body{background:radial-gradient(120% 90% at 50% 0%,#0e2530 0%,#061219 55%,#040d1
   padding:.22em .7em;background:rgba(255,255,255,.03);color:#cfdedb;}
 .inner .coverlead{font-size:1em;}
 .page:after{content:"";position:absolute;left:1px;right:1px;bottom:32px;height:36px;z-index:2;pointer-events:none;
-  background:linear-gradient(180deg,rgba(5,15,21,0),rgba(5,15,21,.96));opacity:0;transition:opacity .25s;}
+  background:linear-gradient(180deg,rgba(32,41,35,0),rgba(32,41,35,.96));opacity:0;transition:opacity .25s;}
 .page.scrollable:after{opacity:1;}
 .page.atend:after{opacity:0;}
 /* center the cover when it fits; top-align it when it must scroll (phones) */
@@ -104,7 +104,7 @@ body.idle #ui{opacity:.16;}
 #prog{height:3px;background:rgba(255,255,255,.08);}
 #prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8a5f22,#f2d69f);transition:width .35s ease;}
 #bar{display:flex;align-items:center;justify-content:center;gap:9px;padding:11px 12px 15px;flex-wrap:wrap;
-  background:linear-gradient(180deg,rgba(4,14,19,0),rgba(4,14,19,.8));}
+  background:linear-gradient(180deg,rgba(20,35,27,0),rgba(20,35,27,.8));}
 .btn{appearance:none;border:1px solid rgba(211,162,84,.35);background:rgba(10,26,34,.7);color:var(--gold2);
   width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;
   cursor:pointer;transition:.2s;}
@@ -137,7 +137,7 @@ body.idle #ui{opacity:.16;}
 <style>
 .study-back{position:fixed;top:calc(14px + env(safe-area-inset-top));inset-inline-start:14px;z-index:9999;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;max-width:calc(100vw - 28px)}
 .study-back a{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 14px;border-radius:999px;background:rgba(8,21,28,.9);color:#f7efe0 !important;border:1px solid rgba(211,162,84,.55);font-family:'TajB','Tajawal',system-ui,sans-serif;font-size:13px;line-height:1;text-decoration:none !important;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.28);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background .2s ease,border-color .2s ease,transform .2s ease}
-.study-back a:hover,.study-back a:focus-visible{background:#0f2a36;border-color:#d3a254;transform:translateY(-1px)}
+.study-back a:hover,.study-back a:focus-visible{background:#304e40;border-color:#d3a254;transform:translateY(-1px)}
 .study-back a:focus-visible{outline:2px solid #f2d69f;outline-offset:2px}
 @media print{.study-back{display:none}}
 </style>
