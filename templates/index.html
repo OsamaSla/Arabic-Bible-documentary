@@ -53,7 +53,7 @@
 
             <div class="rx-search" data-rx-search>
                 <label class="visually-hidden" for="searchInput">ابحث في التعليقات والمؤلفين</label>
-    <input type="text" id="searchInput" class="rx-search-input" placeholder="ابحث في التعليقات والمؤلفين..." autocomplete="off">
+                <input type="search" id="searchInput" class="rx-search-input" placeholder="ابحث في التعليقات والمؤلفين…" autocomplete="off">
                 <span class="rx-search-icon" aria-hidden="true">&#128269;</span>
                 <div class="search-results" id="searchResults"></div>
             </div>
@@ -105,9 +105,12 @@
         </form>
     </section>
 
-    <!-- Wide welcome banner removed (reading-space optimization).
-         Page keeps a screen-reader-only h1 for outline/SEO. -->
-    <h1 class="visually-hidden">تعليقات ومقالات الكتاب المقدس</h1>
+    <section class="ui-welcome container" aria-labelledby="welcomeTitle">
+        <p class="ui-eyebrow">اقرأ · تأمّل · ادرس</p>
+        <h1 id="welcomeTitle">تعليقات ومقالات الكتاب المقدس</h1>
+        <p>ابحث عن عبارة، أو ابدأ بسفر من الكتاب المقدس. اختر دراسة واقرأها بالوتيرة التي تناسبك.</p>
+        <div class="ui-actions"><a class="ui-button" href="translations.html">استكشف المكتبة</a><a class="ui-button ui-button-secondary" href="bibles.html">تصفّح الأسفار</a><a href="#latestSection">أحدث المقالات ←</a></div>
+    </section>
 
     <!-- ======================= Main content ======================= -->
     <main id="main-content" class="rx-main">
@@ -140,16 +143,12 @@
         </ul>
     </section>
 
-    <!-- ======================= Newsletter signup ======================= -->
+    <!-- Keep the legacy anchor for existing inbound links. -->
     <section id="newsletterForm" class="rx-newsletter" aria-labelledby="newsletterTitle">
         <div class="container">
-            <h2 id="newsletterTitle">النشرة البريدية</h2>
-            <p>احصل على أحدث المقالات والتفاسير مباشرة في بريدك الإلكتروني</p>
-            <form class="rx-newsletter-form" action="#" method="post">
-                <label class="visually-hidden" for="newsletterEmail">بريدك الإلكتروني</label>
-                <input type="email" id="newsletterEmail" name="email" class="rx-newsletter-input" placeholder="بريدك الإلكتروني" required autocomplete="email">
-                <button type="submit" class="rx-btn rx-btn-primary">اشترك</button>
-            </form>
+            <h2 id="newsletterTitle">اختر دراستك التالية</h2>
+            <p>استكشف المقالات الجديدة أو انتقل إلى سفر وموضوع ترغب في دراسته.</p>
+            <div class="ui-actions"><a class="rx-btn rx-btn-primary" href="#latestSection">آخر التحديثات</a><a class="rx-btn rx-btn-ghost" href="translations.html">تصفّح المكتبة</a></div>
         </div>
     </section>
 

@@ -1,0 +1,22 @@
+<header class="site-header ui-shell-header">
+    <div class="header-top"><div class="container ui-header-row">
+        <a href="{{PREFIX}}index.html" class="logo"><span class="cross" aria-hidden="true">✝</span><span class="logo-text">ترجمات تعليقات الكتاب المقدس<small>مكتبة للقراءة والدراسة</small></span></a>
+        <form class="header-search" role="search" action="{{PREFIX}}search.html" method="get">
+            <label class="visually-hidden" for="searchInput">ابحث في التعليقات والمؤلفين</label>
+            <input type="search" id="searchInput" name="q" placeholder="عنوان، مؤلف، أو عبارة…" autocomplete="off" minlength="2">
+            <button class="ui-search-submit" type="submit" aria-label="بحث">←</button>
+            <div class="search-results" id="searchResults"></div>
+        </form>
+        <div class="header-actions">
+            <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false" aria-label="تبديل المظهر"><span class="theme-icon-moon" aria-hidden="true">☾</span><span class="theme-icon-sun" aria-hidden="true">☀</span></button>
+            <button type="button" class="nav-toggle" id="navToggle" aria-label="القائمة" aria-expanded="false" aria-controls="navBar"><span class="nav-toggle-open" aria-hidden="true">☰</span><span class="nav-toggle-close" aria-hidden="true">×</span></button>
+        </div>
+    </div></div>
+    <nav class="nav-bar" id="navBar" aria-label="التنقل الرئيسي"><div class="container">
+        <div class="nav-item"><a href="{{PREFIX}}index.html" class="nav-link"{{HOME_CURRENT}}>الرئيسية</a></div>
+        <div class="nav-item"><a href="{{PREFIX}}bibles.html" class="nav-link"{{BIBLE_CURRENT}}>الكتاب المقدس</a></div>
+        <!-- MEGA_BAR prefix="{{PREFIX}}" -->
+        <div class="nav-item"><a href="{{PREFIX}}authors.html" class="nav-link"{{AUTHORS_CURRENT}}>المؤلفون</a></div>
+        <div class="nav-item"><a href="{{PREFIX}}search.html" class="nav-link"{{SEARCH_CURRENT}}>البحث</a></div>
+    </div></nav>
+</header>

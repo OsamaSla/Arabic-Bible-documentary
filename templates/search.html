@@ -21,7 +21,7 @@
                     <span class="logo-text">ترجمات تعليقات الكتاب المقدس</span>
                 </a>
                 <div class="header-search">
-                    <input type="text" id="searchInput" placeholder="ابحث..." autocomplete="off">
+                    <input type="search" id="searchInput" aria-label="ابحث في التعليقات والمؤلفين" placeholder="ابحث…" autocomplete="off">
                     <span class="search-icon-btn">&#128269;</span>
                     <div class="search-results" id="searchResults"></div>
                 </div>
@@ -64,12 +64,19 @@
             <form id="siteSearchForm" class="search-page-form" role="search" action="search.html" method="get">
                 <label for="pageSearchInput">ابحث في عناوين التعليقات ونصوصها:</label>
                 <div class="search-page-row">
-                    <input type="search" id="pageSearchInput" name="q" autocomplete="off" minlength="2">
+                    <input type="search" id="pageSearchInput" name="q" autocomplete="off" minlength="2" required aria-describedby="searchHelp">
                     <button type="submit" class="search-page-btn">بحث</button>
                 </div>
+                <div class="ui-search-filters">
+                    <label for="searchStatus">حالة الترجمة</label>
+                    <select id="searchStatus" name="status"><option value="">الكل</option><option value="completed">مكتمل</option><option value="in-progress">قيد الترجمة</option></select>
+                    <label for="searchAuthor">المؤلف</label><select id="searchAuthor" name="author"><option value="">كل المؤلفين</option></select>
+                </div>
+                <p id="searchHelp">للبحث عن عبارة كاملة ضعها بين علامتي اقتباس، مثل «معونة لطريق الإيمان».</p>
             </form>
-            <p id="searchMeta" class="search-meta" role="status"></p>
-            <div id="resultsList" class="results-list"></div>
+            <p id="searchMeta" class="search-meta" role="status" aria-live="polite"></p>
+            <div id="resultsList" class="results-list" aria-busy="false"></div>
+            <nav id="searchPagination" class="ui-pagination" aria-label="صفحات نتائج البحث"></nav>
             <noscript><p>يتطلب عرض نتائج البحث تفعيل JavaScript.</p></noscript>
         </div>
     </main>
@@ -81,22 +88,19 @@
             </div>
             <div>
                 <h3>المحتوى</h3>
-                <button type="button" data-href="index.html">الرئيسية</button>
-                <button type="button" data-href="bibles.html">الكتاب المقدس</button>
-                <button type="button" data-href="bible-index.html">الفهرس التفصيلي</button>
-                <button type="button" data-href="translations.html">الترجمات</button>
-                <button type="button" data-href="authors.html">المؤلفون</button>
+                <a href="index.html">الرئيسية</a>
+                <a href="bibles.html">الكتاب المقدس</a>
+                <a href="bible-index.html">الفهرس التفصيلي</a>
+                <a href="translations.html">الترجمات</a>
+                <a href="authors.html">المؤلفون</a>
             </div>
             <div>
                 <h3>الخدمات</h3>
-                <button type="button" data-href="index.html#latestSection">آخر التحديثات</button>
-                <button type="button" data-href="index.html#newsletterForm">النشرة البريدية</button>
+                <a href="index.html#latestSection">آخر التحديثات</a>
+                <a href="index.html#newsletterForm">النشرة البريدية</a>
             </div>
             <div>
                 <h3>حول</h3>
-                <button type="button">ملاحظات</button>
-                <button type="button">الشروط</button>
-                <button type="button">الخصوصية</button>
             </div>
         </div>
         <div class="footer-bottom container">

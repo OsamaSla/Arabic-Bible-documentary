@@ -9,8 +9,7 @@
 
     var SNIPPET_RADIUS = 70;
     var SNIPPET_FETCH_POOL = 6;
-    var MAX_RESULTS_RENDER = 500;
-    var MAX_PHRASE_VERIFY = 250;
+    var PAGE_SIZE = 20;
 
     function esc(s) {
         return window.escapeHtml ? window.escapeHtml(s) : String(s == null ? '' : s)
@@ -103,13 +102,29 @@
     function run() {
         var params = new URLSearchParams(window.location.search);
         var q = (params.get('q') || '').trim();
+        var status = params.get('status') || '';
+        var author = params.get('author') || '';
+        var page = Math.max(1, parseInt(params.get('page'), 10) || 1);
         var input = document.getElementById('pageSearchInput');
         var list = document.getElementById('resultsList');
         var meta = document.getElementById('searchMeta');
+        var pagination = document.getElementById('searchPagination');
+        var statusInput = document.getElementById('searchStatus');
+        var authorInput = document.getElementById('searchAuthor');
         if (!list || !meta) return;
+        if (statusInput) statusInput.value = status;
+        window.ArSearch.loadMeta().then(function (docs) {
+            if (!authorInput) return;
+            Array.from(new Set(docs.map(function (doc) { return doc.author; }).filter(Boolean))).sort(function (a, b) { return a.localeCompare(b, 'ar'); }).forEach(function (name) {
+                var option = document.createElement('option');
+                option.value = name; option.textContent = name;
+                authorInput.appendChild(option);
+            });
+            authorInput.value = author;
+        }).catch(function () {});
         if (input && q) input.value = q;
         if (q.length < 2) {
-            renderMeta(meta, 'اكتب كلمتين على الأقل للبحث.');
+            renderMeta(meta, 'اكتب حرفين على الأقل للبحث.');
             list.innerHTML = '';
             return;
         }
@@ -133,6 +148,7 @@
             if (allTokens.indexOf(t) === -1) allTokens.push(t);
         });
         renderMeta(meta, 'جاري البحث…');
+        list.setAttribute('aria-busy', 'true');
         list.innerHTML = '';
 
         Promise.all([window.ArSearch.loadMeta(), window.ArSearch.loadFullIndex().catch(function () { return null; })])
@@ -140,9 +156,13 @@
                 var docs = pair[0] || [];
                 var full = pair[1];
                 var contentIdx = new Set(full ? window.ArSearch.matchContent(allTokens.join(' '), full) : []);
+                var contentIds = new Set(Array.from(contentIdx).map(function (i) { return full.docs[i] && full.docs[i].id; }));
                 var scored = [];
                 docs.forEach(function (doc, i) {
-                    var hit = contentIdx.has(i);
+                    if (status === 'completed' && !doc.completed) return;
+                    if (status === 'in-progress' && doc.completed) return;
+                    if (author && doc.author !== author) return;
+                    var hit = contentIds.has(doc.id);
                     var s = scoreDoc(doc, words, hit);
                     if (phrases.length) {
                         var hay = phraseText([doc.title, doc.description, doc.author].join(' '));
@@ -171,15 +191,39 @@
                         return (b.score - a.score) || String(a.doc.title).localeCompare(String(b.doc.title));
                     });
                     var total = scored.length;
-                    var shown = scored.slice(0, MAX_RESULTS_RENDER);
+                    var pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+                    page = Math.min(page, pages);
+                    var shown = scored.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
                     var label = total === 0 ? 'لا توجد نتائج عن: ' + q : total + ' نتيجة عن: ' + q +
                         ' (العناوين والمؤلفون والنصوص الكاملة)';
                     if (phrases.length) {
                         label = total === 0 ? 'لا توجد نتائج عن العبارة: ' + q
                             : total + ' نتيجة عن العبارة: ' + q;
                     }
+                    if (!full) label += ' — البحث في العناوين والمؤلفين فقط؛ تعذر تحميل النصوص الكاملة.';
                     renderMeta(meta, label);
-                    if (!shown.length) return;
+                    list.setAttribute('aria-busy', 'false');
+                    if (pagination) {
+                        pagination.innerHTML = '';
+                        function pageLink(number, text) {
+                            var url = new URL(window.location.href);
+                            url.searchParams.set('page', number);
+                            var link = document.createElement('a');
+                            link.href = url.href; link.textContent = text;
+                            pagination.appendChild(link);
+                        }
+                        if (page > 1) pageLink(page - 1, 'السابق');
+                        if (pages > 1) {
+                            var position = document.createElement('span');
+                            position.textContent = page + ' / ' + pages;
+                            pagination.appendChild(position);
+                        }
+                        if (page < pages) pageLink(page + 1, 'التالي');
+                    }
+                    if (!shown.length) {
+                        list.innerHTML = '<div class="ui-empty"><h2>جرّب بحثاً أوسع</h2><p>استخدم كلمات أقل، أو أزل تصفية المؤلف وحالة الترجمة.</p><a href="search.html">بدء بحث جديد</a></div>';
+                        return;
+                    }
                     shown.forEach(function (entry, n) { entry.n = n; });
                     list.innerHTML = shown.map(function (entry) {
                         var doc = entry.doc;
@@ -217,7 +261,7 @@
                 }
 
                 if (needsCheck.length) {
-                    var queue = needsCheck.slice(0, MAX_PHRASE_VERIFY);
+                    var queue = needsCheck.slice();
                     var active = 0;
                     (function pumpCheck() {
                         while (active < SNIPPET_FETCH_POOL && queue.length) {
@@ -226,7 +270,7 @@
                                 docText(entry.doc).then(function (text) {
                                     active--;
                                     var t = phraseText(text);
-                                    var ok = phrases.every(function (p) { return t.indexOf(p) !== -1; });
+                                    var ok = phrases.every(function (p) { return t.indexOf(p) !== -1; }) && words.every(function (w) { return t.indexOf(w) !== -1; });
                                     if (ok) {
                                         entry.score += 150;
                                         scored.push(entry);
@@ -242,7 +286,10 @@
                 }
             })
             .catch(function () {
+                list.setAttribute('aria-busy', 'false');
                 renderMeta(meta, 'تعذر تحميل فهرس البحث. تحقق من الاتصال ثم أعد المحاولة.');
+                list.innerHTML = '<div class="ui-empty"><button type="button" class="ui-button" id="retrySearch">إعادة المحاولة</button></div>';
+                document.getElementById('retrySearch').addEventListener('click', function () { window.location.reload(); });
             });
     }
 

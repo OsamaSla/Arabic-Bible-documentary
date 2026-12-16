@@ -2593,6 +2593,12 @@ def main(force=False, input_dir=None, allow_empty=False, allow_prune=False):
     else:
         print(f'\n[BUILD] full pass (no incremental scope)')
 
+    # Shared shell also covers cached articles from older generators.
+    from site_chrome import apply_site_chrome
+    chrome_paths = apply_site_chrome(base_dir, docs_dir)
+    if finalize_paths is not None:
+        finalize_paths = list(dict.fromkeys(finalize_paths + chrome_paths))
+
     # Replace MEGA_* nav markers with the full hover mega-menu (last write)
     print('\n[BUILD] Injecting mega navigation...')
     counts = compute_counts(visible_index_data.get('documents', []), categories_data)
