@@ -33,11 +33,12 @@
     <title>ترجمات تعليقات الكتاب المقدس — تعليقات ومقالات عربية مجانية</title>
     <link rel="stylesheet" href="css/fonts.css">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/library-home.css">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✝</text></svg>">
     <script src="js/theme-init.js"></script>
     <script defer src="js/vendor/umami.js" data-website-id="4bf9e517-428f-466b-a83e-5873974e1e8f"></script>
 </head>
-<body class="page-redesign">
+<body class="page-redesign ui-library-home">
     <a class="skip-link" href="#main-content">تخطي إلى المحتوى الرئيسي</a>
 
     <!-- ======================= Sticky header ======================= -->
@@ -83,6 +84,30 @@
         </nav>
     </header>
 
+    <section class="library-hero" aria-labelledby="welcomeTitle">
+        <div class="library-hero-copy">
+            <p class="library-kicker"><span aria-hidden="true">✦</span> مكتبة عربية للقراءة والتأمّل</p>
+            <h1 id="welcomeTitle">كلمةٌ تُنير.<br><span>ودراسةٌ تُعمِّق الإيمان.</span></h1>
+            <p class="library-hero-description">تعليقات وتفاسير ومقالات الكتاب المقدس، في مكان واحد. ابدأ بسؤال، أو اختر سفراً، واكتشف دراستك التالية.</p>
+            <form class="library-search" role="search" action="search.html" method="get">
+                <label for="libraryQuery">عمّ تبحث اليوم؟</label>
+                <div class="library-search-field"><input id="libraryQuery" name="q" type="search" placeholder="موضوع، سفر، مؤلف، أو عبارة…" required minlength="2"><button type="submit">ابحث في المكتبة <span aria-hidden="true">←</span></button></div>
+            </form>
+            <div class="library-suggestions"><span>ابدأ من هنا:</span><a href="search.html?q=الإيمان">الإيمان</a><a href="search.html?q=الصلاة">الصلاة</a><a href="search.html?q=يوحنا">إنجيل يوحنا</a></div>
+        </div>
+        <aside class="library-feature" aria-labelledby="libraryFeatureTitle">
+            <span class="library-feature-label">رحلتك مع الكلمة</span>
+            <div class="library-book" aria-hidden="true"><div class="library-book-cover"><span>الكتاب<br>المقدس</span><i>✝</i><small>اقرأ · تأمّل · ادرس</small></div><div class="library-book-pages"></div></div>
+            <div class="library-feature-bottom"><div><p>لكل يوم، اكتشاف جديد</p><h2 id="libraryFeatureTitle">خذ وقتك مع الكلمة.</h2></div><a href="bibles.html" aria-label="تصفّح أسفار الكتاب المقدس">←</a></div>
+        </aside>
+    </section>
+
+    <nav class="library-paths" aria-label="طرق استكشاف المكتبة">
+        <a href="translations-ot.html"><span class="library-path-number" aria-hidden="true">01</span><div><h2>العهد القديم</h2><p>من التكوين إلى ملاخي</p></div><span aria-hidden="true">↗</span></a>
+        <a href="translations-nt.html"><span class="library-path-number" aria-hidden="true">02</span><div><h2>العهد الجديد</h2><p>الأناجيل والرسائل وسفر الرؤيا</p></div><span aria-hidden="true">↗</span></a>
+        <a href="translations-subjects.html"><span class="library-path-number" aria-hidden="true">03</span><div><h2>دراسات وموضوعات</h2><p>تعمّق في موضوع يشغلك</p></div><span aria-hidden="true">↗</span></a>
+    </nav>
+
     <!-- ======================= Quick lookup ======================= -->
     <section class="rx-lookup" aria-label="استعراض سريع حسب السفر">
         <form class="rx-lookup-inner" id="rxLookup" novalidate>
@@ -103,13 +128,6 @@
                 <button type="submit" class="rx-btn rx-btn-primary" id="rxLookupBtn">استعراض</button>
             </div>
         </form>
-    </section>
-
-    <section class="ui-welcome container" aria-labelledby="welcomeTitle">
-        <p class="ui-eyebrow">اقرأ · تأمّل · ادرس</p>
-        <h1 id="welcomeTitle">تعليقات ومقالات الكتاب المقدس</h1>
-        <p>ابحث عن عبارة، أو ابدأ بسفر من الكتاب المقدس. اختر دراسة واقرأها بالوتيرة التي تناسبك.</p>
-        <div class="ui-actions"><a class="ui-button" href="translations.html">استكشف المكتبة</a><a class="ui-button ui-button-secondary" href="bibles.html">تصفّح الأسفار</a><a href="#latestSection">أحدث المقالات ←</a></div>
     </section>
 
     <!-- ======================= Main content ======================= -->
