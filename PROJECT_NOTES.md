@@ -1,6 +1,13 @@
 # PROJECT NOTES — Arabic Bible documentary
 
-Last verified: 2026-12-16, commit 168033780 (screenshot blue palette source/build verified; publication authorized)
+Last verified: 2026-12-16, commit 78a652fe1 (push confirmed; session handoff saved)
+
+## Session handoff
+- Completed: public/admin redesign and screenshot-inspired blue palette; source and generated output pushed once to `origin/main`, remote SHA `78a652fe1d6715fe002b9c0468da88b92937b377` verified with `git ls-remote origin refs/heads/main`.
+- Last check: `git status --short --branch` showed `main...origin/main` with only untracked `verify_push.py`; preserve that file untouched. This handoff is a local documentation update after the push.
+- No unfinished implementation or next task was requested. Read these notes first in the new session, then follow the user's next request. CI/deployment completion was not checked after pushing; do not assume the live sites were verified.
+- Build, tests, palette values, file locations and browser evidence are in section 13. Existing article pagination bug is in section 8; it was not part of this work.
+- Local preview server may expire when this session closes; restart without the watcher using the command in section 13 if needed.
 
 ## 1. What this is
 Static site (docs/) of Arabic Christian translations + Bible indexes. Source docs under D:\MegaDrive\ترجمات (.docx) (resolved via .build-input or env); public site at docs/.
@@ -69,7 +76,7 @@ Static site (docs/) of Arabic Christian translations + Bible indexes. Source doc
 - Palette verification: `python scripts/build.py` succeeded (stamp `ff54c0ec`), `python -m pytest tests/ -q` passed all 19 tests, and source whitespace checks passed. Browser audit: 19 paths × light/dark attributes × 390/1296px = 76 cases, no horizontal overflow. Covers homepage/admin, translations and its three sections, authors/detail, Bible overview/book/chapter, search, generated article and all six custom studies. Main-site backgrounds compute to `#f2f1ee` (light) / `#242c37` (dark), navigation to `#303a48`. Custom pages retain their supported theme modes.
 - Contrast sampled in both themes: feature text/selected sidebar item 4.95:1, white/orange buttons 7.34:1, homepage description 4.89:1 light / 7.95:1 dark, navigation 11.51:1, admin secondary buttons above 10:1. Home/admin/search error consoles clean. Search `الإيمان` still returns 383 matches / 20 displayed. Existing article pager error remains recorded above. Local previews: `/index.html?palette=muted-blue`, `/admin-panel.html?palette=muted-blue`, `/search.html?q=الإيمان&palette=muted-blue`.
 - Visual redesign: `templates/index.html` + `css/library-home.css` define an editorial homepage with prominent search, a local CSS book illustration, browsing paths and three-column desktop article cards. `admin-panel.html` + `css/admin-workspace.css` define a persistent task sidebar and editing workspace; `js/admin-ui.js` leaves task navigation in that sidebar. Earlier usability changes retained much of the old appearance; this version changes the structure visibly.
-- Implemented the public-site and local-admin improvements and built a local preview. User authorized publication with `push` after reviewing the screenshot palette; publishing the verified source and generated output together with `git push origin main`.
+- Implemented the public-site and local-admin improvements and built a local preview. User authorized `push`; `git push origin main` succeeded through `78a652fe1`, including verified source and generated output. Remote SHA confirmed; post-push CI/live deployment status not inspected.
 - Preserve untracked `verify_push.py`; it predates this work and has not been modified.
 - Public source changes: navigation links and Arabic search labels in `templates/*.html`; homepage search and links to Old Testament, New Testament and subject browsing; replacement of the unconnected newsletter signup with library/latest-article links.
 - Shared chrome: new `templates/partials/header.html`, `templates/partials/footer.html`, `scripts/site_chrome.py`; called from `scripts/build.py` before mega-navigation injection and asset stamping. Computes relative paths from output depth; skips `studies/` pages.
