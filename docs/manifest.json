@@ -1,0 +1,22 @@
+{
+  "name": "Bible Documentary",
+  "short_name": "Bible Doc",
+  "start_url": "/Arabic-Bible-documentary/",
+  "scope": "/Arabic-Bible-documentary/",
+  "display": "standalone",
+  "theme_color": "#303a48",
+  "background_color": "#0d1117",
+  "icons": [
+    {
+      "src": "./icons/pwa-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "./icons/pwa-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
